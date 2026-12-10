@@ -176,7 +176,9 @@
     "boneGraftDescription": "Koreanische Knochenersatzmaterialien: mineralisierte humane Allografts (Granulat, Spritze, hohe Dichte) und anorganisches bovines Xenograft. K-FDA-zertifiziert. Großhandel weltweit.",
     "membraneTitle": "Dentale Barrieremembranen — Kollagen & Perikard",
     "membraneDescription": "Resorbierbare Barrieremembranen für GBR und GTR: Typ-I-Schweinekollagen (3–4 Monate) und bovines Perikard (4–6 Monate). K-FDA-zertifiziert. Direkt ab Werk.",
-    "productSuffix": "K-FDA-zertifiziert. Großhandel direkt ab Werk an Oralchirurgen weltweit."
+    "productSuffix": "K-FDA-zertifiziert. Großhandel direkt ab Werk an Oralchirurgen weltweit.",
+    "contactTitle": "Kontakt",
+    "contactDescription": "Kontaktieren Sie Medistan in Seoul per WhatsApp, E-Mail oder Telefon — Bestellungen, Großhandelspreise und Fragen zu Knochenersatzmaterialien und Barrieremembranen."
   },
   "catalog": {
     "renew-oss": {
@@ -608,5 +610,17 @@
     "resetButton": "Neues Passwort wählen",
     "resetIgnore": "Falls Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren — Ihr Passwort bleibt unverändert.",
     "footer": "Medistan · Seoul, Republik Korea"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "intro": "Fragen zu Produkten, Preisen oder einer Bestellung? Erreichen Sie uns auf dem Weg, der Ihnen am besten passt.",
+    "whatsappBody": "Der schnellste Weg zu uns.",
+    "emailTitle": "E-Mail",
+    "phoneTitle": "Telefon",
+    "locationTitle": "Standort",
+    "location": "Seoul, Republik Korea",
+    "dealersTitle": "Händler und Distributoren",
+    "dealersBody": "Großhandelspreise werden individuell vereinbart. Nennen Sie uns Ihr Land und die Produkte, die Sie interessieren.",
+    "replyLanguage": "Wir antworten auf Englisch."
   }
 }

@@ -176,7 +176,9 @@
     "boneGraftDescription": "Korean dental bone graft materials: mineralized human allografts (particulate, syringe, high-density) and anorganic bovine xenograft. K-FDA cleared. Wholesale to clinics worldwide.",
     "membraneTitle": "Dental Barrier Membranes — Collagen & Pericardium",
     "membraneDescription": "Korean resorbable barrier membranes for GBR and GTR: Type I porcine collagen (3–4 mo) and bovine pericardium (4–6 mo). K-FDA cleared. Factory-direct wholesale.",
-    "productSuffix": "K-FDA cleared. Factory-direct wholesale to oral surgeons worldwide."
+    "productSuffix": "K-FDA cleared. Factory-direct wholesale to oral surgeons worldwide.",
+    "contactTitle": "Contact",
+    "contactDescription": "Contact Medistan in Seoul by WhatsApp, email or phone — orders, wholesale pricing and questions about dental bone grafts and barrier membranes."
   },
   "catalog": {
     "renew-oss": {
@@ -608,5 +610,17 @@
     "resetButton": "Choose a new password",
     "resetIgnore": "If you did not ask for this, you can ignore this email — your password stays the same.",
     "footer": "Medistan · Seoul, Republic of Korea"
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "Questions about products, pricing or an order? Reach us the way that suits you.",
+    "whatsappBody": "The fastest way to reach us.",
+    "emailTitle": "Email",
+    "phoneTitle": "Phone",
+    "locationTitle": "Location",
+    "location": "Seoul, Republic of Korea",
+    "dealersTitle": "Distributors and dealers",
+    "dealersBody": "Wholesale pricing is agreed individually. Tell us your country and the products you are interested in.",
+    "replyLanguage": "We reply in English."
   }
 }

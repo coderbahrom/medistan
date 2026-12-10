@@ -184,7 +184,7 @@ export function Navbar({ lang, t, menu }: { lang: string; t: NavT; menu: NavMenu
 
           <Link href={`/${lang}/#technology`} className="text-sm text-slate-600 transition-colors hover:text-slate-900">{t.technology}</Link>
           <Link href={`/${lang}/#about`} className="text-sm text-slate-600 transition-colors hover:text-slate-900">{t.about}</Link>
-          <Link href={`/${lang}/#contact`} className="text-sm text-slate-600 transition-colors hover:text-slate-900">{t.contact}</Link>
+          <Link href={`/${lang}/contact`} className="text-sm text-slate-600 transition-colors hover:text-slate-900">{t.contact}</Link>
         </nav>
 
         {/* Actions */}
@@ -297,7 +297,7 @@ export function Navbar({ lang, t, menu }: { lang: string; t: NavT; menu: NavMenu
             {[
               { label: t.technology, href: `/${lang}/#technology` },
               { label: t.about, href: `/${lang}/#about` },
-              { label: t.contact, href: `/${lang}/#contact` },
+              { label: t.contact, href: `/${lang}/contact` },
             ].map((item) => (
               <a key={item.label} href={item.href} className="flex items-center py-3 text-sm font-medium text-slate-900">
                 {item.label}
