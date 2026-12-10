@@ -521,7 +521,18 @@
     "confirmProfessional": "Ich bestätige, dass ich zugelassene zahnmedizinische Fachkraft bin und für den professionellen Gebrauch bestelle.",
     "saveDetails": "Angaben speichern",
     "saved": "Angaben gespeichert.",
-    "detailsMissing": "Ergänzen Sie Ihre Praxisdaten, um Preise zu sehen und zu bestellen."
+    "detailsMissing": "Ergänzen Sie Ihre Praxisdaten, um Preise zu sehen und zu bestellen.",
+    "forgotPassword": "Passwort vergessen?",
+    "forgotTitle": "Passwort zurücksetzen",
+    "forgotSubtitle": "Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Link, über den Sie ein neues Passwort wählen.",
+    "sendResetLink": "Link senden",
+    "resetSent": "Falls zu dieser E-Mail ein Konto besteht, ist ein Link zum Zurücksetzen unterwegs.",
+    "resetTitle": "Neues Passwort wählen",
+    "newPassword": "Neues Passwort",
+    "savePassword": "Passwort speichern",
+    "resetDone": "Ihr Passwort wurde geändert. Sie können sich jetzt anmelden.",
+    "resetInvalid": "Dieser Link ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen an.",
+    "backToSignIn": "Zurück zur Anmeldung"
   },
   "store": {
     "cart": "Warenkorb",
@@ -583,5 +594,19 @@
     "statusShipped": "Versendet",
     "statusDelivered": "Zugestellt",
     "statusCancelled": "Storniert"
+  },
+  "emails": {
+    "greeting": "Guten Tag {name},",
+    "orderPlacedSubject": "Ihre Medistan-Bestellung {number}",
+    "orderPlacedIntro": "Vielen Dank für Ihre Bestellung. Wir bestätigen Verfügbarkeit und Versandkosten und senden Ihnen dann einen Zahlungslink.",
+    "statusSubject": "Bestellung {number}: {status}",
+    "statusIntro": "Der Status Ihrer Bestellung hat sich geändert.",
+    "shippedIntro": "Ihre Bestellung ist unterwegs.",
+    "viewOrder": "Bestellung ansehen",
+    "resetSubject": "Medistan-Passwort zurücksetzen",
+    "resetIntro": "Wir haben eine Anfrage zum Zurücksetzen des Passworts für Ihr Medistan-Konto erhalten. Der folgende Link ist eine Stunde gültig.",
+    "resetButton": "Neues Passwort wählen",
+    "resetIgnore": "Falls Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren — Ihr Passwort bleibt unverändert.",
+    "footer": "Medistan · Seoul, Republik Korea"
   }
 }

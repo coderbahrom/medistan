@@ -521,7 +521,18 @@
     "confirmProfessional": "I confirm that I am a licensed dental professional and that I order for professional use.",
     "saveDetails": "Save details",
     "saved": "Details saved.",
-    "detailsMissing": "Add your clinic details to see prices and place orders."
+    "detailsMissing": "Add your clinic details to see prices and place orders.",
+    "forgotPassword": "Forgot your password?",
+    "forgotTitle": "Reset your password",
+    "forgotSubtitle": "Enter your email and we will send you a link to choose a new password.",
+    "sendResetLink": "Send reset link",
+    "resetSent": "If an account exists for that email, a reset link is on its way.",
+    "resetTitle": "Choose a new password",
+    "newPassword": "New password",
+    "savePassword": "Save password",
+    "resetDone": "Your password has been changed. You can sign in now.",
+    "resetInvalid": "This reset link is invalid or has expired. Please request a new one.",
+    "backToSignIn": "Back to sign in"
   },
   "store": {
     "cart": "Cart",
@@ -583,5 +594,19 @@
     "statusShipped": "Shipped",
     "statusDelivered": "Delivered",
     "statusCancelled": "Cancelled"
+  },
+  "emails": {
+    "greeting": "Hello {name},",
+    "orderPlacedSubject": "Your Medistan order {number}",
+    "orderPlacedIntro": "Thank you for your order. We will confirm availability and the shipping cost, then send you a payment link.",
+    "statusSubject": "Order {number}: {status}",
+    "statusIntro": "The status of your order has changed.",
+    "shippedIntro": "Your order is on its way.",
+    "viewOrder": "View order",
+    "resetSubject": "Reset your Medistan password",
+    "resetIntro": "We received a request to reset the password for your Medistan account. The link below is valid for one hour.",
+    "resetButton": "Choose a new password",
+    "resetIgnore": "If you did not ask for this, you can ignore this email — your password stays the same.",
+    "footer": "Medistan · Seoul, Republic of Korea"
   }
 }

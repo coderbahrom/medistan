@@ -8,3 +8,4 @@ mnt
 Dockerfile
 docker-compose*.yml
 deploy
+.outbox

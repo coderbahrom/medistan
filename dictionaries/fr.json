@@ -521,7 +521,18 @@
     "confirmProfessional": "Je confirme être un professionnel dentaire autorisé et commander pour un usage professionnel.",
     "saveDetails": "Enregistrer",
     "saved": "Informations enregistrées.",
-    "detailsMissing": "Ajoutez les coordonnées de votre cabinet pour voir les prix et commander."
+    "detailsMissing": "Ajoutez les coordonnées de votre cabinet pour voir les prix et commander.",
+    "forgotPassword": "Mot de passe oublié ?",
+    "forgotTitle": "Réinitialiser le mot de passe",
+    "forgotSubtitle": "Saisissez votre e-mail : nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+    "sendResetLink": "Envoyer le lien",
+    "resetSent": "Si un compte existe pour cet e-mail, un lien de réinitialisation vient d'être envoyé.",
+    "resetTitle": "Choisir un nouveau mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "savePassword": "Enregistrer le mot de passe",
+    "resetDone": "Votre mot de passe a été modifié. Vous pouvez maintenant vous connecter.",
+    "resetInvalid": "Ce lien est invalide ou a expiré. Veuillez en demander un nouveau.",
+    "backToSignIn": "Retour à la connexion"
   },
   "store": {
     "cart": "Panier",
@@ -583,5 +594,19 @@
     "statusShipped": "Expédiée",
     "statusDelivered": "Livrée",
     "statusCancelled": "Annulée"
+  },
+  "emails": {
+    "greeting": "Bonjour {name},",
+    "orderPlacedSubject": "Votre commande Medistan {number}",
+    "orderPlacedIntro": "Merci pour votre commande. Nous confirmons la disponibilité et les frais de livraison, puis vous envoyons un lien de paiement.",
+    "statusSubject": "Commande {number} : {status}",
+    "statusIntro": "Le statut de votre commande a changé.",
+    "shippedIntro": "Votre commande est en route.",
+    "viewOrder": "Voir la commande",
+    "resetSubject": "Réinitialiser votre mot de passe Medistan",
+    "resetIntro": "Nous avons reçu une demande de réinitialisation du mot de passe de votre compte Medistan. Le lien ci-dessous est valable une heure.",
+    "resetButton": "Choisir un nouveau mot de passe",
+    "resetIgnore": "Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail — votre mot de passe reste inchangé.",
+    "footer": "Medistan · Séoul, République de Corée"
   }
 }

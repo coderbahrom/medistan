@@ -1,6 +1,9 @@
+import { after } from "next/server";
+import { hasLocale } from "@/app/[lang]/dictionaries";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { isCountryCode } from "@/lib/countries";
 import { isSameOrigin, json } from "@/lib/http";
+import { notifyOrderPlaced } from "@/lib/order-emails";
 import { createOrderFromCart } from "@/lib/orders";
 import { getBuyer } from "@/lib/store";
 
@@ -33,7 +36,9 @@ export async function POST(request: Request) {
     return json({ error: "address" }, 400);
   }
 
+  const locale = field(form, "locale", 5);
   const order = await createOrderFromCart(buyer.userId, {
+    locale: locale && hasLocale(locale) ? locale : "en",
     recipientName,
     clinicName,
     phone,
@@ -46,6 +51,9 @@ export async function POST(request: Request) {
     note: field(form, "note", 1000),
   });
   if (!order) return json({ error: "empty-cart" }, 409);
+
+  // After the response: a slow or failing mail provider must not hold up the order.
+  after(() => notifyOrderPlaced(order.id));
 
   return json({ id: order.id, number: order.number }, 201);
 }

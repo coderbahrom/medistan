@@ -51,6 +51,23 @@ copied in when it is placed. Prices come from the database at that moment,
 never from the request. Buyers see their orders, and any tracking number with
 a link to the courier, under `/<lang>/account/orders`.
 
+## Email
+
+Sent through [Resend](https://resend.com) when `RESEND_API_KEY` and
+`EMAIL_FROM` are set:
+
+- to the buyer — order confirmation, and a message each time the order's
+  status changes (a shipped order includes its tracking link), in the language
+  they ordered in;
+- to Medistan — a notice for every new order, to `ORDER_NOTIFY_EMAIL` or, if
+  that is empty, to every admin account;
+- password reset — `/<lang>/forgot-password`. A reset signs out every existing
+  session of that account.
+
+Without the two settings nothing is sent. In development each message is
+written to `./.outbox` as JSON instead, which is how to see what would go out.
+Email is best effort: an order is never refused because a message failed.
+
 ## Admin
 
 `/admin` — English only, no locale prefix, admins only (a 404 for any other

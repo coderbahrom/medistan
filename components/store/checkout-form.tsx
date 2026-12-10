@@ -72,6 +72,7 @@ export function CheckoutForm({
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
+      <input type="hidden" name="locale" value={lang} />
       <h2 className="text-lg font-semibold tracking-tight text-slate-900">{t.shippingAddress}</h2>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>

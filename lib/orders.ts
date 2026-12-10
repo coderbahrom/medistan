@@ -7,6 +7,8 @@ import { getProductBySlug } from "@/data/products";
 import { catalogueVariantIds } from "@/lib/variants";
 
 export interface ShippingAddress {
+  /** Language the buyer ordered in. */
+  locale: string;
   recipientName: string;
   clinicName: string;
   phone: string;

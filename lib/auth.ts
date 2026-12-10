@@ -3,7 +3,10 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { headers } from "next/headers";
+import { getDictionary, hasLocale } from "@/app/[lang]/dictionaries";
 import { getDb, schema } from "@/db";
+import { fill } from "@/lib/catalog";
+import { renderEmail, sendEmail } from "@/lib/email";
 
 function createAuth() {
   return betterAuth({
@@ -22,6 +25,27 @@ function createAuth() {
       enabled: true,
       minPasswordLength: 10,
       autoSignIn: true,
+      // A reset is often the response to a stolen password: sign every
+      // existing session out, wherever it is.
+      revokeSessionsOnPasswordReset: true,
+      sendResetPassword: async ({ user, url }) => {
+        // `url` carries the page to return to, e.g. …?callbackURL=/ar/reset-password
+        const callback = new URL(url).searchParams.get("callbackURL") ?? "";
+        const segment = callback.replace(/^https?:\/\/[^/]+/, "").split("/")[1] ?? "";
+        const locale = hasLocale(segment) ? segment : "en";
+        const t = (await getDictionary(locale)).emails;
+        await sendEmail({
+          to: user.email,
+          subject: t.resetSubject,
+          ...renderEmail({
+            dir: locale === "ar" ? "rtl" : "ltr",
+            greeting: fill(t.greeting, { name: user.name }),
+            paragraphs: [t.resetIntro, t.resetIgnore],
+            button: { label: t.resetButton, url },
+            footer: t.footer,
+          }),
+        });
+      },
     },
     user: {
       additionalFields: {
