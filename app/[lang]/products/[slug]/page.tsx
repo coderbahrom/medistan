@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Download, Check } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button";
+import { ArrowRight, Check } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Navbar } from "@/components/navbar";
+import { buildNavMenu } from "@/lib/nav-menu";
 import {
   products,
   getProductBySlug,
@@ -200,7 +199,7 @@ export default async function ProductDetailPage({
     <main className="min-h-screen bg-white text-slate-900 antialiased">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalDeviceJsonLd).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }} />
-      <Navbar lang={lang} t={dict.nav} />
+      <Navbar lang={lang} t={dict.nav} menu={buildNavMenu(dict.catalog)} />
 
       <nav className="border-b border-slate-100 bg-white px-6 py-3 lg:px-10" aria-label="Breadcrumb">
         <ol className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5 text-xs text-slate-500">
@@ -267,15 +266,6 @@ export default async function ProductDetailPage({
                   waNumber={waNumber}
                   label={t.requestQuote}
                 />
-                <button
-                  type="button"
-                  className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-12 rounded-full border-slate-300 px-6 text-[15px] text-slate-700")}
-                  aria-label="Download spec sheet (coming soon)"
-                  title="Spec sheet PDF coming soon"
-                >
-                  <Download className="me-2 h-4 w-4" />
-                  {t.specSheet}
-                </button>
               </div>
               <p className="mt-3 text-[11px] text-slate-400">{t.certLine}</p>
             </div>

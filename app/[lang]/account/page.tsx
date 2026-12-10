@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Navbar } from "@/components/navbar";
+import { buildNavMenu } from "@/lib/nav-menu";
 import { ProfileForm } from "@/components/auth/profile-form";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
@@ -31,7 +32,7 @@ export default async function AccountPage({
 
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
-      <Navbar lang={lang} t={dict.nav} />
+      <Navbar lang={lang} t={dict.nav} menu={buildNavMenu(dict.catalog)} />
       <section className="bg-linear-to-b from-slate-50/60 to-white px-6 py-14 lg:py-20">
         <div className="mx-auto w-full max-w-2xl">
           <div className="flex flex-wrap items-end justify-between gap-4">

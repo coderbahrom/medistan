@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Navbar } from "@/components/navbar";
+import { buildNavMenu } from "@/lib/nav-menu";
 import { CheckoutForm } from "@/components/store/checkout-form";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { getSessionUser } from "@/lib/auth";
@@ -36,7 +37,7 @@ export default async function CheckoutPage({
 
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
-      <Navbar lang={lang} t={dict.nav} />
+      <Navbar lang={lang} t={dict.nav} menu={buildNavMenu(dict.catalog)} />
       <section className="bg-linear-to-b from-slate-50/60 to-white px-6 py-14 lg:py-20">
         <div className="mx-auto w-full max-w-5xl">
           <h1 className="font-serif text-3xl font-normal tracking-tight text-slate-900 lg:text-4xl">{t.checkoutTitle}</h1>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
+import { buildNavMenu } from "@/lib/nav-menu";
 import { OrderStatusBadge, statusLabel } from "@/components/store/order-status";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { getSessionUser } from "@/lib/auth";
@@ -40,7 +41,7 @@ export default async function OrderPage({
 
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
-      <Navbar lang={lang} t={dict.nav} />
+      <Navbar lang={lang} t={dict.nav} menu={buildNavMenu(dict.catalog)} />
       <section className="bg-linear-to-b from-slate-50/60 to-white px-6 py-14 lg:py-20">
         <div className="mx-auto w-full max-w-3xl">
           <Link href={`/${lang}/account/orders`} className="text-xs font-medium text-slate-500 hover:text-slate-900">
