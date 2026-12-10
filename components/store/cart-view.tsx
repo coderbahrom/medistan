@@ -19,6 +19,7 @@ export interface CartCopy {
   unavailable: string;
   totalNote: string;
   errCart: string;
+  proceedToCheckout: string;
 }
 
 export interface CartLineView {
@@ -140,6 +141,14 @@ export function CartView({ initial, lang, t }: { initial: CartData; lang: string
           <span className="font-serif text-3xl tracking-tight text-slate-900">{formatUsd(cart.totalCents)}</span>
         </div>
         <p className="max-w-sm text-end text-[11px] text-slate-500">{t.totalNote}</p>
+        {cart.count > 0 && (
+          <Link
+            href={`/${lang}/checkout`}
+            className={cn(buttonVariants({ size: "lg" }), "mt-4 h-12 rounded-full bg-slate-900 px-8 text-[15px] text-white hover:bg-slate-800")}
+          >
+            {t.proceedToCheckout}
+          </Link>
+        )}
       </div>
     </div>
   );

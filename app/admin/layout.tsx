@@ -5,6 +5,7 @@ import "../globals.css";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { requireAdmin } from "@/lib/admin";
+import { countPendingOrders } from "@/lib/orders";
 
 // The admin area is its own root layout: English only, no locale prefix, and
 // nothing from the public site's chrome.
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const admin = await requireAdmin();
+  const pendingOrders = await countPendingOrders();
 
   return (
     <html lang="en" className={sans.variable}>
@@ -34,7 +36,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
                 </div>
               </div>
             </div>
-            <AdminNav />
+            <AdminNav pendingOrders={pendingOrders} />
             <div className="mt-4 border-t border-slate-100 pt-4 lg:mt-8">
               <div className="truncate text-xs text-slate-500" title={admin.email}>{admin.email}</div>
               <div className="mt-3 flex flex-wrap items-center gap-3">

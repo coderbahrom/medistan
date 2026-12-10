@@ -1,0 +1,115 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { OrderForm } from "@/components/admin/order-form";
+import { OrderStatusBadge } from "@/components/store/order-status";
+import { requireAdmin } from "@/lib/admin";
+import { countryName } from "@/lib/countries";
+import { formatOrderNumber, formatUsd } from "@/lib/order-shared";
+import { getOrder, getOrderCustomer } from "@/lib/orders";
+import { centsToInput } from "@/lib/variants";
+
+export const metadata: Metadata = { title: "Order" };
+export const dynamic = "force-dynamic";
+
+export default async function AdminOrderPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdmin();
+  const { id } = await params;
+  const found = await getOrder(id);
+  if (!found) notFound();
+  const { order, items } = found;
+  const customer = await getOrderCustomer(order.userId);
+
+  return (
+    <>
+      <Link href="/admin/orders" className="text-xs font-medium text-slate-500 hover:text-slate-900">← All orders</Link>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <h1 className="font-serif text-3xl font-normal tracking-tight">{formatOrderNumber(order.number)}</h1>
+        <OrderStatusBadge status={order.status} label={order.status} />
+      </div>
+      <p className="mt-2 text-sm text-slate-600">Placed {order.createdAt.toISOString().slice(0, 16).replace("T", " ")} UTC</p>
+
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="space-y-6 lg:col-span-2">
+          <section className="rounded-2xl border border-slate-200 bg-white">
+            <table className="w-full text-sm">
+              <thead className="text-[10px] uppercase tracking-wider text-slate-500">
+                <tr>
+                  <th className="px-5 py-3 text-start font-semibold">Item</th>
+                  <th className="px-5 py-3 text-start font-semibold">Model</th>
+                  <th className="px-5 py-3 text-end font-semibold">Unit</th>
+                  <th className="px-5 py-3 text-end font-semibold">Qty</th>
+                  <th className="px-5 py-3 text-end font-semibold">Total</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {items.map((item) => (
+                  <tr key={item.id}>
+                    <td className="px-5 py-3">
+                      <div className="font-medium text-slate-900">{item.productName}</div>
+                      <div className="text-xs text-slate-500">{item.label}</div>
+                    </td>
+                    <td className="px-5 py-3 text-xs text-slate-500">{item.sku ?? "—"}</td>
+                    <td className="px-5 py-3 text-end">{formatUsd(item.unitPriceCents)}</td>
+                    <td className="px-5 py-3 text-end">{item.quantity}</td>
+                    <td className="px-5 py-3 text-end font-medium">{formatUsd(item.lineTotalCents)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <dl className="space-y-1.5 border-t border-slate-200 px-5 py-4 text-sm">
+              <div className="flex justify-between"><dt className="text-slate-600">Subtotal</dt><dd>{formatUsd(order.subtotalCents)}</dd></div>
+              <div className="flex justify-between">
+                <dt className="text-slate-600">Shipping</dt>
+                <dd>{order.shippingCents === null ? <span className="text-slate-400">not set</span> : formatUsd(order.shippingCents)}</dd>
+              </div>
+              <div className="flex justify-between border-t border-slate-100 pt-1.5 font-semibold">
+                <dt>Total</dt><dd>{formatUsd(order.subtotalCents + (order.shippingCents ?? 0))}</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 text-sm">
+              <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Deliver to</h2>
+              <address className="mt-2 not-italic leading-relaxed text-slate-700">
+                <div className="font-medium text-slate-900">{order.recipientName}</div>
+                <div>{order.clinicName}</div>
+                <div>{order.addressLine1}</div>
+                {order.addressLine2 && <div>{order.addressLine2}</div>}
+                <div>{[order.city, order.region, order.postalCode].filter(Boolean).join(", ")}</div>
+                <div>{countryName(order.country, "en")}</div>
+                <div>{order.phone}</div>
+              </address>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 text-sm">
+              <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Customer</h2>
+              <div className="mt-2 leading-relaxed text-slate-700">
+                <div className="font-medium text-slate-900">{customer?.name ?? "—"}</div>
+                <div>{customer?.email}</div>
+                <div className="text-slate-500">Licence no.: {customer?.licenseNumber ?? "—"}</div>
+              </div>
+              {order.note && (
+                <>
+                  <h2 className="mt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Note from buyer</h2>
+                  <p className="mt-2 whitespace-pre-wrap text-slate-700">{order.note}</p>
+                </>
+              )}
+            </div>
+          </section>
+        </div>
+
+        <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 className="mb-4 text-sm font-semibold">Update order</h2>
+          <OrderForm
+            orderId={order.id}
+            status={order.status}
+            shipping={centsToInput(order.shippingCents)}
+            carrier={order.carrier ?? ""}
+            trackingNumber={order.trackingNumber ?? ""}
+          />
+        </aside>
+      </div>
+    </>
+  );
+}

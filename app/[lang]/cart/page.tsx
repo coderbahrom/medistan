@@ -33,7 +33,7 @@ export default async function CartPage({
           <h1 className="font-serif text-3xl font-normal tracking-tight text-slate-900 lg:text-4xl">
             {dict.store.cartTitle}
           </h1>
-          <CartView initial={cart} lang={lang} t={dict.store} />
+          <CartView initial={cart} lang={lang} t={{ ...dict.store, proceedToCheckout: dict.orders.proceedToCheckout }} />
         </div>
       </section>
     </main>

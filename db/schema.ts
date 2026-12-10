@@ -9,10 +9,12 @@
 
 import { sql } from "drizzle-orm";
 import {
+  bigint,
   boolean,
   check,
   index,
   integer,
+  pgEnum,
   pgTable,
   primaryKey,
   text,
@@ -173,6 +175,84 @@ export const cartItems = pgTable(
     check("cart_items_quantity_positive", sql`${t.quantity} > 0`),
   ]
 );
+
+// ---------------------------------------------------------------------------
+// Orders. An order is a snapshot: names, sizes, prices and the delivery
+// address are copied in when it is placed, so later changes to the catalogue,
+// the prices or the buyer's profile never rewrite what was ordered.
+// ---------------------------------------------------------------------------
+
+export const orderStatus = pgEnum("order_status", [
+  "pending", // placed; Medistan has not confirmed it or been paid yet
+  "paid",
+  "shipped",
+  "delivered",
+  "cancelled",
+]);
+
+export const orders = pgTable(
+  "orders",
+  {
+    /** Random id used in URLs. */
+    id: text("id").primaryKey(),
+    /** Human-facing sequence, shown as MD-1001. */
+    number: integer("number").notNull().unique().generatedAlwaysAsIdentity({ startWith: 1001 }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "restrict" }),
+    status: orderStatus("status").notNull().default("pending"),
+
+    subtotalCents: bigint("subtotal_cents", { mode: "number" }).notNull(),
+    /** Set by an admin once the shipping cost is known; NULL until then. */
+    shippingCents: bigint("shipping_cents", { mode: "number" }),
+
+    recipientName: text("recipient_name").notNull(),
+    clinicName: text("clinic_name").notNull(),
+    phone: text("phone").notNull(),
+    country: text("country").notNull(),
+    addressLine1: text("address_line1").notNull(),
+    addressLine2: text("address_line2"),
+    city: text("city").notNull(),
+    region: text("region"),
+    postalCode: text("postal_code").notNull(),
+    /** Free text from the buyer. */
+    note: text("note"),
+
+    carrier: text("carrier"),
+    trackingNumber: text("tracking_number"),
+    shippedAt: timestamp("shipped_at", { withTimezone: true }),
+    deliveredAt: timestamp("delivered_at", { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [index("orders_user_id_idx").on(t.userId), index("orders_status_idx").on(t.status)]
+);
+
+export const orderItems = pgTable(
+  "order_items",
+  {
+    id: text("id").primaryKey(),
+    orderId: text("order_id")
+      .notNull()
+      .references(() => orders.id, { onDelete: "cascade" }),
+    /** Kept for reference only — deliberately not a foreign key. */
+    variantId: text("variant_id").notNull(),
+    productSlug: text("product_slug").notNull(),
+    productName: text("product_name").notNull(),
+    label: text("label").notNull(),
+    sku: text("sku"),
+    unitPriceCents: integer("unit_price_cents").notNull(),
+    quantity: integer("quantity").notNull(),
+    lineTotalCents: bigint("line_total_cents", { mode: "number" }).notNull(),
+  },
+  (t) => [
+    index("order_items_order_id_idx").on(t.orderId),
+    check("order_items_quantity_positive", sql`${t.quantity} > 0`),
+  ]
+);
+
+export type Order = typeof orders.$inferSelect;
+export type OrderItem = typeof orderItems.$inferSelect;
+export type OrderStatus = (typeof orderStatus.enumValues)[number];
 
 export type User = typeof users.$inferSelect;
 export type DentistProfile = typeof dentistProfiles.$inferSelect;

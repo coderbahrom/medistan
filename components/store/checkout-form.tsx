@@ -1,0 +1,155 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { fieldInput, fieldLabel } from "@/components/auth/clinic-fields";
+import { announceCartChanged } from "./cart-events";
+
+export interface CheckoutCopy {
+  shippingAddress: string;
+  recipientName: string;
+  clinicName: string;
+  phone: string;
+  country: string;
+  countryPlaceholder: string;
+  addressLine1: string;
+  addressLine2: string;
+  city: string;
+  region: string;
+  postalCode: string;
+  orderNote: string;
+  placeOrder: string;
+  placing: string;
+  checkoutNote: string;
+  errAddress: string;
+  errEmptyCart: string;
+  errOrder: string;
+}
+
+export interface CheckoutDefaults {
+  recipientName: string;
+  clinicName: string;
+  phone: string;
+  country: string;
+}
+
+export function CheckoutForm({
+  lang,
+  t,
+  countries,
+  defaults,
+}: {
+  lang: string;
+  t: CheckoutCopy;
+  countries: { code: string; name: string }[];
+  defaults: CheckoutDefaults;
+}) {
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError(null);
+    setBusy(true);
+    try {
+      const response = await fetch("/api/orders", { method: "POST", body: new FormData(event.currentTarget) });
+      const data = (await response.json()) as { id?: string; error?: string };
+      if (response.ok && data.id) {
+        announceCartChanged(0);
+        router.push(`/${lang}/account/orders/${data.id}?placed=1`);
+        return;
+      }
+      setError(data.error === "address" ? t.errAddress : data.error === "empty-cart" ? t.errEmptyCart : t.errOrder);
+    } catch {
+      setError(t.errOrder);
+    }
+    setBusy(false);
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="space-y-4">
+      <h2 className="text-lg font-semibold tracking-tight text-slate-900">{t.shippingAddress}</h2>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="recipientName" className={fieldLabel}>{t.recipientName}</label>
+          <Input id="recipientName" name="recipientName" required maxLength={120} autoComplete="name" defaultValue={defaults.recipientName} className={fieldInput} />
+        </div>
+        <div>
+          <label htmlFor="clinicName" className={fieldLabel}>{t.clinicName}</label>
+          <Input id="clinicName" name="clinicName" required maxLength={200} autoComplete="organization" defaultValue={defaults.clinicName} className={fieldInput} />
+        </div>
+      </div>
+      <div>
+        <label htmlFor="addressLine1" className={fieldLabel}>{t.addressLine1}</label>
+        <Input id="addressLine1" name="addressLine1" required maxLength={200} autoComplete="address-line1" className={fieldInput} />
+      </div>
+      <div>
+        <label htmlFor="addressLine2" className={fieldLabel}>{t.addressLine2}</label>
+        <Input id="addressLine2" name="addressLine2" maxLength={200} autoComplete="address-line2" className={fieldInput} />
+      </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div>
+          <label htmlFor="city" className={fieldLabel}>{t.city}</label>
+          <Input id="city" name="city" required maxLength={100} autoComplete="address-level2" className={fieldInput} />
+        </div>
+        <div>
+          <label htmlFor="region" className={fieldLabel}>{t.region}</label>
+          <Input id="region" name="region" maxLength={100} autoComplete="address-level1" className={fieldInput} />
+        </div>
+        <div>
+          <label htmlFor="postalCode" className={fieldLabel}>{t.postalCode}</label>
+          <Input id="postalCode" name="postalCode" required maxLength={20} autoComplete="postal-code" dir="ltr" className={fieldInput} />
+        </div>
+      </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="country" className={fieldLabel}>{t.country}</label>
+          <select
+            id="country"
+            name="country"
+            required
+            defaultValue={defaults.country}
+            autoComplete="country"
+            className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <option value="" disabled>{t.countryPlaceholder}</option>
+            {countries.map((c) => (
+              <option key={c.code} value={c.code}>{c.name}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="phone" className={fieldLabel}>{t.phone}</label>
+          <Input id="phone" name="phone" type="tel" required maxLength={40} autoComplete="tel" dir="ltr" defaultValue={defaults.phone} className={fieldInput} />
+        </div>
+      </div>
+      <div>
+        <label htmlFor="note" className={fieldLabel}>{t.orderNote}</label>
+        <textarea
+          id="note"
+          name="note"
+          maxLength={1000}
+          rows={3}
+          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+        />
+      </div>
+
+      {error && (
+        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p>
+      )}
+
+      <p className="text-xs leading-relaxed text-slate-500">{t.checkoutNote}</p>
+      <button
+        type="submit"
+        disabled={busy}
+        className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-full bg-slate-900 px-8 text-[15px] text-white hover:bg-slate-800 disabled:opacity-60")}
+      >
+        {busy ? t.placing : t.placeOrder}
+      </button>
+    </form>
+  );
+}
