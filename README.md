@@ -20,6 +20,24 @@ npm run dev
 `GET /api/health` returns `{"status":"ok","db":"ok"}` when the app can reach
 the database, and 503 when it cannot.
 
+## Accounts and dentist verification
+
+Off unless `NEXT_PUBLIC_ACCOUNTS_ENABLED=true` at build time; while off, every
+account route answers 404. `.env.example` turns it on for local development.
+`BETTER_AUTH_URL` must be the exact origin the site is opened on — locally,
+the URL `npm run dev` prints.
+
+A dentist registers at `/<lang>/register`, then sends clinic details and a
+licence document from `/<lang>/account`. An admin approves or rejects it at
+`/<lang>/admin/dentists`. Licence files are stored in `./uploads`, outside
+`public/`, and served to admins only.
+
+There is no admin sign-up. Register the account normally, then promote it:
+
+```bash
+npm run admin:grant -- someone@example.com
+```
+
 ## Where things live
 
 | Path | What |
@@ -28,6 +46,7 @@ the database, and 503 when it cannot.
 | `dictionaries/*.json` | All copy, per locale (en, ar, fr, de, ru) |
 | `db/schema.ts` | Database tables; `db/migrations/` is generated from it |
 | `lib/` | SEO helpers, catalogue localisation, filtering, WhatsApp links |
+| `lib/auth.ts` | Auth configuration (Better Auth); `components/auth/` holds the forms |
 
 After changing `db/schema.ts`, run `npm run db:generate` and commit the new
 migration file with the change.
@@ -38,7 +57,14 @@ migration file with the change.
 Only Caddy is exposed; the database has no public port.
 
 ```bash
-# on the server, with SITE_DOMAIN and POSTGRES_PASSWORD in .env.production
+# on the server, with SITE_DOMAIN, POSTGRES_PASSWORD, BETTER_AUTH_SECRET and
+# NEXT_PUBLIC_ACCOUNTS_ENABLED=true in .env.production
 docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
 docker compose -f docker-compose.prod.yml --env-file .env.production run --rm migrate
+```
+
+To make an account an admin on the server:
+
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env.production run --rm migrate npx tsx db/grant-admin.ts someone@example.com
 ```

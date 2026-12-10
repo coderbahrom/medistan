@@ -14,6 +14,8 @@ import {
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { waMsg } from "@/lib/whatsapp";
+import { ACCOUNTS_ENABLED } from "@/lib/accounts";
+import { AccountLink } from "@/components/auth/account-link";
 
 const LOCALES = [
   { code: "en", label: "English" },
@@ -29,6 +31,7 @@ type NavT = {
   about: string;
   contact: string;
   signIn: string;
+  account: string;
   requestQuote: string;
   boneGraftMaterials: string;
   membranes: string;
@@ -221,12 +224,21 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
             )}
           </div>
 
-          <a
-            href={`/${lang}/#contact`}
-            className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hidden h-9 text-slate-700 hover:bg-slate-100 hover:text-slate-900 lg:inline-flex")}
-          >
-            {t.signIn}
-          </a>
+          {ACCOUNTS_ENABLED ? (
+            <AccountLink
+              lang={lang}
+              signInLabel={t.signIn}
+              accountLabel={t.account}
+              className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hidden h-9 text-slate-700 hover:bg-slate-100 hover:text-slate-900 lg:inline-flex")}
+            />
+          ) : (
+            <a
+              href={`/${lang}/#contact`}
+              className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hidden h-9 text-slate-700 hover:bg-slate-100 hover:text-slate-900 lg:inline-flex")}
+            >
+              {t.signIn}
+            </a>
+          )}
           <a
             href={waMsg.homepageQuote}
             target="_blank"
@@ -301,6 +313,15 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
                 {item.label}
               </a>
             ))}
+
+            {ACCOUNTS_ENABLED && (
+              <AccountLink
+                lang={lang}
+                signInLabel={t.signIn}
+                accountLabel={t.account}
+                className="flex items-center py-3 text-sm font-medium text-slate-900"
+              />
+            )}
 
             {/* Mobile language switcher */}
             <div className="py-3">

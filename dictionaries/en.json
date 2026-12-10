@@ -10,7 +10,8 @@
     "membranes": "Membranes",
     "viewAllBoneGrafts": "View all bone grafts",
     "viewAllMembranes": "View all membranes",
-    "viewAllProducts": "View all products"
+    "viewAllProducts": "View all products",
+    "account": "Account"
   },
   "lang": {
     "switcher": "Language",
@@ -483,5 +484,50 @@
         "a": "Yes — in GTR for periodontal defects, a membrane alone is used to exclude epithelial and connective tissue. However, for most GBR bone augmentation procedures, combining a membrane with a bone graft material significantly improves volumetric outcomes."
       }
     ]
+  },
+  "auth": {
+    "registerTitle": "Create a professional account",
+    "registerSubtitle": "For dentists and dental clinics. Prices and ordering open once we have verified your licence.",
+    "name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 10 characters.",
+    "createAccount": "Create account",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "loginTitle": "Sign in",
+    "loginSubtitle": "Access your Medistan professional account.",
+    "noAccount": "New to Medistan?",
+    "register": "Create an account",
+    "signOut": "Sign out",
+    "working": "Please wait…",
+    "accountTitle": "Your account",
+    "signedInAs": "Signed in as {email}",
+    "profileTitle": "Professional verification",
+    "profileIntro": "We supply licensed dental professionals only. Send us your clinic details and a copy of your licence; we review requests within one business day.",
+    "clinicName": "Clinic or practice name",
+    "country": "Country",
+    "countryPlaceholder": "Select a country",
+    "phone": "Phone (with country code)",
+    "licenseNumber": "Licence / registration number",
+    "licenseDocument": "Licence document",
+    "licenseHint": "PDF, JPG, PNG or WebP, up to 5 MB.",
+    "submitProfile": "Send for verification",
+    "pendingTitle": "Verification in progress",
+    "pendingBody": "We have your details and are checking your licence. You will be able to see prices and place orders as soon as the account is approved.",
+    "approvedTitle": "Account verified",
+    "approvedBody": "Your professional account is approved.",
+    "rejectedTitle": "We could not verify your account",
+    "rejectedBody": "Please check the note below, correct your details and send them again.",
+    "reviewNote": "Note from Medistan",
+    "dealerNote": "Distributor or dealer? Pricing is agreed individually — contact us on WhatsApp.",
+    "errGeneric": "Something went wrong. Please try again.",
+    "errInvalidCredentials": "Wrong email or password.",
+    "errEmailTaken": "An account with this email already exists.",
+    "errPasswordShort": "The password must be at least 10 characters.",
+    "errInvalidEmail": "Please enter a valid email address.",
+    "errRequired": "Please fill in every field and attach your licence.",
+    "errFileTooLarge": "The file is larger than 5 MB.",
+    "errFileType": "The file must be a PDF, JPG, PNG or WebP."
   }
 }

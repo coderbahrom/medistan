@@ -10,7 +10,8 @@
     "membranes": "Membranen",
     "viewAllBoneGrafts": "Alle Knochentransplantate ansehen",
     "viewAllMembranes": "Alle Membranen ansehen",
-    "viewAllProducts": "Alle Produkte ansehen"
+    "viewAllProducts": "Alle Produkte ansehen",
+    "account": "Konto"
   },
   "lang": {
     "switcher": "Sprache",
@@ -483,5 +484,50 @@
         "a": "Ja — bei der GTR parodontaler Defekte wird die Membran allein eingesetzt, um Epithel und Bindegewebe auszuschließen. Bei den meisten GBR-Augmentationen verbessert die Kombination aus Membran und Knochenersatzmaterial das volumetrische Ergebnis jedoch deutlich."
       }
     ]
+  },
+  "auth": {
+    "registerTitle": "Fachkonto erstellen",
+    "registerSubtitle": "Für Zahnärztinnen, Zahnärzte und Praxen. Preise und Bestellung werden freigeschaltet, sobald wir Ihre Approbation geprüft haben.",
+    "name": "Vollständiger Name",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "passwordHint": "Mindestens 10 Zeichen.",
+    "createAccount": "Konto erstellen",
+    "haveAccount": "Sie haben bereits ein Konto?",
+    "signIn": "Anmelden",
+    "loginTitle": "Anmelden",
+    "loginSubtitle": "Melden Sie sich in Ihrem Medistan-Fachkonto an.",
+    "noAccount": "Neu bei Medistan?",
+    "register": "Konto erstellen",
+    "signOut": "Abmelden",
+    "working": "Bitte warten…",
+    "accountTitle": "Ihr Konto",
+    "signedInAs": "Angemeldet als {email}",
+    "profileTitle": "Fachliche Verifizierung",
+    "profileIntro": "Wir beliefern ausschließlich zugelassene zahnmedizinische Fachkräfte. Senden Sie uns Ihre Praxisdaten und eine Kopie Ihrer Zulassung; wir prüfen Anfragen innerhalb eines Werktags.",
+    "clinicName": "Name der Praxis oder Klinik",
+    "country": "Land",
+    "countryPlaceholder": "Land auswählen",
+    "phone": "Telefon (mit Ländervorwahl)",
+    "licenseNumber": "Zulassungs- / Registrierungsnummer",
+    "licenseDocument": "Zulassungsnachweis",
+    "licenseHint": "PDF, JPG, PNG oder WebP, bis 5 MB.",
+    "submitProfile": "Zur Prüfung senden",
+    "pendingTitle": "Prüfung läuft",
+    "pendingBody": "Wir haben Ihre Angaben erhalten und prüfen Ihre Zulassung. Sobald das Konto freigegeben ist, sehen Sie Preise und können bestellen.",
+    "approvedTitle": "Konto verifiziert",
+    "approvedBody": "Ihr Fachkonto ist freigegeben.",
+    "rejectedTitle": "Wir konnten Ihr Konto nicht verifizieren",
+    "rejectedBody": "Bitte lesen Sie den Hinweis unten, korrigieren Sie Ihre Angaben und senden Sie sie erneut.",
+    "reviewNote": "Hinweis von Medistan",
+    "dealerNote": "Händler oder Distributor? Preise werden individuell vereinbart — schreiben Sie uns per WhatsApp.",
+    "errGeneric": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "errInvalidCredentials": "E-Mail oder Passwort ist falsch.",
+    "errEmailTaken": "Mit dieser E-Mail existiert bereits ein Konto.",
+    "errPasswordShort": "Das Passwort muss mindestens 10 Zeichen lang sein.",
+    "errInvalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "errRequired": "Bitte füllen Sie alle Felder aus und fügen Sie Ihre Zulassung bei.",
+    "errFileTooLarge": "Die Datei ist größer als 5 MB.",
+    "errFileType": "Die Datei muss ein PDF, JPG, PNG oder WebP sein."
   }
 }
