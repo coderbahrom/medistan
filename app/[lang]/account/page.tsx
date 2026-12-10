@@ -44,6 +44,12 @@ export default async function AccountPage({
               </p>
             </div>
             <div className="flex items-center gap-3">
+              <Link
+                href={`/${lang}/account/orders`}
+                className="text-xs font-medium text-slate-900 underline-offset-4 hover:underline"
+              >
+                {dict.orders.myOrders}
+              </Link>
               {user.role === "admin" && (
                 <Link href="/admin" className="text-xs font-medium text-slate-900 underline-offset-4 hover:underline">
                   Admin

@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Tag, Users } from "lucide-react";
+import { Package, Tag, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
+  { href: "/admin/orders", label: "Orders", icon: Package },
   { href: "/admin/prices", label: "Prices", icon: Tag },
   { href: "/admin/customers", label: "Customers", icon: Users },
 ];
 
-export function AdminNav() {
+export function AdminNav({ pendingOrders }: { pendingOrders: number }) {
   const pathname = usePathname();
   return (
     <nav aria-label="Admin" className="flex gap-1 lg:flex-col">
@@ -28,6 +29,11 @@ export function AdminNav() {
           >
             <Icon className="h-4 w-4" strokeWidth={1.75} />
             {label}
+            {href === "/admin/orders" && pendingOrders > 0 && (
+              <span className="ms-auto rounded-full bg-amber-400 px-1.5 text-[10px] font-semibold text-slate-900">
+                {pendingOrders}
+              </span>
+            )}
           </Link>
         );
       })}

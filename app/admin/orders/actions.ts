@@ -1,0 +1,72 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { eq } from "drizzle-orm";
+import { getDb } from "@/db";
+import { orders } from "@/db/schema";
+import { requireAdmin } from "@/lib/admin";
+import { isCarrier, isOrderStatus } from "@/lib/order-shared";
+import { parsePriceToCents } from "@/lib/variants";
+
+export type UpdateOrderState =
+  | { status: "idle" }
+  | { status: "saved"; at: number }
+  | {
+      status: "error";
+      message: string;
+      /** What was typed, so the form can show it again instead of resetting. */
+      values: { status: string; shipping: string; carrier: string; trackingNumber: string };
+    };
+
+/** Sets an order's status, shipping cost, courier and tracking number. */
+export async function updateOrder(
+  _previous: UpdateOrderState,
+  formData: FormData
+): Promise<UpdateOrderState> {
+  await requireAdmin();
+
+  const orderId = String(formData.get("orderId") ?? "");
+  const status = String(formData.get("status") ?? "");
+  const carrier = String(formData.get("carrier") ?? "");
+  const trackingNumber = String(formData.get("trackingNumber") ?? "").trim().slice(0, 100);
+  const shipping = String(formData.get("shipping") ?? "");
+  const shippingCents = parsePriceToCents(shipping);
+
+  const fail = (message: string): UpdateOrderState => ({
+    status: "error",
+    message,
+    values: { status, shipping, carrier, trackingNumber },
+  });
+
+  if (!orderId || !isOrderStatus(status)) return fail("Choose a status.");
+  if (carrier && !isCarrier(carrier)) return fail("Unknown courier.");
+  if (shippingCents === undefined) {
+    return fail("Shipping cost must be a number such as 35 or 35.50, or empty.");
+  }
+  if (trackingNumber && !carrier) return fail("Choose the courier for this tracking number.");
+
+  const db = getDb();
+  const [current] = await db
+    .select({ shippedAt: orders.shippedAt, deliveredAt: orders.deliveredAt })
+    .from(orders)
+    .where(eq(orders.id, orderId));
+  if (!current) return fail("Order not found.");
+
+  const now = new Date();
+  await db
+    .update(orders)
+    .set({
+      status,
+      shippingCents,
+      carrier: carrier || null,
+      trackingNumber: trackingNumber || null,
+      // Stamped the first time the order reaches each stage, and kept after.
+      shippedAt: current.shippedAt ?? (status === "shipped" || status === "delivered" ? now : null),
+      deliveredAt: current.deliveredAt ?? (status === "delivered" ? now : null),
+    })
+    .where(eq(orders.id, orderId));
+
+  revalidatePath("/admin/orders");
+  revalidatePath(`/admin/orders/${orderId}`);
+  return { status: "saved", at: Date.now() };
+}

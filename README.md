@@ -40,11 +40,25 @@ pages stay static: the buy box fetches prices per visitor from
 `/api/store/variants`. The cart is stored in the database, so it follows the
 account. A price is never read from a request — only the size and quantity.
 
+## Orders
+
+From the cart a buyer goes to `/<lang>/checkout`, gives a delivery address and
+places the order. No payment is taken: the order starts as `pending`, and
+Medistan confirms it, sets the shipping cost and sends a payment link by hand.
+
+An order is a snapshot — product names, sizes, prices and the address are
+copied in when it is placed. Prices come from the database at that moment,
+never from the request. Buyers see their orders, and any tracking number with
+a link to the courier, under `/<lang>/account/orders`.
+
 ## Admin
 
 `/admin` — English only, no locale prefix, admins only (a 404 for any other
 signed-in account).
 
+- **Orders** — every order, with the status, shipping cost, courier and
+  tracking number to fill in as it moves along. The sidebar shows how many are
+  still pending.
 - **Prices** — the dentist price of every product size, in USD, and whether
   the size is on sale. An empty price means "price on request".
 - **Customers** — every registered account with its clinic details.
