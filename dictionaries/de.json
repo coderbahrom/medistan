@@ -11,7 +11,8 @@
     "viewAllBoneGrafts": "Alle Knochentransplantate ansehen",
     "viewAllMembranes": "Alle Membranen ansehen",
     "viewAllProducts": "Alle Produkte ansehen",
-    "account": "Konto"
+    "account": "Konto",
+    "cart": "Warenkorb"
   },
   "lang": {
     "switcher": "Sprache",
@@ -521,5 +522,27 @@
     "saveDetails": "Angaben speichern",
     "saved": "Angaben gespeichert.",
     "detailsMissing": "Ergänzen Sie Ihre Praxisdaten, um Preise zu sehen und zu bestellen."
+  },
+  "store": {
+    "cart": "Warenkorb",
+    "signInForPrices": "Melden Sie sich an, um Preise zu sehen und online zu bestellen.",
+    "addDetailsForPrices": "Ergänzen Sie Ihre Praxisdaten, um Preise zu sehen und zu bestellen.",
+    "addDetails": "Praxisdaten ergänzen",
+    "size": "Größe",
+    "quantity": "Menge",
+    "priceOnRequest": "Preis auf Anfrage",
+    "addToCart": "In den Warenkorb",
+    "added": "Zum Warenkorb hinzugefügt.",
+    "viewCart": "Warenkorb ansehen",
+    "cartTitle": "Ihr Warenkorb",
+    "cartEmpty": "Ihr Warenkorb ist leer.",
+    "browseProducts": "Produkte ansehen",
+    "unitPrice": "Stückpreis",
+    "subtotal": "Zwischensumme",
+    "total": "Gesamt",
+    "remove": "Entfernen",
+    "unavailable": "Nicht mehr verfügbar",
+    "totalNote": "Versand und etwaige Einfuhrabgaben werden mit Ihrer Bestellung bestätigt.",
+    "errCart": "Der Warenkorb konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut."
   }
 }

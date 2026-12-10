@@ -11,7 +11,8 @@
     "viewAllBoneGrafts": "View all bone grafts",
     "viewAllMembranes": "View all membranes",
     "viewAllProducts": "View all products",
-    "account": "Account"
+    "account": "Account",
+    "cart": "Cart"
   },
   "lang": {
     "switcher": "Language",
@@ -521,5 +522,27 @@
     "saveDetails": "Save details",
     "saved": "Details saved.",
     "detailsMissing": "Add your clinic details to see prices and place orders."
+  },
+  "store": {
+    "cart": "Cart",
+    "signInForPrices": "Sign in to see prices and order online.",
+    "addDetailsForPrices": "Add your clinic details to see prices and order.",
+    "addDetails": "Add clinic details",
+    "size": "Size",
+    "quantity": "Quantity",
+    "priceOnRequest": "Price on request",
+    "addToCart": "Add to cart",
+    "added": "Added to cart.",
+    "viewCart": "View cart",
+    "cartTitle": "Your cart",
+    "cartEmpty": "Your cart is empty.",
+    "browseProducts": "Browse products",
+    "unitPrice": "Unit price",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "remove": "Remove",
+    "unavailable": "No longer available",
+    "totalNote": "Shipping and any import duties are confirmed with your order.",
+    "errCart": "Could not update the cart. Please try again."
   }
 }

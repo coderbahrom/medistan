@@ -18,6 +18,8 @@ import type { Product } from "@/data/products";
 import { getDictionary, hasLocale, locales } from "../../dictionaries";
 import type { Dictionary } from "../../dictionaries";
 import { ProductQuoteButton } from "./quote-button";
+import { ProductPurchase } from "@/components/store/product-purchase";
+import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import {
   localizeProduct,
   localizeProducts,
@@ -247,6 +249,14 @@ export default async function ProductDetailPage({
                   </span>
                 ))}
               </div>
+
+              {ACCOUNTS_ENABLED && (
+                <ProductPurchase
+                  productSlug={product.slug}
+                  lang={lang}
+                  t={{ ...dict.store, signIn: dict.auth.signIn, createAccount: dict.auth.createAccount }}
+                />
+              )}
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <ProductQuoteButton

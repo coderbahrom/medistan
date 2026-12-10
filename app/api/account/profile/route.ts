@@ -3,6 +3,7 @@ import { dentistProfiles } from "@/db/schema";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { getSessionUser } from "@/lib/auth";
 import { isCountryCode } from "@/lib/countries";
+import { isSameOrigin } from "@/lib/http";
 
 export const dynamic = "force-dynamic";
 
@@ -13,20 +14,6 @@ function field(form: FormData, name: string, max: number): string | null {
   if (typeof value !== "string") return null;
   const trimmed = value.trim();
   return trimmed.length > 0 && trimmed.length <= max ? trimmed : null;
-}
-
-/**
- * The session cookie is SameSite=Lax, which already keeps it off cross-site
- * POSTs; checking Origin as well costs nothing. The expected origin is the
- * configured public URL — behind a reverse proxy the Host header is not a
- * reliable stand-in for it.
- */
-function isSameOrigin(request: Request): boolean {
-  const origin = request.headers.get("origin");
-  if (!origin) return true;
-  const publicUrl = process.env.BETTER_AUTH_URL;
-  if (publicUrl) return origin === new URL(publicUrl).origin;
-  return new URL(origin).host === request.headers.get("host");
 }
 
 /** Save or update the signed-in buyer's clinic details. */
