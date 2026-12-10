@@ -85,17 +85,14 @@ migration file with the change.
 ## Production (single VPS)
 
 `docker-compose.prod.yml` runs Caddy (automatic TLS), the app and Postgres.
-Only Caddy is exposed; the database has no public port.
+Only Caddy is exposed; the database has no public port. The step-by-step
+guide — first-time server setup, deploying, backups and moving the domain —
+is in [deploy/README.md](deploy/README.md).
 
 ```bash
-# on the server, with SITE_DOMAIN, POSTGRES_PASSWORD, BETTER_AUTH_SECRET and
-# NEXT_PUBLIC_ACCOUNTS_ENABLED=true in .env.production
-docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
-docker compose -f docker-compose.prod.yml --env-file .env.production run --rm migrate
+./deploy/deploy.sh    # build, migrate, sync sizes, start
+./deploy/backup.sh    # dump the database to /var/backups/medistan
 ```
 
-To make an account an admin on the server:
-
-```bash
-docker compose -f docker-compose.prod.yml --env-file .env.production run --rm migrate npx tsx db/grant-admin.ts someone@example.com
-```
+CI (`.github/workflows/ci.yml`) runs types, lint, the migrations against an
+empty database and a production build on every pull request.

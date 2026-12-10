@@ -6,6 +6,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Self-contained server bundle for the Docker image (see Dockerfile).
   output: "standalone",
+  // Do not advertise the framework in every response.
+  poweredByHeader: false,
   // Pin both roots to this project. Without it Next walks up to the nearest
   // lockfile, and a stray one in a parent folder changes where the standalone
   // server.js lands.
