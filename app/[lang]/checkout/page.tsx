@@ -57,8 +57,8 @@ export default async function CheckoutPage({
                 {lines.map((l) => (
                   <li key={l.variantId} className="flex items-start justify-between gap-4 py-3">
                     <div className="min-w-0">
-                      <div className="font-medium text-slate-900">{l.productName}</div>
-                      <div className="text-xs text-slate-500">{l.label} × {l.quantity}</div>
+                      <div className="font-medium text-slate-900"><bdi>{l.productName}</bdi></div>
+                      <div className="text-xs text-slate-500"><bdi>{l.label}</bdi> × {l.quantity}</div>
                     </div>
                     <div className="shrink-0 font-medium">{formatUsd(l.lineTotalCents!)}</div>
                   </li>

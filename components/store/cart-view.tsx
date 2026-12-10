@@ -96,9 +96,9 @@ export function CartView({ initial, lang, t }: { initial: CartData; lang: string
               </Link>
               <div className="min-w-0 flex-1">
                 <Link href={`/${lang}/products/${line.productSlug}`} className="text-sm font-semibold text-slate-900 hover:underline">
-                  {line.productName}
+                  <bdi>{line.productName}</bdi>
                 </Link>
-                <div className="mt-0.5 text-xs text-slate-500">{line.label}</div>
+                <div className="mt-0.5 text-xs text-slate-500"><bdi>{line.label}</bdi></div>
                 <div className="mt-1 text-xs text-slate-600">
                   {available ? (
                     <>{t.unitPrice}: {formatUsd(line.unitPriceCents!)}</>

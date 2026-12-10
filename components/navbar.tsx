@@ -147,7 +147,7 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
                       {boneGrafts.map((p) => (
                         <li key={p.slug} role="none">
                           <Link href={`/${lang}/products/${p.slug}`} role="menuitem" className="flex flex-col rounded-lg px-3 py-2.5 transition-colors hover:bg-slate-50 focus:bg-slate-50 focus:outline-none">
-                            <span className="text-sm font-semibold text-slate-900">{p.name}</span>
+                            <span className="text-sm font-semibold text-slate-900"><bdi>{p.name}</bdi></span>
                             <span className="mt-0.5 text-[11px] text-slate-500">{p.spec}</span>
                           </Link>
                         </li>
@@ -155,7 +155,7 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
                     </ul>
                     <div className="mt-3 border-t border-slate-100 pt-3">
                       <Link href={`/${lang}/products/bone-graft-material`} role="menuitem" className="flex items-center gap-1 text-xs font-medium text-slate-900 hover:underline">
-                        {t.viewAllBoneGrafts} <ArrowRight className="h-3 w-3" />
+                        {t.viewAllBoneGrafts} <ArrowRight className="rtl:rotate-180 h-3 w-3" />
                       </Link>
                     </div>
                   </div>
@@ -166,7 +166,7 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
                       {membranes.map((p) => (
                         <li key={p.slug} role="none">
                           <Link href={`/${lang}/products/${p.slug}`} role="menuitem" className="flex flex-col rounded-lg px-3 py-2.5 transition-colors hover:bg-slate-50 focus:bg-slate-50 focus:outline-none">
-                            <span className="text-sm font-semibold text-slate-900">{p.name}</span>
+                            <span className="text-sm font-semibold text-slate-900"><bdi>{p.name}</bdi></span>
                             <span className="mt-0.5 text-[11px] text-slate-500">{p.spec}</span>
                           </Link>
                         </li>
@@ -174,14 +174,14 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
                     </ul>
                     <div className="mt-3 border-t border-slate-100 pt-3">
                       <Link href={`/${lang}/products/membrane`} role="menuitem" className="flex items-center gap-1 text-xs font-medium text-slate-900 hover:underline">
-                        {t.viewAllMembranes} <ArrowRight className="h-3 w-3" />
+                        {t.viewAllMembranes} <ArrowRight className="rtl:rotate-180 h-3 w-3" />
                       </Link>
                     </div>
                   </div>
                 </div>
                 <div className="border-t border-slate-100 bg-slate-50 px-5 py-3">
                   <Link href={`/${lang}/products`} role="menuitem" className="flex items-center justify-center gap-1.5 text-sm font-medium text-slate-900 hover:underline">
-                    {t.viewAllProducts} <ArrowRight className="h-3.5 w-3.5" />
+                    {t.viewAllProducts} <ArrowRight className="rtl:rotate-180 h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
@@ -208,13 +208,13 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
               <ChevronDown className={cn("h-3 w-3 transition-transform", langOpen && "rotate-180")} />
             </button>
             {langOpen && (
-              <div className="absolute right-0 top-full mt-1 w-36 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg shadow-slate-200/50">
+              <div className="absolute end-0 top-full mt-1 w-36 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg shadow-slate-200/50">
                 {LOCALES.map((l) => (
                   <button
                     key={l.code}
                     onClick={() => { switchLocale(l.code); setLangOpen(false); }}
                     className={cn(
-                      "flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition-colors hover:bg-slate-50",
+                      "flex w-full items-center gap-2 px-3 py-2 text-start text-sm transition-colors hover:bg-slate-50",
                       l.code === lang ? "font-semibold text-slate-900" : "text-slate-600"
                     )}
                   >
@@ -249,7 +249,7 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
             className={cn(buttonVariants({ size: "sm" }), "hidden h-9 rounded-full bg-slate-900 px-5 text-white hover:bg-slate-800 md:inline-flex")}
           >
             {t.requestQuote}
-            <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+            <ArrowRight className="rtl:rotate-180 ms-1.5 h-3.5 w-3.5" />
           </a>
           <button
             type="button"
@@ -278,30 +278,30 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
                 <ChevronDown className={cn("h-4 w-4 text-slate-500 transition-transform", mobileProdOpen && "rotate-180")} />
               </button>
               {mobileProdOpen && (
-                <div className="pb-3 pl-3">
+                <div className="pb-3 ps-3">
                   <div className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500">{t.boneGraftMaterials}</div>
                   {boneGrafts.map((p) => (
                     <Link key={p.slug} href={`/${lang}/products/${p.slug}`} className="flex flex-col py-2">
-                      <span className="text-sm font-semibold text-slate-900">{p.name}</span>
+                      <span className="text-sm font-semibold text-slate-900"><bdi>{p.name}</bdi></span>
                       <span className="text-[11px] text-slate-500">{p.spec}</span>
                     </Link>
                   ))}
                   <Link href={`/${lang}/products/bone-graft-material`} className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-700 hover:text-slate-900">
-                    {t.viewAllBoneGrafts} <ArrowRight className="h-3 w-3" />
+                    {t.viewAllBoneGrafts} <ArrowRight className="rtl:rotate-180 h-3 w-3" />
                   </Link>
 
                   <div className="mb-2 mt-4 text-[10px] font-semibold uppercase tracking-widest text-slate-500">{t.membranes}</div>
                   {membranes.map((p) => (
                     <Link key={p.slug} href={`/${lang}/products/${p.slug}`} className="flex flex-col py-2">
-                      <span className="text-sm font-semibold text-slate-900">{p.name}</span>
+                      <span className="text-sm font-semibold text-slate-900"><bdi>{p.name}</bdi></span>
                       <span className="text-[11px] text-slate-500">{p.spec}</span>
                     </Link>
                   ))}
                   <Link href={`/${lang}/products/membrane`} className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-700 hover:text-slate-900">
-                    {t.viewAllMembranes} <ArrowRight className="h-3 w-3" />
+                    {t.viewAllMembranes} <ArrowRight className="rtl:rotate-180 h-3 w-3" />
                   </Link>
                   <Link href={`/${lang}/products`} className="mt-3 flex items-center gap-1 text-xs font-semibold text-slate-900 underline underline-offset-2">
-                    {t.viewAllProducts} <ArrowRight className="h-3 w-3" />
+                    {t.viewAllProducts} <ArrowRight className="rtl:rotate-180 h-3 w-3" />
                   </Link>
                 </div>
               )}
@@ -354,7 +354,7 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
                 rel="noopener noreferrer"
                 className={cn(buttonVariants({ size: "sm" }), "w-full justify-center rounded-full bg-slate-900 text-white")}
               >
-                <MessageCircle className="mr-2 h-4 w-4" />
+                <MessageCircle className="me-2 h-4 w-4" />
                 {t.requestQuote}
               </a>
             </div>

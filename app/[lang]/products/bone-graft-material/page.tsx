@@ -34,7 +34,7 @@ export async function generateMetadata({
       url: localeUrl(locale, "/products/bone-graft-material"),
       locale: OG_LOCALE[locale],
       alternateLocale: ogAlternateLocales(locale),
-      images: [{ url: "/og/bone-graft-material.svg", width: 1200, height: 630 }],
+      images: [{ url: "/og/bone-graft-material.jpg", width: 1200, height: 630 }],
     },
   };
 }

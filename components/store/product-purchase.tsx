@@ -161,7 +161,7 @@ export function ProductPurchase({
                 }}
                 className="sr-only"
               />
-              <span className="block text-xs font-semibold text-slate-900">{v.label}</span>
+              <span className="block text-xs font-semibold text-slate-900"><bdi>{v.label}</bdi></span>
               <span className="block text-xs text-slate-600">
                 {v.priceUsdCents === null ? t.priceOnRequest : formatUsd(v.priceUsdCents)}
               </span>

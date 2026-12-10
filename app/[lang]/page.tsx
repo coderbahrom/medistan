@@ -145,7 +145,7 @@ function Hero({ lang, t }: { lang: string; t: Dictionary }) {
               )}
             >
               {t.common.exploreCatalog}
-              <ArrowRight className="ml-2 h-4 w-4" />
+              <ArrowRight className="rtl:rotate-180 ms-2 h-4 w-4" />
             </Link>
             <a
               href={waMsg.homepageQuote}
@@ -180,12 +180,14 @@ function Hero({ lang, t }: { lang: string; t: Dictionary }) {
 
 function RegenerativeVisual({ t }: { t: Dictionary["common"] }) {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-md">
+    // The labels inside the illustration are Latin technical shorthand. Forcing
+    // left-to-right keeps "0.2–1.0 mm" from being reordered on the Arabic page.
+    <div dir="ltr" className="relative mx-auto aspect-square w-full max-w-md">
       <div className="absolute inset-0 rounded-full bg-gradient-to-br from-sky-50 via-slate-50 to-white" />
       <div className="absolute inset-8 rounded-full border border-slate-200/80" />
       <div className="absolute inset-16 rounded-full border border-slate-200/60" />
 
-      <div className="absolute left-4 top-1/3 -translate-y-1/2 space-y-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-slate-400">
+      <div className="absolute start-4 top-1/3 -translate-y-1/2 space-y-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-slate-400">
         <div>Type I Atelocollagen</div>
         <div className="h-px w-8 bg-slate-300" />
         <div>4-mo resorption</div>
@@ -193,11 +195,11 @@ function RegenerativeVisual({ t }: { t: Dictionary["common"] }) {
         <div>15×30 mm</div>
       </div>
 
-      <div className="absolute right-4 top-12 text-right text-[10px] font-medium uppercase tracking-[0.18em] text-slate-400">
+      <div className="absolute end-4 top-12 text-end text-[10px] font-medium uppercase tracking-[0.18em] text-slate-400">
         <div>0.2–1.0 mm</div>
-        <div className="ml-auto mt-1 h-px w-8 bg-slate-300" />
+        <div className="ms-auto mt-1 h-px w-8 bg-slate-300" />
         <div className="mt-1">80/20 C/C</div>
-        <div className="ml-auto mt-1 h-px w-8 bg-slate-300" />
+        <div className="ms-auto mt-1 h-px w-8 bg-slate-300" />
         <div className="mt-1">Gamma Sterilized</div>
       </div>
 
@@ -247,11 +249,11 @@ function RegenerativeVisual({ t }: { t: Dictionary["common"] }) {
         <ellipse cx="100" cy="200" rx="15" ry="9" fill="url(#part-grad)" opacity="0.65" transform="rotate(5 100 200)" />
       </svg>
 
-      <div className="absolute bottom-6 left-6 flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 text-[11px] font-medium text-slate-700 shadow-sm backdrop-blur">
+      <div className="absolute bottom-6 start-6 flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 text-[11px] font-medium text-slate-700 shadow-sm backdrop-blur">
         <Check className="h-3.5 w-3.5 text-emerald-600" />
         Lot 24-GBR01
       </div>
-      <div className="absolute bottom-6 right-6 rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 text-[11px] font-medium text-slate-700 shadow-sm backdrop-blur">
+      <div className="absolute bottom-6 end-6 rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 text-[11px] font-medium text-slate-700 shadow-sm backdrop-blur">
         {t.madeInSouthKorea}
       </div>
     </div>
@@ -314,7 +316,7 @@ function TrustFeatures({ lang, t }: { lang: string; t: Dictionary }) {
             className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-900 underline-offset-4 hover:underline"
           >
             {t.home.ourCertifications}
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="rtl:-scale-x-100 h-3.5 w-3.5" />
           </Link>
         </div>
 
@@ -335,7 +337,7 @@ function TrustFeatures({ lang, t }: { lang: string; t: Dictionary }) {
                   {f.copy}
                 </p>
               </div>
-              <ArrowUpRight className="absolute right-6 top-6 h-4 w-4 text-slate-300 transition-colors group-hover:text-slate-900" />
+              <ArrowUpRight className="rtl:-scale-x-100 absolute end-6 top-6 h-4 w-4 text-slate-300 transition-colors group-hover:text-slate-900" />
             </div>
           ))}
         </div>
@@ -366,7 +368,7 @@ function FeaturedProducts({ lang, t }: { lang: string; t: Dictionary }) {
             className="hidden items-center gap-1.5 text-sm font-medium text-slate-900 underline-offset-4 hover:underline sm:inline-flex"
           >
             {t.home.viewAll6}
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="rtl:-scale-x-100 h-3.5 w-3.5" />
           </Link>
         </div>
 
@@ -378,7 +380,7 @@ function FeaturedProducts({ lang, t }: { lang: string; t: Dictionary }) {
             >
               <CardHeader className="p-0">
                 <div className="relative aspect-[4/5] overflow-hidden bg-gradient-to-b from-slate-50 to-white">
-                  <Badge className="absolute left-4 top-4 z-10 rounded-full border-0 bg-slate-900 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white hover:bg-slate-900">
+                  <Badge className="absolute start-4 top-4 z-10 rounded-full border-0 bg-slate-900 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white hover:bg-slate-900">
                     {p.category === "bone-graft" ? t.common.boneGraft : t.common.membrane}
                   </Badge>
                   <Image
@@ -394,7 +396,7 @@ function FeaturedProducts({ lang, t }: { lang: string; t: Dictionary }) {
               <CardContent className="space-y-3 p-5">
                 <div>
                   <CardTitle className="text-[17px] font-semibold tracking-tight text-slate-900">
-                    {p.name}
+                    <bdi>{p.name}</bdi>
                   </CardTitle>
                   <CardDescription className="mt-0.5 text-xs text-slate-500">
                     {p.subcategory}
@@ -414,7 +416,7 @@ function FeaturedProducts({ lang, t }: { lang: string; t: Dictionary }) {
                   )}
                 >
                   {t.common.viewDetails}
-                  <ArrowRight className="ml-1.5 h-3 w-3" />
+                  <ArrowRight className="rtl:rotate-180 ms-1.5 h-3 w-3" />
                 </Link>
                 <a
                   href={waMsg.productCard(p.name)}
@@ -517,7 +519,7 @@ function About({ t }: { t: Dictionary }) {
               className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-slate-900 underline-offset-4 hover:underline"
             >
               {t.home.getInTouch}
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <ArrowUpRight className="rtl:-scale-x-100 h-3.5 w-3.5" />
             </a>
           </div>
 
@@ -583,7 +585,7 @@ function FinalCta({ t }: { t: Dictionary }) {
               )}
             >
               {t.common.requestCustomQuote}
-              <ArrowRight className="ml-2 h-4 w-4" />
+              <ArrowRight className="rtl:rotate-180 ms-2 h-4 w-4" />
             </a>
             <a
               href={waMsg.homepageQuote}
@@ -594,7 +596,7 @@ function FinalCta({ t }: { t: Dictionary }) {
                 "h-12 w-full rounded-full border-slate-700 bg-transparent px-7 text-[15px] text-white hover:bg-slate-900 hover:text-white lg:w-auto"
               )}
             >
-              <MessageCircle className="mr-2 h-4 w-4" />
+              <MessageCircle className="me-2 h-4 w-4" />
               {t.common.chatWhatsApp}
             </a>
           </div>
@@ -642,7 +644,7 @@ function Footer({ lang, t }: { lang: string; t: Dictionary }) {
             <ul className="space-y-2.5 text-xs text-slate-500">
               {products.filter((p) => p.category === "bone-graft").map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/${lang}/products/${p.slug}`} className="hover:text-slate-900">{p.name}</Link>
+                  <Link href={`/${lang}/products/${p.slug}`} className="hover:text-slate-900"><bdi>{p.name}</bdi></Link>
                 </li>
               ))}
             </ul>
@@ -655,7 +657,7 @@ function Footer({ lang, t }: { lang: string; t: Dictionary }) {
             <ul className="space-y-2.5 text-xs text-slate-500">
               {products.filter((p) => p.category === "membrane").map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/${lang}/products/${p.slug}`} className="hover:text-slate-900">{p.name}</Link>
+                  <Link href={`/${lang}/products/${p.slug}`} className="hover:text-slate-900"><bdi>{p.name}</bdi></Link>
                 </li>
               ))}
             </ul>
@@ -677,7 +679,7 @@ function WhatsAppFloat({ t }: { t: Dictionary["common"] }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Medistan on WhatsApp"
-      className="group fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-[#25D366] pl-4 pr-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition-all hover:scale-105 hover:shadow-xl"
+      className="group fixed bottom-6 end-6 z-50 flex items-center gap-2 rounded-full bg-[#25D366] ps-4 pe-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition-all hover:scale-105 hover:shadow-xl"
     >
       <span className="relative flex h-6 w-6 items-center justify-center">
         <span className="absolute inset-0 animate-ping rounded-full bg-white/30" />

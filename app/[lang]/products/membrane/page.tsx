@@ -34,7 +34,7 @@ export async function generateMetadata({
       url: localeUrl(locale, "/products/membrane"),
       locale: OG_LOCALE[locale],
       alternateLocale: ogAlternateLocales(locale),
-      images: [{ url: "/og/membrane.svg", width: 1200, height: 630 }],
+      images: [{ url: "/og/membrane.jpg", width: 1200, height: 630 }],
     },
   };
 }

@@ -87,9 +87,9 @@ export default async function OrderPage({
               {items.map((item) => (
                 <li key={item.id} className="flex items-start justify-between gap-4 p-5 text-sm">
                   <div className="min-w-0">
-                    <div className="font-semibold text-slate-900">{item.productName}</div>
+                    <div className="font-semibold text-slate-900"><bdi>{item.productName}</bdi></div>
                     <div className="mt-0.5 text-xs text-slate-500">
-                      {item.label} · {formatUsd(item.unitPriceCents)} × {item.quantity}
+                      <bdi>{item.label}</bdi> · {formatUsd(item.unitPriceCents)} × {item.quantity}
                     </div>
                   </div>
                   <div className="shrink-0 font-semibold">{formatUsd(item.lineTotalCents)}</div>
