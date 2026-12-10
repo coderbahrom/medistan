@@ -8,19 +8,14 @@
 import "dotenv/config";
 import { notInArray, sql } from "drizzle-orm";
 import { products } from "../data/products";
+import { sizesOf, variantId } from "../lib/variants";
 import { getDb, getPool } from "./index";
 import { productVariants, type NewProductVariant } from "./schema";
 
-/** "15 × 20 mm" → "15x20mm", "0.3cc" → "0.3cc" */
-function labelKey(label: string): string {
-  return label.toLowerCase().replace(/×/g, "x").replace(/\s+/g, "");
-}
-
 async function main() {
   const rows: NewProductVariant[] = products.flatMap((product) => {
-    const sizes = product.volumes ?? product.dimensions ?? [];
-    return sizes.map((label, i) => ({
-      id: `${product.slug}:${labelKey(label)}`,
+    return sizesOf(product).map((label, i) => ({
+      id: variantId(product.slug, label),
       productSlug: product.slug,
       label,
       sku: product.models?.[label] ?? null,
