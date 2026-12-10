@@ -85,7 +85,7 @@ const MOCK_PRODUCTS: Record<string, Product> = {
       "Colour-coded packaging matches platform diameter for OR efficiency",
       "Individually sterilized, shelf-stable for 60 months",
     ],
-    certifications: ["K-FDA", "CE 2797", "US-FDA 510(k)", "ISO 13485"],
+    certifications: ["K-FDA", "US-FDA 510(k)", "ISO 13485"],
     specs: {
       diameter: "4.5 mm",
       length: "11.5 mm",

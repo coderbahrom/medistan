@@ -45,7 +45,7 @@
   },
   "trustFeatures": {
     "certifiedQualityTitle": "Qualité certifiée",
-    "certifiedQualityCopy": "Certifié K-FDA et CE. Chaque lot est traçable jusqu'à son origine, testé selon les normes ISO 13485.",
+    "certifiedQualityCopy": "Certifié K-FDA. Chaque lot est traçable jusqu'à son origine, testé selon les normes ISO 13485.",
     "globalLogisticsTitle": "Logistique mondiale",
     "globalLogisticsCopy": "Partenariats DHL & FedEx Express. Livraison internationale. Délai moyen de la porte à la clinique : 4 à 7 jours.",
     "clinicalSupportTitle": "Support clinique 24h/7j",
@@ -74,7 +74,7 @@
     "exportMarkets": "Marchés d'exportation"
   },
   "home": {
-    "badge": "Certifié K-FDA · CE",
+    "badge": "Certifié K-FDA",
     "heroTitle1": "Matériaux coréens",
     "heroTitle2": "régénérateurs dentaires",
     "heroTitle3": "de premier ordre.",
@@ -95,7 +95,7 @@
     "tenYears": "Fondée en 2024 —",
     "koreanPrecision": "fabrication nouvelle génération à Séoul.",
     "aboutP1": "Fondée en 2024, Medistan est un fabricant coréen de matériaux régénérateurs dentaires construit sur des standards de traitement et de qualité nouvelle génération. Chaque greffe osseuse et membrane barrière est traitée, testée et conditionnée sous un même toit — la traçabilité n'est donc jamais en question.",
-    "aboutP2": "Nos équipes de conseil clinique travaillent directement avec des chirurgiens oraux, parodontistes et implantologistes dans le monde entier pour affiner nos méthodes de traitement des allogreffes, de purification du collagène et de traitement du péricarde — le tout soutenu par les certifications K-FDA et CE.",
+    "aboutP2": "Nos équipes de conseil clinique travaillent directement avec des chirurgiens oraux, parodontistes et implantologistes dans le monde entier pour affiner nos méthodes de traitement des allogreffes, de purification du collagène et de traitement du péricarde — le tout soutenu par la certification K-FDA.",
     "getInTouch": "Contacter notre équipe clinique",
     "startWholesale": "— Ouvrir un compte grossiste",
     "readyToSource": "Prêt à vous approvisionner directement",
@@ -131,7 +131,7 @@
     "requestWholesaleQuote": "Demander un devis grossiste",
     "responseTime": "Réponse sous 24 heures. Échantillons gratuits pour les cliniques qualifiées.",
     "backToMedistan": "← Retour à Medistan",
-    "trustBandKFda": "Certifié K-FDA · CE",
+    "trustBandKFda": "Certifié K-FDA",
     "trustBandManufacturing": "Fabrication coréenne nouvelle génération",
     "trustBandCountries": "Livraison internationale",
     "trustBandWholesale": "Vente en gros directe usine",
@@ -156,7 +156,7 @@
     "packagingOptions": "Options d'emballage",
     "requestQuote": "Demander un devis",
     "specSheet": "Fiche technique",
-    "certLine": "Certifié K-FDA · CE · ISO 13485:2016 · Fabriqué en Corée du Sud",
+    "certLine": "Certifié K-FDA · ISO 13485:2016 · Fabriqué en Corée du Sud",
     "recommended": "— Recommandé",
     "pairWithMembrane": "Associer à une membrane barrière",
     "pairWithBoneGraft": "Associer à un matériau de greffe osseuse",
@@ -167,14 +167,14 @@
   },
   "seo": {
     "homeTitle": "Medistan — Substituts osseux et membranes dentaires coréens | Vente en gros aux cliniques du monde entier",
-    "homeDescription": "Substituts osseux dentaires et membranes barrières fabriqués en Corée pour chirurgiens oraux, parodontistes et implantologues. Homologués K-FDA et CE. Vente en gros directe usine, expédition mondiale.",
+    "homeDescription": "Substituts osseux dentaires et membranes barrières fabriqués en Corée pour chirurgiens oraux, parodontistes et implantologues. Homologués K-FDA. Vente en gros directe usine, expédition mondiale.",
     "productsTitle": "Produits — Substituts osseux et membranes",
-    "productsDescription": "Gamme complète de matériaux régénératifs dentaires coréens : allogreffes, xénogreffes, membranes en collagène et en péricarde. Homologués K-FDA et CE. Vente en gros directe usine.",
+    "productsDescription": "Gamme complète de matériaux régénératifs dentaires coréens : allogreffes, xénogreffes, membranes en collagène et en péricarde. Homologués K-FDA. Vente en gros directe usine.",
     "boneGraftTitle": "Substituts osseux dentaires — Allogreffes et xénogreffes",
-    "boneGraftDescription": "Substituts osseux dentaires coréens : allogreffes humaines minéralisées (particules, seringue, haute densité) et xénogreffe bovine anorganique. Homologués K-FDA et CE. Vente en gros mondiale.",
+    "boneGraftDescription": "Substituts osseux dentaires coréens : allogreffes humaines minéralisées (particules, seringue, haute densité) et xénogreffe bovine anorganique. Homologués K-FDA. Vente en gros mondiale.",
     "membraneTitle": "Membranes barrières dentaires — Collagène et péricarde",
-    "membraneDescription": "Membranes barrières résorbables pour ROG et RTG : collagène porcin de type I (3–4 mois) et péricarde bovin (4–6 mois). Homologués K-FDA et CE. Vente en gros directe usine.",
-    "productSuffix": "Homologués K-FDA et CE. Vente en gros directe usine aux chirurgiens dentistes du monde entier."
+    "membraneDescription": "Membranes barrières résorbables pour ROG et RTG : collagène porcin de type I (3–4 mois) et péricarde bovin (4–6 mois). Homologués K-FDA. Vente en gros directe usine.",
+    "productSuffix": "Homologués K-FDA. Vente en gros directe usine aux chirurgiens dentistes du monde entier."
   },
   "catalog": {
     "renew-oss": {
@@ -359,7 +359,7 @@
     "dimensions": "Tailles disponibles",
     "packaging": "Conditionnement",
     "regulatory": "Statut réglementaire",
-    "regulatoryValue": "Homologué K-FDA · CE"
+    "regulatoryValue": "Homologué K-FDA"
   },
   "handling": {
     "xenograft": "Hydrophilie : {hydrophilicity}. Humidifiez avec du sang ou du sérum physiologique avant la mise en place. Conservez à température ambiante, à l'abri de l'humidité, jusqu'à l'utilisation.",
@@ -438,8 +438,8 @@
     }
   },
   "categoryPages": {
-    "boneGraftIntro": "Substituts osseux fabriqués en Corée pour chirurgiens oraux, parodontistes et implantologues. Quatre allogreffes humaines — particules, seringue et os cortical haute densité — plus une xénogreffe bovine à échafaudage permanent. Toutes homologuées K-FDA et CE.",
-    "membraneIntro": "Membranes barrières résorbables fabriquées en Corée pour les procédures de ROG et de RTG. Atélocollagène porcin de type I (résorption 3–4 mois) et péricarde bovin (résorption 4–6 mois) — toutes deux homologuées K-FDA et CE pour une régénération guidée prévisible.",
+    "boneGraftIntro": "Substituts osseux fabriqués en Corée pour chirurgiens oraux, parodontistes et implantologues. Quatre allogreffes humaines — particules, seringue et os cortical haute densité — plus une xénogreffe bovine à échafaudage permanent. Toutes homologuées K-FDA.",
+    "membraneIntro": "Membranes barrières résorbables fabriquées en Corée pour les procédures de ROG et de RTG. Atélocollagène porcin de type I (résorption 3–4 mois) et péricarde bovin (résorption 4–6 mois) — toutes deux homologuées K-FDA pour une régénération guidée prévisible.",
     "relatedBone": "La plupart des chirurgiens associent leur substitut osseux à une membrane",
     "relatedMembrane": "Associez votre membrane à un substitut osseux"
   },

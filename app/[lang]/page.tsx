@@ -262,7 +262,7 @@ function StatsStrip({ t }: { t: Dictionary }) {
   const stats = [
     { value: "2024", label: t.stats.founded },
     { value: "Global", label: t.stats.internationalShipping },
-    { value: "K-FDA · CE", label: t.stats.certifications },
+    { value: "K-FDA", label: t.stats.certifications },
     { value: "7", label: t.stats.activeSKUs },
   ];
   return (
@@ -489,7 +489,7 @@ function About({ t }: { t: Dictionary }) {
   const aboutStats = [
     { label: t.aboutStats.founded, value: "2024" },
     { label: t.aboutStats.isoStandard, value: "13485:2016" },
-    { label: t.aboutStats.clearances, value: "K-FDA · CE" },
+    { label: t.aboutStats.clearances, value: "K-FDA" },
     { label: t.aboutStats.exportMarkets, value: "Worldwide" },
   ];
   return (
@@ -621,8 +621,6 @@ function Footer({ lang, t }: { lang: string; t: Dictionary }) {
               <span>ISO 13485:2016</span>
               <span>·</span>
               <span>K-FDA Licensed</span>
-              <span>·</span>
-              <span>CE 2797</span>
             </div>
           </div>
 
