@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 // Product photography is WebP with alpha and goes through the image optimizer.
 // No SVG is passed to next/image any more (the OG images and the logo are
 // served as plain static files), so `dangerouslyAllowSVG` is no longer needed.
-const nextConfig: NextConfig = {};
+const nextConfig: NextConfig = {
+  // Self-contained server bundle for the Docker image (see Dockerfile).
+  output: "standalone",
+  // Pin both roots to this project. Without it Next walks up to the nearest
+  // lockfile, and a stray one in a parent folder changes where the standalone
+  // server.js lands.
+  outputFileTracingRoot: process.cwd(),
+  turbopack: { root: process.cwd() },
+};
 
 export default nextConfig;

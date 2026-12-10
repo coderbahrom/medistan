@@ -1,0 +1,5 @@
+# Caddy obtains and renews the TLS certificate for SITE_DOMAIN automatically.
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:3000
+}

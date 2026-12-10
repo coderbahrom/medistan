@@ -1,0 +1,26 @@
+# Local development: only the database runs in Docker.
+# The app itself runs on the host with `npm run dev` for fast reloads.
+#
+#   npm run db:up       start Postgres
+#   npm run db:migrate  apply migrations
+#   npm run db:seed     load product variants
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: medistan
+      POSTGRES_PASSWORD: medistan
+      POSTGRES_DB: medistan
+    ports:
+      # Non-default host port so it never collides with another project's Postgres.
+      - "54329:5432"
+    volumes:
+      - medistan_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medistan -d medistan"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  medistan_pgdata:

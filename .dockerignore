@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.env*
+!.env.example
+mnt
+*.md
+Dockerfile
+docker-compose*.yml
+deploy
