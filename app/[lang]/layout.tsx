@@ -15,6 +15,16 @@ import {
 
 const GA_ID = "G-X6C3F0TZ91";
 
+// Where the law requires consent before analytics cookies are set: the EEA,
+// the United Kingdom and Switzerland. Visitors from these places are measured
+// without cookies (Google Consent Mode); nobody is asked anything, because
+// there is no banner to ask with. Everywhere else analytics works as before.
+const CONSENT_REQUIRED_REGIONS = [
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
+  "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
+  "IS", "LI", "NO", "GB", "CH",
+];
+
 const sans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
@@ -120,6 +130,13 @@ export default async function LangLayout({
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
+          gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            region: ${JSON.stringify(CONSENT_REQUIRED_REGIONS)}
+          });
           gtag('js', new Date());
           gtag('config', '${GA_ID}');
         `}
