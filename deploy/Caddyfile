@@ -1,5 +1,14 @@
 # Caddy obtains and renews the TLS certificate for SITE_DOMAIN automatically.
 {$SITE_DOMAIN} {
 	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
 	reverse_proxy app:3000
 }
