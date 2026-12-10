@@ -7,11 +7,14 @@
 // for how much.
 // ---------------------------------------------------------------------------
 
+import { sql } from "drizzle-orm";
 import {
   boolean,
+  check,
   index,
   integer,
   pgTable,
+  primaryKey,
   text,
   timestamp,
 } from "drizzle-orm/pg-core";
@@ -147,6 +150,29 @@ export const dentistProfiles = pgTable("dentist_profiles", {
     .defaultNow(),
   ...timestamps,
 });
+
+// ---------------------------------------------------------------------------
+// Cart — one row per size a buyer has picked. Kept in the database rather
+// than the browser so it follows the account across devices.
+// ---------------------------------------------------------------------------
+
+export const cartItems = pgTable(
+  "cart_items",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    variantId: text("variant_id")
+      .notNull()
+      .references(() => productVariants.id, { onDelete: "cascade" }),
+    quantity: integer("quantity").notNull(),
+    ...timestamps,
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.variantId] }),
+    check("cart_items_quantity_positive", sql`${t.quantity} > 0`),
+  ]
+);
 
 export type User = typeof users.$inferSelect;
 export type DentistProfile = typeof dentistProfiles.$inferSelect;

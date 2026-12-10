@@ -11,7 +11,8 @@
     "viewAllBoneGrafts": "Voir toutes les greffes osseuses",
     "viewAllMembranes": "Voir toutes les membranes",
     "viewAllProducts": "Voir tous les produits",
-    "account": "Compte"
+    "account": "Compte",
+    "cart": "Panier"
   },
   "lang": {
     "switcher": "Langue",
@@ -521,5 +522,27 @@
     "saveDetails": "Enregistrer",
     "saved": "Informations enregistrées.",
     "detailsMissing": "Ajoutez les coordonnées de votre cabinet pour voir les prix et commander."
+  },
+  "store": {
+    "cart": "Panier",
+    "signInForPrices": "Connectez-vous pour voir les prix et commander en ligne.",
+    "addDetailsForPrices": "Ajoutez les coordonnées de votre cabinet pour voir les prix et commander.",
+    "addDetails": "Ajouter les coordonnées",
+    "size": "Taille",
+    "quantity": "Quantité",
+    "priceOnRequest": "Prix sur demande",
+    "addToCart": "Ajouter au panier",
+    "added": "Ajouté au panier.",
+    "viewCart": "Voir le panier",
+    "cartTitle": "Votre panier",
+    "cartEmpty": "Votre panier est vide.",
+    "browseProducts": "Voir les produits",
+    "unitPrice": "Prix unitaire",
+    "subtotal": "Sous-total",
+    "total": "Total",
+    "remove": "Retirer",
+    "unavailable": "N'est plus disponible",
+    "totalNote": "La livraison et les éventuels droits d'importation sont confirmés avec votre commande.",
+    "errCart": "Impossible de mettre à jour le panier. Veuillez réessayer."
   }
 }

@@ -16,6 +16,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { waMsg } from "@/lib/whatsapp";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { AccountLink } from "@/components/auth/account-link";
+import { CartLink } from "@/components/store/cart-link";
 
 const LOCALES = [
   { code: "en", label: "English" },
@@ -32,6 +33,7 @@ type NavT = {
   contact: string;
   signIn: string;
   account: string;
+  cart: string;
   requestQuote: string;
   boneGraftMaterials: string;
   membranes: string;
@@ -224,6 +226,7 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
             )}
           </div>
 
+          {ACCOUNTS_ENABLED && <CartLink lang={lang} label={t.cart} />}
           {ACCOUNTS_ENABLED ? (
             <AccountLink
               lang={lang}

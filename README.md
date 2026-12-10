@@ -32,6 +32,14 @@ declaration that they are a licensed dental professional. There is no manual
 review: the account is usable straight away. Details can be edited at
 `/<lang>/account`.
 
+## Prices and cart
+
+A signed-in buyer who has saved their clinic details sees prices in the buy
+box on each product page and can add sizes to a cart (`/<lang>/cart`). Product
+pages stay static: the buy box fetches prices per visitor from
+`/api/store/variants`. The cart is stored in the database, so it follows the
+account. A price is never read from a request — only the size and quantity.
+
 ## Admin
 
 `/admin` — English only, no locale prefix, admins only (a 404 for any other
