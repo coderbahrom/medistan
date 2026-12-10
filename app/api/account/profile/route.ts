@@ -1,10 +1,8 @@
-import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { dentistProfiles } from "@/db/schema";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { getSessionUser } from "@/lib/auth";
 import { isCountryCode } from "@/lib/countries";
-import { deleteLicenseFile, saveLicenseFile } from "@/lib/uploads";
 
 export const dynamic = "force-dynamic";
 
@@ -31,65 +29,31 @@ function isSameOrigin(request: Request): boolean {
   return new URL(origin).host === request.headers.get("host");
 }
 
-/** Submit (or, after a rejection, resubmit) the professional profile. */
+/** Save or update the signed-in buyer's clinic details. */
 export async function POST(request: Request) {
   if (!ACCOUNTS_ENABLED) return new Response(null, { status: 404 });
-
   if (!isSameOrigin(request)) return json({ error: "forbidden" }, 403);
 
   const user = await getSessionUser();
   if (!user) return json({ error: "unauthorized" }, 401);
-
-  const db = getDb();
-  const [existing] = await db
-    .select({ status: dentistProfiles.status, fileKey: dentistProfiles.licenseFileKey })
-    .from(dentistProfiles)
-    .where(eq(dentistProfiles.userId, user.id));
-  // Only a rejected profile may be sent again.
-  if (existing && existing.status !== "rejected") {
-    return json({ error: "already-submitted" }, 409);
-  }
 
   const form = await request.formData();
   const clinicName = field(form, "clinicName", 200);
   const country = field(form, "country", 2);
   const phone = field(form, "phone", 40);
   const licenseNumber = field(form, "licenseNumber", 100);
-  const file = form.get("license");
-  if (
-    !clinicName ||
-    !country ||
-    !isCountryCode(country) ||
-    !phone ||
-    !licenseNumber ||
-    !(file instanceof File)
-  ) {
+  // The declaration is the only gate on buying, so it is required every time.
+  const confirmed = form.get("confirmProfessional") === "on";
+  if (!clinicName || !country || !isCountryCode(country) || !phone || !confirmed) {
     return json({ error: "required" }, 400);
   }
 
-  const saved = await saveLicenseFile(file);
-  if ("error" in saved) return json({ error: saved.error }, 400);
-
-  const values = {
-    clinicName,
-    country,
-    phone,
-    licenseNumber,
-    licenseFileKey: saved.key,
-    licenseFileName: file.name.slice(0, 200),
-    licenseMime: saved.mime,
-    status: "pending" as const,
-    reviewNote: null,
-    reviewedAt: null,
-    reviewedBy: null,
-  };
-  await db
+  const values = { clinicName, country, phone, licenseNumber };
+  await getDb()
     .insert(dentistProfiles)
     .values({ userId: user.id, ...values })
+    // Keeps the original professional_confirmed_at.
     .onConflictDoUpdate({ target: dentistProfiles.userId, set: values });
 
-  // A resubmission replaces the document; do not keep the old copy around.
-  if (existing) await deleteLicenseFile(existing.fileKey);
-
-  return json({ status: "pending" }, 201);
+  return json({ status: "saved" }, 200);
 }

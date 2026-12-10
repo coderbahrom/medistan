@@ -33,9 +33,6 @@ services:
       DATABASE_URL: postgres://medistan:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/medistan
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
       BETTER_AUTH_URL: https://${SITE_DOMAIN}
-    volumes:
-      # Licence documents — private, served to admins only.
-      - uploads:/app/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -71,6 +68,5 @@ services:
 
 volumes:
   pgdata:
-  uploads:
   caddy_data:
   caddy_config:

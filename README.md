@@ -20,17 +20,17 @@ npm run dev
 `GET /api/health` returns `{"status":"ok","db":"ok"}` when the app can reach
 the database, and 503 when it cannot.
 
-## Accounts and dentist verification
+## Accounts
 
 Off unless `NEXT_PUBLIC_ACCOUNTS_ENABLED=true` at build time; while off, every
 account route answers 404. `.env.example` turns it on for local development.
 `BETTER_AUTH_URL` must be the exact origin the site is opened on — locally,
 the URL `npm run dev` prints.
 
-A dentist registers at `/<lang>/register`, then sends clinic details and a
-licence document from `/<lang>/account`. An admin approves or rejects it at
-`/<lang>/admin/dentists`. Licence files are stored in `./uploads`, outside
-`public/`, and served to admins only.
+A dentist registers at `/<lang>/register` with their clinic details and a
+declaration that they are a licensed dental professional. There is no manual
+review: the account is usable straight away. Details can be edited at
+`/<lang>/account`. Admins see every account at `/<lang>/admin/customers`.
 
 There is no admin sign-up. Register the account normally, then promote it:
 

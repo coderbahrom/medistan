@@ -26,9 +26,7 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0
-# /app/uploads is where licence documents land; the volume mounts over it.
-RUN addgroup -S app && adduser -S app -G app \
- && mkdir -p /app/uploads && chown app:app /app/uploads
+RUN addgroup -S app && adduser -S app -G app
 COPY --from=build --chown=app:app /app/.next/standalone ./
 COPY --from=build --chown=app:app /app/.next/static ./.next/static
 COPY --from=build --chown=app:app /app/public ./public
