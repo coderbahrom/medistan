@@ -75,19 +75,17 @@ export async function generateMetadata({
       description: t.homeDescription,
       images: [
         {
-          url: "/og/home.svg",
+          url: "/og/home.jpg",
           width: 1200,
           height: 630,
           alt: "Medistan — Dental Regenerative Materials",
         },
       ],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: t.homeTitle,
-      description: t.homeDescription,
-      images: ["/og/home.svg"],
-    },
+    // Only the card type is set here. Title, description and image are left
+    // out so each page's Twitter card follows that page's own Open Graph data
+    // instead of inheriting the home page's.
+    twitter: { card: "summary_large_image" },
   };
 }
 

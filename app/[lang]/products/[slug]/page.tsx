@@ -63,7 +63,8 @@ export async function generateMetadata({
       url: localeUrl(locale, path),
       locale: OG_LOCALE[locale],
       alternateLocale: ogAlternateLocales(locale),
-      images: [{ url: product.image, width: 800, height: 800, alt: `${product.name} — ${localized.subcategory}` }],
+      // A JPEG made for previews: the product photo itself is a transparent WebP.
+      images: [{ url: `/og/${product.slug}.jpg`, width: 1200, height: 630, alt: `${product.name} — ${localized.subcategory}` }],
     },
   };
 }
