@@ -11,10 +11,12 @@
     "db:down": "docker compose down",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:seed": "tsx db/seed.ts"
+    "db:seed": "tsx db/seed.ts",
+    "admin:grant": "tsx db/grant-admin.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.0",
+    "better-auth": "^1.7.30",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dotenv": "^18.0.10",

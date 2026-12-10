@@ -25,15 +25,23 @@ services:
     build:
       context: .
       target: run
+      args:
+        NEXT_PUBLIC_ACCOUNTS_ENABLED: ${NEXT_PUBLIC_ACCOUNTS_ENABLED:-false}
+        NEXT_PUBLIC_WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-821044959591}
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://medistan:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/medistan
-      NEXT_PUBLIC_WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-821044959591}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
+      BETTER_AUTH_URL: https://${SITE_DOMAIN}
+    volumes:
+      # Licence documents — private, served to admins only.
+      - uploads:/app/uploads
     depends_on:
       db:
         condition: service_healthy
 
-  # One-off: applies pending migrations, then exits.
+  # One-off tools image: applies pending migrations by default. Also used for
+  #   ... run --rm migrate npx tsx db/grant-admin.ts <email>
   migrate:
     build:
       context: .
@@ -63,5 +71,6 @@ services:
 
 volumes:
   pgdata:
+  uploads:
   caddy_data:
   caddy_config:

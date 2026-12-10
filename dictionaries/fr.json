@@ -10,7 +10,8 @@
     "membranes": "Membranes",
     "viewAllBoneGrafts": "Voir toutes les greffes osseuses",
     "viewAllMembranes": "Voir toutes les membranes",
-    "viewAllProducts": "Voir tous les produits"
+    "viewAllProducts": "Voir tous les produits",
+    "account": "Compte"
   },
   "lang": {
     "switcher": "Langue",
@@ -483,5 +484,50 @@
         "a": "Oui — en RTG des défauts parodontaux, la membrane est utilisée seule pour exclure l'épithélium et le tissu conjonctif. Cependant, pour la plupart des augmentations osseuses en ROG, associer la membrane à un substitut osseux améliore nettement le résultat volumétrique."
       }
     ]
+  },
+  "auth": {
+    "registerTitle": "Créer un compte professionnel",
+    "registerSubtitle": "Pour les chirurgiens-dentistes et les cabinets dentaires. Les prix et la commande s'ouvrent dès que nous avons vérifié votre autorisation d'exercer.",
+    "name": "Nom complet",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "passwordHint": "Au moins 10 caractères.",
+    "createAccount": "Créer le compte",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "signIn": "Se connecter",
+    "loginTitle": "Connexion",
+    "loginSubtitle": "Accédez à votre compte professionnel Medistan.",
+    "noAccount": "Nouveau chez Medistan ?",
+    "register": "Créer un compte",
+    "signOut": "Se déconnecter",
+    "working": "Veuillez patienter…",
+    "accountTitle": "Votre compte",
+    "signedInAs": "Connecté en tant que {email}",
+    "profileTitle": "Vérification professionnelle",
+    "profileIntro": "Nous fournissons uniquement des professionnels dentaires autorisés. Envoyez-nous les coordonnées de votre cabinet et une copie de votre autorisation d'exercer ; nous traitons les demandes sous un jour ouvré.",
+    "clinicName": "Nom du cabinet ou de la clinique",
+    "country": "Pays",
+    "countryPlaceholder": "Choisir un pays",
+    "phone": "Téléphone (avec indicatif)",
+    "licenseNumber": "Numéro d'autorisation / d'inscription",
+    "licenseDocument": "Justificatif d'autorisation",
+    "licenseHint": "PDF, JPG, PNG ou WebP, 5 Mo maximum.",
+    "submitProfile": "Envoyer pour vérification",
+    "pendingTitle": "Vérification en cours",
+    "pendingBody": "Nous avons bien reçu vos informations et vérifions votre autorisation. Vous verrez les prix et pourrez commander dès que le compte sera approuvé.",
+    "approvedTitle": "Compte vérifié",
+    "approvedBody": "Votre compte professionnel est approuvé.",
+    "rejectedTitle": "Nous n'avons pas pu vérifier votre compte",
+    "rejectedBody": "Consultez la note ci-dessous, corrigez vos informations et renvoyez-les.",
+    "reviewNote": "Note de Medistan",
+    "dealerNote": "Distributeur ou revendeur ? Les tarifs sont convenus au cas par cas — contactez-nous sur WhatsApp.",
+    "errGeneric": "Une erreur s'est produite. Veuillez réessayer.",
+    "errInvalidCredentials": "E-mail ou mot de passe incorrect.",
+    "errEmailTaken": "Un compte existe déjà avec cet e-mail.",
+    "errPasswordShort": "Le mot de passe doit contenir au moins 10 caractères.",
+    "errInvalidEmail": "Veuillez saisir une adresse e-mail valide.",
+    "errRequired": "Veuillez remplir tous les champs et joindre votre justificatif.",
+    "errFileTooLarge": "Le fichier dépasse 5 Mo.",
+    "errFileType": "Le fichier doit être un PDF, JPG, PNG ou WebP."
   }
 }
