@@ -45,7 +45,7 @@
   },
   "trustFeatures": {
     "certifiedQualityTitle": "Certified Quality",
-    "certifiedQualityCopy": "K-FDA and CE cleared. Every lot traceable to origin, tested against ISO 13485 standards.",
+    "certifiedQualityCopy": "K-FDA cleared. Every lot traceable to origin, tested against ISO 13485 standards.",
     "globalLogisticsTitle": "Global Logistics",
     "globalLogisticsCopy": "DHL & FedEx express partnerships. Shipping internationally. Average door-to-clinic in 4–7 days.",
     "clinicalSupportTitle": "24/7 Clinical Support",
@@ -74,7 +74,7 @@
     "exportMarkets": "Export markets"
   },
   "home": {
-    "badge": "K-FDA · CE cleared",
+    "badge": "K-FDA cleared",
     "heroTitle1": "Premium Korean",
     "heroTitle2": "dental regenerative",
     "heroTitle3": "materials.",
@@ -95,7 +95,7 @@
     "tenYears": "Founded in 2024 —",
     "koreanPrecision": "next-generation manufacturing in Seoul.",
     "aboutP1": "Founded in 2024, Medistan is a South Korean manufacturer of dental regenerative materials built on next-generation processing and quality standards. Every bone graft and barrier membrane is processed, tested, and packed under one roof — so traceability is never in question.",
-    "aboutP2": "Our clinical advisory teams work directly with oral surgeons, periodontists, and implantologists worldwide to refine our allograft processing, collagen purification, and pericardium treatment methods — all backed by K-FDA and CE clearance.",
+    "aboutP2": "Our clinical advisory teams work directly with oral surgeons, periodontists, and implantologists worldwide to refine our allograft processing, collagen purification, and pericardium treatment methods — all backed by K-FDA clearance.",
     "getInTouch": "Get in touch with our clinical team",
     "startWholesale": "— Start a wholesale account",
     "readyToSource": "Ready to source directly",
@@ -131,7 +131,7 @@
     "requestWholesaleQuote": "Request a wholesale quote",
     "responseTime": "Response within 24 hours. Free samples for qualified clinics.",
     "backToMedistan": "← Back to Medistan",
-    "trustBandKFda": "K-FDA · CE cleared",
+    "trustBandKFda": "K-FDA cleared",
     "trustBandManufacturing": "Next-generation Korean manufacturing",
     "trustBandCountries": "Shipping internationally",
     "trustBandWholesale": "Factory-direct wholesale",
@@ -156,7 +156,7 @@
     "packagingOptions": "Packaging Options",
     "requestQuote": "Request Quote",
     "specSheet": "Spec Sheet",
-    "certLine": "K-FDA · CE cleared · ISO 13485:2016 · Made in South Korea",
+    "certLine": "K-FDA cleared · ISO 13485:2016 · Made in South Korea",
     "recommended": "— Recommended",
     "pairWithMembrane": "Pair with a barrier membrane",
     "pairWithBoneGraft": "Pair with a bone graft material",
@@ -167,14 +167,14 @@
   },
   "seo": {
     "homeTitle": "Medistan — Korean Dental Bone Grafts & Membranes | Wholesale to Clinics Worldwide",
-    "homeDescription": "Korean-manufactured dental bone graft materials and barrier membranes for oral surgeons, periodontists, and implantologists. K-FDA and CE cleared. Factory-direct wholesale shipping worldwide.",
+    "homeDescription": "Korean-manufactured dental bone graft materials and barrier membranes for oral surgeons, periodontists, and implantologists. K-FDA cleared. Factory-direct wholesale shipping worldwide.",
     "productsTitle": "Products — Bone Grafts & Membranes",
-    "productsDescription": "Complete range of Korean dental regenerative materials: allografts, xenografts, collagen membranes, and pericardium membranes. K-FDA and CE cleared. Factory-direct wholesale.",
+    "productsDescription": "Complete range of Korean dental regenerative materials: allografts, xenografts, collagen membranes, and pericardium membranes. K-FDA cleared. Factory-direct wholesale.",
     "boneGraftTitle": "Dental Bone Graft Materials — Allografts & Xenografts",
-    "boneGraftDescription": "Korean dental bone graft materials: mineralized human allografts (particulate, syringe, high-density) and anorganic bovine xenograft. K-FDA and CE cleared. Wholesale to clinics worldwide.",
+    "boneGraftDescription": "Korean dental bone graft materials: mineralized human allografts (particulate, syringe, high-density) and anorganic bovine xenograft. K-FDA cleared. Wholesale to clinics worldwide.",
     "membraneTitle": "Dental Barrier Membranes — Collagen & Pericardium",
-    "membraneDescription": "Korean resorbable barrier membranes for GBR and GTR: Type I porcine collagen (3–4 mo) and bovine pericardium (4–6 mo). K-FDA and CE cleared. Factory-direct wholesale.",
-    "productSuffix": "K-FDA and CE cleared. Factory-direct wholesale to oral surgeons worldwide."
+    "membraneDescription": "Korean resorbable barrier membranes for GBR and GTR: Type I porcine collagen (3–4 mo) and bovine pericardium (4–6 mo). K-FDA cleared. Factory-direct wholesale.",
+    "productSuffix": "K-FDA cleared. Factory-direct wholesale to oral surgeons worldwide."
   },
   "catalog": {
     "renew-oss": {
@@ -359,7 +359,7 @@
     "dimensions": "Available Sizes",
     "packaging": "Packaging",
     "regulatory": "Regulatory Status",
-    "regulatoryValue": "K-FDA · CE cleared"
+    "regulatoryValue": "K-FDA cleared"
   },
   "handling": {
     "xenograft": "Hydrophilicity: {hydrophilicity}. Moisten with blood or saline before placement. Store at room temperature away from moisture until use.",
@@ -438,8 +438,8 @@
     }
   },
   "categoryPages": {
-    "boneGraftIntro": "Korean-manufactured bone grafting materials for oral surgeons, periodontists, and implantologists. Four human allografts — particulate, syringe delivery, and high-density cortical — plus a permanent bovine xenograft scaffold. All K-FDA and CE cleared.",
-    "membraneIntro": "Korean-manufactured resorbable barrier membranes for GBR and GTR procedures. Type I porcine atelocollagen (3–4 month resorption) and bovine pericardium (4–6 month resorption) — both K-FDA and CE cleared for predictable guided regeneration.",
+    "boneGraftIntro": "Korean-manufactured bone grafting materials for oral surgeons, periodontists, and implantologists. Four human allografts — particulate, syringe delivery, and high-density cortical — plus a permanent bovine xenograft scaffold. All K-FDA cleared.",
+    "membraneIntro": "Korean-manufactured resorbable barrier membranes for GBR and GTR procedures. Type I porcine atelocollagen (3–4 month resorption) and bovine pericardium (4–6 month resorption) — both K-FDA cleared for predictable guided regeneration.",
     "relatedBone": "Most surgeons pair their bone graft with a membrane",
     "relatedMembrane": "Pair your membrane with a bone graft material"
   },

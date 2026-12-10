@@ -45,7 +45,7 @@
   },
   "trustFeatures": {
     "certifiedQualityTitle": "Zertifizierte Qualität",
-    "certifiedQualityCopy": "K-FDA und CE zugelassen. Jede Charge bis zum Ursprung rückverfolgbar, getestet nach ISO 13485-Normen.",
+    "certifiedQualityCopy": "K-FDA-zugelassen. Jede Charge bis zum Ursprung rückverfolgbar, getestet nach ISO 13485-Normen.",
     "globalLogisticsTitle": "Weltweite Logistik",
     "globalLogisticsCopy": "DHL & FedEx Express-Partnerschaften. Internationaler Versand. Durchschnittliche Lieferzeit von Tür zu Klinik: 4–7 Tage.",
     "clinicalSupportTitle": "24/7 Klinischer Support",
@@ -74,7 +74,7 @@
     "exportMarkets": "Exportmärkte"
   },
   "home": {
-    "badge": "K-FDA · CE zugelassen",
+    "badge": "K-FDA-zugelassen",
     "heroTitle1": "Premium koreanische",
     "heroTitle2": "dentale Regenerations-",
     "heroTitle3": "materialien.",
@@ -95,7 +95,7 @@
     "tenYears": "Gegründet 2024 —",
     "koreanPrecision": "Nextgen-Fertigung in Seoul.",
     "aboutP1": "Gegründet 2024, ist Medistan ein südkoreanischer Hersteller dentaler Regenerationsmaterialien auf Basis neugenerationeller Verarbeitungs- und Qualitätsstandards. Jedes Knochentransplantat und jede Barrieremembran wird unter einem Dach verarbeitet, getestet und verpackt — so ist die Rückverfolgbarkeit niemals in Frage gestellt.",
-    "aboutP2": "Unsere klinischen Beratungsteams arbeiten direkt mit Oralchirurgen, Parodontologen und Implantologen weltweit zusammen, um unsere Allograft-Verarbeitung, Kollagenreinigung und Perikardbehandlungsmethoden zu verfeinern — alles unterstützt durch K-FDA- und CE-Zulassung.",
+    "aboutP2": "Unsere klinischen Beratungsteams arbeiten direkt mit Oralchirurgen, Parodontologen und Implantologen weltweit zusammen, um unsere Allograft-Verarbeitung, Kollagenreinigung und Perikardbehandlungsmethoden zu verfeinern — alles unterstützt durch K-FDA-Zulassung.",
     "getInTouch": "Kontakt zu unserem klinischen Team",
     "startWholesale": "— Großhandelskonto eröffnen",
     "readyToSource": "Bereit, direkt",
@@ -131,7 +131,7 @@
     "requestWholesaleQuote": "Großhandelsangebot anfordern",
     "responseTime": "Antwort innerhalb von 24 Stunden. Kostenlose Muster für qualifizierte Kliniken.",
     "backToMedistan": "← Zurück zu Medistan",
-    "trustBandKFda": "K-FDA · CE zugelassen",
+    "trustBandKFda": "K-FDA-zugelassen",
     "trustBandManufacturing": "Nextgen-Fertigung aus Korea",
     "trustBandCountries": "Internationaler Versand",
     "trustBandWholesale": "Werksdirekte Großhandelslieferung",
@@ -156,7 +156,7 @@
     "packagingOptions": "Verpackungsoptionen",
     "requestQuote": "Angebot anfordern",
     "specSheet": "Datenblatt",
-    "certLine": "K-FDA · CE zugelassen · ISO 13485:2016 · Hergestellt in Südkorea",
+    "certLine": "K-FDA-zugelassen · ISO 13485:2016 · Hergestellt in Südkorea",
     "recommended": "— Empfohlen",
     "pairWithMembrane": "Kombinieren mit einer Barrieremembran",
     "pairWithBoneGraft": "Kombinieren mit einem Knochentransplantatmaterial",
@@ -167,14 +167,14 @@
   },
   "seo": {
     "homeTitle": "Medistan — Koreanische Knochenersatzmaterialien & Membranen | Großhandel für Kliniken weltweit",
-    "homeDescription": "In Korea hergestellte dentale Knochenersatzmaterialien und Barrieremembranen für Oralchirurgen, Parodontologen und Implantologen. K-FDA- und CE-zertifiziert. Großhandel direkt ab Werk, weltweiter Versand.",
+    "homeDescription": "In Korea hergestellte dentale Knochenersatzmaterialien und Barrieremembranen für Oralchirurgen, Parodontologen und Implantologen. K-FDA-zertifiziert. Großhandel direkt ab Werk, weltweiter Versand.",
     "productsTitle": "Produkte — Knochenersatzmaterialien & Membranen",
-    "productsDescription": "Das komplette Sortiment koreanischer dentaler Regenerationsmaterialien: Allografts, Xenografts, Kollagen- und Perikardmembranen. K-FDA- und CE-zertifiziert. Direkt ab Werk.",
+    "productsDescription": "Das komplette Sortiment koreanischer dentaler Regenerationsmaterialien: Allografts, Xenografts, Kollagen- und Perikardmembranen. K-FDA-zertifiziert. Direkt ab Werk.",
     "boneGraftTitle": "Dentale Knochenersatzmaterialien — Allografts & Xenografts",
-    "boneGraftDescription": "Koreanische Knochenersatzmaterialien: mineralisierte humane Allografts (Granulat, Spritze, hohe Dichte) und anorganisches bovines Xenograft. K-FDA- und CE-zertifiziert. Großhandel weltweit.",
+    "boneGraftDescription": "Koreanische Knochenersatzmaterialien: mineralisierte humane Allografts (Granulat, Spritze, hohe Dichte) und anorganisches bovines Xenograft. K-FDA-zertifiziert. Großhandel weltweit.",
     "membraneTitle": "Dentale Barrieremembranen — Kollagen & Perikard",
-    "membraneDescription": "Resorbierbare Barrieremembranen für GBR und GTR: Typ-I-Schweinekollagen (3–4 Monate) und bovines Perikard (4–6 Monate). K-FDA- und CE-zertifiziert. Direkt ab Werk.",
-    "productSuffix": "K-FDA- und CE-zertifiziert. Großhandel direkt ab Werk an Oralchirurgen weltweit."
+    "membraneDescription": "Resorbierbare Barrieremembranen für GBR und GTR: Typ-I-Schweinekollagen (3–4 Monate) und bovines Perikard (4–6 Monate). K-FDA-zertifiziert. Direkt ab Werk.",
+    "productSuffix": "K-FDA-zertifiziert. Großhandel direkt ab Werk an Oralchirurgen weltweit."
   },
   "catalog": {
     "renew-oss": {
@@ -359,7 +359,7 @@
     "dimensions": "Verfügbare Größen",
     "packaging": "Verpackung",
     "regulatory": "Regulatorischer Status",
-    "regulatoryValue": "K-FDA · CE-zertifiziert"
+    "regulatoryValue": "K-FDA-zertifiziert"
   },
   "handling": {
     "xenograft": "Hydrophilie: {hydrophilicity}. Vor dem Einbringen mit Blut oder Kochsalzlösung befeuchten. Bis zur Anwendung bei Raumtemperatur und vor Feuchtigkeit geschützt lagern.",
@@ -438,8 +438,8 @@
     }
   },
   "categoryPages": {
-    "boneGraftIntro": "In Korea hergestellte Knochenersatzmaterialien für Oralchirurgen, Parodontologen und Implantologen. Vier humane Allografts — Granulat, Spritzenapplikation und hochdichter kortikaler Knochen — plus ein dauerhaftes bovines Xenograft-Gerüst. Alle K-FDA- und CE-zertifiziert.",
-    "membraneIntro": "In Korea hergestellte resorbierbare Barrieremembranen für GBR- und GTR-Eingriffe. Porcines Typ-I-Atelokollagen (Resorption 3–4 Monate) und bovines Perikard (Resorption 4–6 Monate) — beide K-FDA- und CE-zertifiziert für vorhersagbare gesteuerte Regeneration.",
+    "boneGraftIntro": "In Korea hergestellte Knochenersatzmaterialien für Oralchirurgen, Parodontologen und Implantologen. Vier humane Allografts — Granulat, Spritzenapplikation und hochdichter kortikaler Knochen — plus ein dauerhaftes bovines Xenograft-Gerüst. Alle K-FDA-zertifiziert.",
+    "membraneIntro": "In Korea hergestellte resorbierbare Barrieremembranen für GBR- und GTR-Eingriffe. Porcines Typ-I-Atelokollagen (Resorption 3–4 Monate) und bovines Perikard (Resorption 4–6 Monate) — beide K-FDA-zertifiziert für vorhersagbare gesteuerte Regeneration.",
     "relatedBone": "Die meisten Behandler kombinieren ihr Knochenersatzmaterial mit einer Membran",
     "relatedMembrane": "Kombinieren Sie Ihre Membran mit einem Knochenersatzmaterial"
   },
