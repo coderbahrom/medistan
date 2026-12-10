@@ -83,7 +83,7 @@ function buildFilterGroups(t: Dictionary["filters"]): FilterGroup[] {
     {
       id: "size",
       label: g.size,
-      options: ["15 × 20 mm", "20 × 30 mm", "30 × 40 mm"].map((v) => ({
+      options: ["15 × 20 mm", "15 × 30 mm", "20 × 30 mm", "30 × 40 mm", "80 × 80 mm"].map((v) => ({
         value: v,
         label: v,
       })),

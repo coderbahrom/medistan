@@ -181,12 +181,12 @@
       "subcategory": "Allograft · Particulate",
       "composition": "80% Cortical / 20% Cancellous",
       "tagline": "A premium allograft particulate designed for predictable bone regeneration. Combines structural integrity with rapid remodeling.",
-      "description": "Renew Oss™ is a premium mineralized human allograft particulate engineered for predictable guided bone regeneration. Its 80/20 cortical-to-cancellous ratio delivers optimal structural support during the critical early healing phase while the cancellous component accelerates revascularization and cellular infiltration. The 0.25–1.0 mm particulate size range provides excellent handling characteristics and adapts to irregular defect morphologies. Gamma irradiation sterilization ensures sterility without compromising the osteoinductive protein matrix.",
+      "description": "Renew Oss™ is a premium mineralized human allograft particulate engineered for predictable guided bone regeneration. Its 80/20 cortical-to-cancellous ratio delivers optimal structural support during the critical early healing phase while the cancellous component accelerates revascularization and cellular infiltration. The 0.2–1.0 mm particulate size range provides excellent handling characteristics and adapts to irregular defect morphologies. Gamma irradiation sterilization ensures sterility without compromising the osteoinductive protein matrix.",
       "specs": {
         "material": "Mineralized Human Allograft",
         "remodelingTime": "3–4 Months",
         "sterilization": "Gamma Irradiation",
-        "format": "Particulate (0.25 mm – 1.0 mm)",
+        "format": "Particulate (0.2 mm – 1.0 mm)",
         "storage": "Room Temperature"
       }
     },
@@ -197,7 +197,7 @@
       "description": "Do Bone™ combines the regenerative power of a 70/30 cortical-to-cancellous allograft with the precision of a pre-filled delivery syringe. The \"Golden Ratio\" formulation is specifically calibrated to maximize revascularization speed while maintaining sufficient cortical structure for volume stability. The ergonomic syringe format allows surgeons to deliver graft material exactly where needed, minimizing handling and contamination risk. Instant rehydration makes chair-side preparation effortless.",
       "specs": {
         "material": "Mineralized Human Allograft",
-        "remodelingTime": "4–6 Months",
+        "remodelingTime": "3–4 Months",
         "handling": "Instant rehydration, precise placement",
         "storage": "Room Temperature"
       }
@@ -248,7 +248,8 @@
         "material": "Type I Porcine Atelocollagen",
         "resorptionTime": "3–4 Months",
         "handling": "Flexible, high draping effect",
-        "storage": "Room Temperature"
+        "storage": "Room Temperature",
+        "thickness": "0.3 mm"
       }
     },
     "titan-gide": {
@@ -262,7 +263,8 @@
         "handling": "Zero-memory when hydrated",
         "tearResistance": "High (Suitable for suturing/tacking)",
         "memory": "Zero-memory when hydrated",
-        "storage": "Room Temperature"
+        "storage": "Room Temperature",
+        "thickness": "0.3 ± 0.2 mm"
       }
     }
   },
@@ -359,7 +361,8 @@
     "dimensions": "Available Sizes",
     "packaging": "Packaging",
     "regulatory": "Regulatory Status",
-    "regulatoryValue": "K-FDA cleared"
+    "regulatoryValue": "K-FDA cleared",
+    "thickness": "Thickness"
   },
   "handling": {
     "xenograft": "Hydrophilicity: {hydrophilicity}. Moisten with blood or saline before placement. Store at room temperature away from moisture until use.",
@@ -451,7 +454,7 @@
       },
       {
         "q": "How long does a bone graft take to integrate?",
-        "a": "Integration time depends on the graft material and patient biology. Allografts typically show good integration in 3–6 months: Renew Oss (3–4 mo), Do Bone (4–6 mo), Titan Bone (5–6 mo). Bovine xenografts like Titan-X remain as a permanent scaffold and are gradually incorporated over years."
+        "a": "Integration time depends on the graft material and patient biology. Allografts typically show good integration in 3–6 months: Renew Oss (3–4 mo), Do Bone (3–4 mo), Titan Bone (5–6 mo). Bovine xenografts like Titan-X remain as a permanent scaffold and are gradually incorporated over years."
       },
       {
         "q": "Do I always need a membrane with a bone graft?",
@@ -459,7 +462,7 @@
       },
       {
         "q": "Which bone graft is best for socket preservation?",
-        "a": "Renew Oss™ (allograft particulate) is the most common choice for socket preservation due to its 0.25–1.0 mm particle size and its 3–4 month remodeling timeline. Do Bone™ in syringe delivery is also excellent for sockets requiring precise placement."
+        "a": "Renew Oss™ (allograft particulate) is the most common choice for socket preservation due to its 0.2–1.0 mm particle size and its 3–4 month remodeling timeline. Do Bone™ in syringe delivery is also excellent for sockets requiring precise placement."
       },
       {
         "q": "Which bone graft is best for sinus lift?",

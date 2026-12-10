@@ -181,12 +181,12 @@
       "subcategory": "Allogreffe · Particules",
       "composition": "80 % cortical / 20 % spongieux",
       "tagline": "Une allogreffe particulaire haut de gamme conçue pour une régénération osseuse prévisible. Elle allie intégrité structurelle et remodelage rapide.",
-      "description": "Renew Oss™ est une allogreffe humaine minéralisée particulaire haut de gamme, conçue pour une régénération osseuse guidée prévisible. Son rapport cortico-spongieux de 80/20 assure un soutien structurel optimal pendant la phase précoce critique de cicatrisation, tandis que la composante spongieuse accélère la revascularisation et l'infiltration cellulaire. La granulométrie de 0,25 à 1,0 mm offre d'excellentes qualités de manipulation et s'adapte aux morphologies de défauts irrégulières. La stérilisation par rayonnement gamma garantit la stérilité sans altérer la matrice protéique ostéo-inductrice.",
+      "description": "Renew Oss™ est une allogreffe humaine minéralisée particulaire haut de gamme, conçue pour une régénération osseuse guidée prévisible. Son rapport cortico-spongieux de 80/20 assure un soutien structurel optimal pendant la phase précoce critique de cicatrisation, tandis que la composante spongieuse accélère la revascularisation et l'infiltration cellulaire. La granulométrie de 0,2 à 1,0 mm offre d'excellentes qualités de manipulation et s'adapte aux morphologies de défauts irrégulières. La stérilisation par rayonnement gamma garantit la stérilité sans altérer la matrice protéique ostéo-inductrice.",
       "specs": {
         "material": "Allogreffe humaine minéralisée",
         "remodelingTime": "3–4 mois",
         "sterilization": "Rayonnement gamma",
-        "format": "Particules (0,25 mm – 1,0 mm)",
+        "format": "Particules (0,2 mm – 1,0 mm)",
         "storage": "Température ambiante"
       }
     },
@@ -197,7 +197,7 @@
       "description": "Do Bone™ associe le potentiel régénératif d'une allogreffe cortico-spongieuse 70/30 à la précision d'une seringue préremplie. La formulation dite du « ratio d'or » est calibrée pour maximiser la vitesse de revascularisation tout en conservant une structure corticale suffisante pour la stabilité volumétrique. Le format ergonomique de la seringue permet au chirurgien de déposer le matériau exactement là où il est nécessaire, en réduisant les manipulations et le risque de contamination. La réhydratation instantanée rend la préparation au fauteuil très simple.",
       "specs": {
         "material": "Allogreffe humaine minéralisée",
-        "remodelingTime": "4–6 mois",
+        "remodelingTime": "3–4 mois",
         "handling": "Réhydratation instantanée, dépose précise",
         "storage": "Température ambiante"
       }
@@ -248,7 +248,8 @@
         "material": "Atélocollagène porcin de type I",
         "resorptionTime": "3–4 mois",
         "handling": "Souple, fort effet drapant",
-        "storage": "Température ambiante"
+        "storage": "Température ambiante",
+        "thickness": "0,3 mm"
       }
     },
     "titan-gide": {
@@ -262,7 +263,8 @@
         "handling": "Sans mémoire de forme une fois hydratée",
         "tearResistance": "Élevée (adaptée à la suture et aux pins)",
         "memory": "Sans mémoire de forme une fois hydratée",
-        "storage": "Température ambiante"
+        "storage": "Température ambiante",
+        "thickness": "0,3 ± 0,2 mm"
       }
     }
   },
@@ -359,7 +361,8 @@
     "dimensions": "Tailles disponibles",
     "packaging": "Conditionnement",
     "regulatory": "Statut réglementaire",
-    "regulatoryValue": "Homologué K-FDA"
+    "regulatoryValue": "Homologué K-FDA",
+    "thickness": "Épaisseur"
   },
   "handling": {
     "xenograft": "Hydrophilie : {hydrophilicity}. Humidifiez avec du sang ou du sérum physiologique avant la mise en place. Conservez à température ambiante, à l'abri de l'humidité, jusqu'à l'utilisation.",
@@ -451,7 +454,7 @@
       },
       {
         "q": "Combien de temps faut-il pour qu'un greffon osseux s'intègre ?",
-        "a": "Le délai d'intégration dépend du matériau et de la biologie du patient. Les allogreffes montrent en général une bonne intégration en 3 à 6 mois : Renew Oss (3–4 mois), Do Bone (4–6 mois), Titan Bone (5–6 mois). Les xénogreffes bovines comme Titan-X restent un échafaudage permanent et sont incorporées progressivement au fil des années."
+        "a": "Le délai d'intégration dépend du matériau et de la biologie du patient. Les allogreffes montrent en général une bonne intégration en 3 à 6 mois : Renew Oss (3–4 mois), Do Bone (3–4 mois), Titan Bone (5–6 mois). Les xénogreffes bovines comme Titan-X restent un échafaudage permanent et sont incorporées progressivement au fil des années."
       },
       {
         "q": "Faut-il toujours une membrane avec un greffon osseux ?",
@@ -459,7 +462,7 @@
       },
       {
         "q": "Quel greffon osseux choisir pour la préservation alvéolaire ?",
-        "a": "Renew Oss™ (allogreffe particulaire) est le choix le plus courant pour la préservation alvéolaire, grâce à sa granulométrie de 0,25 à 1,0 mm et à son remodelage en 3 à 4 mois. Do Bone™ en seringue convient également très bien aux alvéoles nécessitant une dépose précise."
+        "a": "Renew Oss™ (allogreffe particulaire) est le choix le plus courant pour la préservation alvéolaire, grâce à sa granulométrie de 0,2 à 1,0 mm et à son remodelage en 3 à 4 mois. Do Bone™ en seringue convient également très bien aux alvéoles nécessitant une dépose précise."
       },
       {
         "q": "Quel greffon osseux choisir pour un sinus lift ?",
