@@ -32,6 +32,7 @@ export interface MembraneSpecs extends BaseSpecs {
   handling: string;
   tearResistance?: string;
   memory?: string;
+  thickness?: string;
 }
 
 export type ProductSpecs = BoneGraftSpecs | MembraneSpecs;
@@ -101,6 +102,8 @@ export interface Product {
   /** Available dimensions for membrane products */
   dimensions?: string[];
   packaging?: string[];
+  /** Manufacturer's model number per size, where the catalogue lists one. */
+  models?: Record<string, string>;
   image: string;
   relatedProducts: string[];
 }
@@ -130,13 +133,13 @@ export const products: Product[] = [
     tagline:
       'A premium allograft particulate designed for predictable bone regeneration. Combines structural integrity with rapid remodeling.',
     description:
-      'Renew Oss™ is a premium mineralized human allograft particulate engineered for predictable guided bone regeneration. Its 80/20 cortical-to-cancellous ratio delivers optimal structural support during the critical early healing phase while the cancellous component accelerates revascularization and cellular infiltration. The 0.25–1.0 mm particulate size range provides excellent handling characteristics and adapts to irregular defect morphologies. Gamma irradiation sterilization ensures sterility without compromising the osteoinductive protein matrix.',
+      'Renew Oss™ is a premium mineralized human allograft particulate engineered for predictable guided bone regeneration. Its 80/20 cortical-to-cancellous ratio delivers optimal structural support during the critical early healing phase while the cancellous component accelerates revascularization and cellular infiltration. The 0.2–1.0 mm particulate size range provides excellent handling characteristics and adapts to irregular defect morphologies. Gamma irradiation sterilization ensures sterility without compromising the osteoinductive protein matrix.',
     specs: {
       specType: 'bone-graft',
       material: 'Mineralized Human Allograft',
       remodelingTime: '3–4 Months',
       sterilization: 'Gamma Irradiation',
-      format: 'Particulate (0.25 mm – 1.0 mm)',
+      format: 'Particulate (0.2 mm – 1.0 mm)',
       storage: 'Room Temperature',
     },
     volumes: ['0.3cc', '0.6cc', '1.0cc'],
@@ -153,7 +156,7 @@ export const products: Product[] = [
     facets: {
       type: 'allograft',
       format: 'syringe',
-      duration: '4-6',
+      duration: '3-4',
       origin: 'human',
       composition: '70-30',
       indications: ['extraction-sockets', 'implant-dehiscence', 'minimally-invasive-gbr'],
@@ -167,12 +170,12 @@ export const products: Product[] = [
     specs: {
       specType: 'bone-graft',
       material: 'Mineralized Human Allograft',
-      remodelingTime: '4–6 Months',
+      remodelingTime: '3–4 Months',
       handling: 'Instant rehydration, precise placement',
       storage: 'Room Temperature',
     },
     volumes: ['0.25cc', '0.5cc', '1.0cc'],
-    particleSize: '0.4 – 0.7 mm',
+    particleSize: '0.4 – 0.71 mm',
     image: '/products/do-bone.webp',
     relatedProducts: ['diaderm-m', 'titan-gide'],
   },
@@ -203,7 +206,7 @@ export const products: Product[] = [
       storage: 'Room Temperature',
     },
     volumes: ['0.35cc', '0.6cc', '1.1cc'],
-    // TODO: confirm particle size with manufacturer before displaying publicly
+    particleSize: '0.25 – 0.71 mm',
     image: '/products/bone-us-allo.webp',
     relatedProducts: ['diaderm-m', 'titan-gide'],
   },
@@ -234,8 +237,8 @@ export const products: Product[] = [
       density: 'High (Resists compression)',
       storage: 'Room Temperature',
     },
-    volumes: ['0.3cc', '0.6cc', '1.1cc'],
-    particleSize: '0.2 – 0.89 mm',
+    volumes: ['0.25cc', '0.6cc', '1.1cc'],
+    particleSize: '0.425 – 0.710 mm',
     image: '/products/titan-bone.webp',
     relatedProducts: ['diaderm-m', 'titan-gide'],
   },
@@ -301,10 +304,11 @@ export const products: Product[] = [
       material: 'Type I Porcine Atelocollagen',
       resorptionTime: '3–4 Months',
       handling: 'Flexible, high draping effect',
+      thickness: '0.3 mm',
       storage: 'Room Temperature',
     },
-    // Only 15 × 20 mm is currently available.
-    dimensions: ['15 × 20 mm'],
+    dimensions: ['15 × 30 mm'],
+    models: { '15 × 30 mm': 'DTG-10002' },
     image: '/products/diaderm-m.webp',
     relatedProducts: ['renew-oss', 'do-bone'],
   },
@@ -333,9 +337,16 @@ export const products: Product[] = [
       handling: 'Zero-memory when hydrated',
       tearResistance: 'High (Suitable for suturing/tacking)',
       memory: 'Zero-memory when hydrated',
+      thickness: '0.3 ± 0.2 mm',
       storage: 'Room Temperature',
     },
-    dimensions: ['15 × 20 mm', '20 × 30 mm', '30 × 40 mm'],
+    dimensions: ['15 × 20 mm', '20 × 30 mm', '30 × 40 mm', '80 × 80 mm'],
+    models: {
+      '15 × 20 mm': 'TB-1520',
+      '20 × 30 mm': 'TB-2030',
+      '30 × 40 mm': 'TB-3040',
+      '80 × 80 mm': 'TB-8080',
+    },
     image: '/products/titan-gide.webp',
     relatedProducts: ['titan-x', 'titan-bone'],
   },

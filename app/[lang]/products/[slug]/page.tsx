@@ -92,6 +92,7 @@ function buildSpecRows(
     rows.push({ label: labels.handling, value: s.handling });
     if (s.tearResistance) rows.push({ label: labels.tearResistance, value: s.tearResistance });
     if (s.memory) rows.push({ label: labels.memory, value: s.memory });
+    if (s.thickness) rows.push({ label: labels.thickness, value: s.thickness });
   }
   if (s.storage) rows.push({ label: labels.storage, value: s.storage });
   if (product.volumes?.length)

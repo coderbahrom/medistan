@@ -190,11 +190,11 @@ function RegenerativeVisual({ t }: { t: Dictionary["common"] }) {
         <div className="h-px w-8 bg-slate-300" />
         <div>4-mo resorption</div>
         <div className="h-px w-8 bg-slate-300" />
-        <div>20×30 mm</div>
+        <div>15×30 mm</div>
       </div>
 
       <div className="absolute right-4 top-12 text-right text-[10px] font-medium uppercase tracking-[0.18em] text-slate-400">
-        <div>0.25–1.0 mm</div>
+        <div>0.2–1.0 mm</div>
         <div className="ml-auto mt-1 h-px w-8 bg-slate-300" />
         <div className="mt-1">80/20 C/C</div>
         <div className="ml-auto mt-1 h-px w-8 bg-slate-300" />

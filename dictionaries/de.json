@@ -181,12 +181,12 @@
       "subcategory": "Allograft · Granulat",
       "composition": "80 % kortikal / 20 % spongiös",
       "tagline": "Ein hochwertiges Allograft-Granulat für vorhersagbare Knochenregeneration. Verbindet strukturelle Stabilität mit schnellem Remodeling.",
-      "description": "Renew Oss™ ist ein hochwertiges mineralisiertes humanes Allograft-Granulat für vorhersagbare gesteuerte Knochenregeneration. Das Verhältnis von 80 % kortikalem zu 20 % spongiösem Knochen bietet optimale strukturelle Unterstützung in der kritischen frühen Heilungsphase, während der spongiöse Anteil Revaskularisierung und Zelleinwanderung beschleunigt. Die Partikelgröße von 0,25–1,0 mm sorgt für ausgezeichnete Handhabung und passt sich unregelmäßigen Defektgeometrien an. Die Gammasterilisation gewährleistet Sterilität, ohne die osteoinduktive Proteinmatrix zu beeinträchtigen.",
+      "description": "Renew Oss™ ist ein hochwertiges mineralisiertes humanes Allograft-Granulat für vorhersagbare gesteuerte Knochenregeneration. Das Verhältnis von 80 % kortikalem zu 20 % spongiösem Knochen bietet optimale strukturelle Unterstützung in der kritischen frühen Heilungsphase, während der spongiöse Anteil Revaskularisierung und Zelleinwanderung beschleunigt. Die Partikelgröße von 0,2–1,0 mm sorgt für ausgezeichnete Handhabung und passt sich unregelmäßigen Defektgeometrien an. Die Gammasterilisation gewährleistet Sterilität, ohne die osteoinduktive Proteinmatrix zu beeinträchtigen.",
       "specs": {
         "material": "Mineralisiertes humanes Allograft",
         "remodelingTime": "3–4 Monate",
         "sterilization": "Gammabestrahlung",
-        "format": "Granulat (0,25 mm – 1,0 mm)",
+        "format": "Granulat (0,2 mm – 1,0 mm)",
         "storage": "Raumtemperatur"
       }
     },
@@ -197,7 +197,7 @@
       "description": "Do Bone™ verbindet die Regenerationskraft eines Allografts im Verhältnis 70/30 mit der Präzision einer vorgefüllten Applikationsspritze. Die Rezeptur des „Goldenen Verhältnisses“ ist gezielt darauf abgestimmt, die Revaskularisierung zu beschleunigen und zugleich genügend kortikale Struktur für die Volumenstabilität zu erhalten. Das ergonomische Spritzenformat erlaubt es, das Material exakt an der gewünschten Stelle zu applizieren, was Handhabung und Kontaminationsrisiko minimiert. Die sofortige Rehydrierung macht die Vorbereitung am Stuhl mühelos.",
       "specs": {
         "material": "Mineralisiertes humanes Allograft",
-        "remodelingTime": "4–6 Monate",
+        "remodelingTime": "3–4 Monate",
         "handling": "Sofortige Rehydrierung, präzise Applikation",
         "storage": "Raumtemperatur"
       }
@@ -248,7 +248,8 @@
         "material": "Porcines Typ-I-Atelokollagen",
         "resorptionTime": "3–4 Monate",
         "handling": "Flexibel, ausgeprägter Drapiereffekt",
-        "storage": "Raumtemperatur"
+        "storage": "Raumtemperatur",
+        "thickness": "0,3 mm"
       }
     },
     "titan-gide": {
@@ -262,7 +263,8 @@
         "handling": "Memoryfrei nach Hydratation",
         "tearResistance": "Hoch (zum Nähen/Pinnen geeignet)",
         "memory": "Memoryfrei nach Hydratation",
-        "storage": "Raumtemperatur"
+        "storage": "Raumtemperatur",
+        "thickness": "0,3 ± 0,2 mm"
       }
     }
   },
@@ -359,7 +361,8 @@
     "dimensions": "Verfügbare Größen",
     "packaging": "Verpackung",
     "regulatory": "Regulatorischer Status",
-    "regulatoryValue": "K-FDA-zertifiziert"
+    "regulatoryValue": "K-FDA-zertifiziert",
+    "thickness": "Dicke"
   },
   "handling": {
     "xenograft": "Hydrophilie: {hydrophilicity}. Vor dem Einbringen mit Blut oder Kochsalzlösung befeuchten. Bis zur Anwendung bei Raumtemperatur und vor Feuchtigkeit geschützt lagern.",
@@ -451,7 +454,7 @@
       },
       {
         "q": "Wie lange dauert die Integration eines Knochenersatzmaterials?",
-        "a": "Die Integrationszeit hängt vom Material und der Biologie der Patientin oder des Patienten ab. Allografts zeigen üblicherweise in 3–6 Monaten eine gute Integration: Renew Oss (3–4 Mon.), Do Bone (4–6 Mon.), Titan Bone (5–6 Mon.). Bovine Xenografts wie Titan-X bleiben als dauerhaftes Gerüst erhalten und werden über Jahre schrittweise inkorporiert."
+        "a": "Die Integrationszeit hängt vom Material und der Biologie der Patientin oder des Patienten ab. Allografts zeigen üblicherweise in 3–6 Monaten eine gute Integration: Renew Oss (3–4 Mon.), Do Bone (3–4 Mon.), Titan Bone (5–6 Mon.). Bovine Xenografts wie Titan-X bleiben als dauerhaftes Gerüst erhalten und werden über Jahre schrittweise inkorporiert."
       },
       {
         "q": "Brauche ich immer eine Membran zum Knochenersatzmaterial?",
@@ -459,7 +462,7 @@
       },
       {
         "q": "Welches Knochenersatzmaterial eignet sich am besten für den Alveolenerhalt?",
-        "a": "Renew Oss™ (Allograft-Granulat) ist wegen der Partikelgröße von 0,25–1,0 mm und der Remodeling-Zeit von 3–4 Monaten die häufigste Wahl für den Alveolenerhalt. Do Bone™ in der Spritze eignet sich ebenfalls hervorragend für Alveolen, die eine präzise Applikation erfordern."
+        "a": "Renew Oss™ (Allograft-Granulat) ist wegen der Partikelgröße von 0,2–1,0 mm und der Remodeling-Zeit von 3–4 Monaten die häufigste Wahl für den Alveolenerhalt. Do Bone™ in der Spritze eignet sich ebenfalls hervorragend für Alveolen, die eine präzise Applikation erfordern."
       },
       {
         "q": "Welches Knochenersatzmaterial eignet sich am besten für den Sinuslift?",
