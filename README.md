@@ -30,7 +30,16 @@ the URL `npm run dev` prints.
 A dentist registers at `/<lang>/register` with their clinic details and a
 declaration that they are a licensed dental professional. There is no manual
 review: the account is usable straight away. Details can be edited at
-`/<lang>/account`. Admins see every account at `/<lang>/admin/customers`.
+`/<lang>/account`.
+
+## Admin
+
+`/admin` — English only, no locale prefix, admins only (a 404 for any other
+signed-in account).
+
+- **Prices** — the dentist price of every product size, in USD, and whether
+  the size is on sale. An empty price means "price on request".
+- **Customers** — every registered account with its clinic details.
 
 There is no admin sign-up. Register the account normally, then promote it:
 

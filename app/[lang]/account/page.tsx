@@ -45,10 +45,7 @@ export default async function AccountPage({
             </div>
             <div className="flex items-center gap-3">
               {user.role === "admin" && (
-                <Link
-                  href={`/${lang}/admin/customers`}
-                  className="text-xs font-medium text-slate-900 underline-offset-4 hover:underline"
-                >
+                <Link href="/admin" className="text-xs font-medium text-slate-900 underline-offset-4 hover:underline">
                   Admin
                 </Link>
               )}
