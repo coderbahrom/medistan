@@ -210,7 +210,7 @@ export default async function ProductDetailPage({
           <li aria-hidden>/</li>
           <li><Link href={categoryHref} className="hover:text-slate-900">{categoryLabel}</Link></li>
           <li aria-hidden>/</li>
-          <li className="font-medium text-slate-900">{product.name}</li>
+          <li className="font-medium text-slate-900"><bdi>{product.name}</bdi></li>
         </ol>
       </nav>
 
@@ -230,14 +230,14 @@ export default async function ProductDetailPage({
 
             <div className="flex flex-col">
               <div className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">{categoryLabel}</div>
-              <h1 className="font-serif text-4xl font-normal leading-tight tracking-tight text-slate-900 lg:text-5xl">{product.name}</h1>
+              <h1 className="font-serif text-4xl font-normal leading-tight tracking-tight text-slate-900 lg:text-5xl"><bdi>{product.name}</bdi></h1>
               <p className="mt-4 text-base italic leading-snug text-slate-600">{product.tagline}</p>
 
               <dl className="mt-6 divide-y divide-slate-100 rounded-xl border border-slate-200">
                 {specRows.slice(0, 6).map((row) => (
                   <div key={row.label} className="flex items-start justify-between gap-4 px-4 py-2.5 text-xs">
                     <dt className="shrink-0 font-medium text-slate-500">{row.label}</dt>
-                    <dd className="text-right font-medium text-slate-900">{row.value}</dd>
+                    <dd className="text-end font-medium text-slate-900"><bdi>{row.value}</bdi></dd>
                   </div>
                 ))}
               </dl>
@@ -273,7 +273,7 @@ export default async function ProductDetailPage({
                   aria-label="Download spec sheet (coming soon)"
                   title="Spec sheet PDF coming soon"
                 >
-                  <Download className="mr-2 h-4 w-4" />
+                  <Download className="me-2 h-4 w-4" />
                   {t.specSheet}
                 </button>
               </div>
@@ -315,7 +315,7 @@ export default async function ProductDetailPage({
                     </h3>
                     <div className="flex flex-wrap gap-1.5">
                       {product.volumes.map((v) => (
-                        <span key={v} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-800">{v}</span>
+                        <span key={v} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-800"><bdi>{v}</bdi></span>
                       ))}
                     </div>
                     {product.particleSize && (
@@ -323,7 +323,7 @@ export default async function ProductDetailPage({
                         <h3 className="mb-2 text-sm font-semibold text-slate-900">{dict.specLabels.particleSize}</h3>
                         <div className="flex flex-wrap gap-1.5">
                           {(Array.isArray(product.particleSize) ? product.particleSize : [product.particleSize]).map((ps) => (
-                            <span key={ps} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700">{ps}</span>
+                            <span key={ps} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700"><bdi>{ps}</bdi></span>
                           ))}
                         </div>
                       </div>
@@ -335,7 +335,7 @@ export default async function ProductDetailPage({
                     <h3 className="mb-2 text-sm font-semibold text-slate-900">{t.availableSizes}</h3>
                     <div className="flex flex-wrap gap-1.5">
                       {product.dimensions.map((d) => (
-                        <span key={d} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-800">{d}</span>
+                        <span key={d} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-800"><bdi>{d}</bdi></span>
                       ))}
                     </div>
                   </div>
@@ -360,8 +360,8 @@ export default async function ProductDetailPage({
                   <tbody className="divide-y divide-slate-100">
                     {specRows.map((row) => (
                       <tr key={row.label}>
-                        <td className="py-3 pr-6 font-medium text-slate-500 align-top w-48">{row.label}</td>
-                        <td className="py-3 font-medium text-slate-900">{row.value}</td>
+                        <td className="py-3 pe-6 font-medium text-slate-500 align-top w-48">{row.label}</td>
+                        <td className="py-3 font-medium text-slate-900"><bdi>{row.value}</bdi></td>
                       </tr>
                     ))}
                   </tbody>
@@ -423,10 +423,10 @@ export default async function ProductDetailPage({
                     <div className="text-[10px] font-semibold uppercase tracking-widest text-slate-500">
                       {rp.category === "bone-graft" ? tc.boneGraft : tc.membrane}
                     </div>
-                    <div className="mt-1 text-base font-semibold text-slate-900">{rp.name}</div>
+                    <div className="mt-1 text-base font-semibold text-slate-900"><bdi>{rp.name}</bdi></div>
                     <p className="mt-1 text-xs leading-relaxed text-slate-500 line-clamp-2">{rp.tagline}</p>
                     <div className="mt-4 flex items-center gap-1 text-xs font-medium text-slate-900 group-hover:underline">
-                      {tc.viewDetails2} <ArrowRight className="h-3 w-3" />
+                      {tc.viewDetails2} <ArrowRight className="rtl:rotate-180 h-3 w-3" />
                     </div>
                   </div>
                 </Link>
@@ -441,7 +441,7 @@ export default async function ProductDetailPage({
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div>
               <h2 className="font-serif text-2xl font-normal lg:text-3xl">
-                {t.interestedIn} {product.name}?
+                {t.interestedIn} <bdi>{product.name}</bdi>?
               </h2>
               <p className="mt-2 text-sm text-slate-400">{t.wholesalePricing}</p>
             </div>

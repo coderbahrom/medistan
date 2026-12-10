@@ -45,7 +45,7 @@ export function ProductQuoteButton({
                   : "border-slate-300 bg-white text-slate-700 hover:border-slate-500"
               )}
             >
-              {size}
+              <bdi>{size}</bdi>
             </button>
           ))}
         </div>
@@ -60,9 +60,9 @@ export function ProductQuoteButton({
           className
         )}
       >
-        <MessageCircle className="mr-2 h-4 w-4" />
+        <MessageCircle className="me-2 h-4 w-4" />
         {label}
-        {className?.includes("bg-white") && <ArrowRight className="ml-2 h-4 w-4" />}
+        {className?.includes("bg-white") && <ArrowRight className="rtl:rotate-180 ms-2 h-4 w-4" />}
       </a>
     </div>
   );

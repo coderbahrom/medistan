@@ -283,7 +283,7 @@ export function CategoryView({
             className="absolute inset-0 bg-black/40"
             onClick={() => setFilterOpen(false)}
           />
-          <div className="absolute bottom-0 left-0 right-0 max-h-[80vh] overflow-y-auto rounded-t-2xl bg-white p-6">
+          <div className="absolute bottom-0 start-0 end-0 max-h-[80vh] overflow-y-auto rounded-t-2xl bg-white p-6">
             <div className="mb-4 flex items-center justify-between">
               <span className="text-base font-semibold text-slate-900">{t.filters}</span>
               <button
@@ -379,7 +379,7 @@ export function CategoryView({
                         {p.subcategory.split("·")[0].trim()}
                       </Badge>
                       <h3 className="text-lg font-semibold tracking-tight text-slate-900">
-                        {p.name}
+                        <bdi>{p.name}</bdi>
                       </h3>
                       <p className="mt-0.5 text-xs text-slate-500">
                         {getSpecLine(p, t)}
@@ -402,7 +402,7 @@ export function CategoryView({
                         )}
                       >
                         {t.viewDetails}
-                        <ArrowRight className="ms-1.5 h-3 w-3" />
+                        <ArrowRight className="rtl:rotate-180 ms-1.5 h-3 w-3" />
                       </Link>
                       <a
                         href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "821044959591"}?text=${encodeURIComponent(`Hello Medistan, I'd like a wholesale quote for ${p.name}. Expected quantity: [fill in]. My clinic and country: [fill in].`)}`}
@@ -451,12 +451,12 @@ export function CategoryView({
                       />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-sm font-semibold text-slate-900">{rp.name}</div>
+                      <div className="text-sm font-semibold text-slate-900"><bdi>{rp.name}</bdi></div>
                       <div className="mt-0.5 truncate text-xs text-slate-500">
                         {getSpecLine(rp, t)}
                       </div>
                     </div>
-                    <ArrowRight className="ms-auto h-4 w-4 shrink-0 text-slate-400 rtl:rotate-180" />
+                    <ArrowRight className="rtl:rotate-180 ms-auto h-4 w-4 shrink-0 text-slate-400" />
                   </Link>
                 ))}
               </div>

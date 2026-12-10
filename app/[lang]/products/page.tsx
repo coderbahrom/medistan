@@ -144,13 +144,13 @@ export default async function ProductsPage({
               <div className="mt-6 flex flex-wrap gap-1.5">
                 {boneGrafts.map((p) => (
                   <span key={p.slug} className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] text-slate-600">
-                    {p.name}
+                    <bdi>{p.name}</bdi>
                   </span>
                 ))}
               </div>
               <div className="mt-8 flex items-center gap-1.5 text-sm font-medium text-slate-900 group-hover:underline">
                 {t.viewBoneGrafts}
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="rtl:rotate-180 h-4 w-4" />
               </div>
             </Link>
 
@@ -170,13 +170,13 @@ export default async function ProductsPage({
               <div className="mt-6 flex flex-wrap gap-1.5">
                 {membranes.map((p) => (
                   <span key={p.slug} className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] text-slate-600">
-                    {p.name}
+                    <bdi>{p.name}</bdi>
                   </span>
                 ))}
               </div>
               <div className="mt-8 flex items-center gap-1.5 text-sm font-medium text-slate-900 group-hover:underline">
                 {t.viewMembranes}
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="rtl:rotate-180 h-4 w-4" />
               </div>
             </Link>
           </div>
@@ -204,10 +204,10 @@ export default async function ProductsPage({
                   <div className="text-[10px] font-semibold uppercase tracking-widest text-slate-500">
                     {p.category === "bone-graft" ? tc.boneGraft : tc.membrane}
                   </div>
-                  <div className="mt-1 text-base font-semibold text-slate-900">{p.name}</div>
+                  <div className="mt-1 text-base font-semibold text-slate-900"><bdi>{p.name}</bdi></div>
                   <div className="mt-0.5 text-xs text-slate-500">{getSpecLine(p, dict.filters)}</div>
                   <div className="mt-auto pt-4 flex items-center gap-1 text-xs font-medium text-slate-900 group-hover:underline">
-                    {tc.viewDetails2} <ArrowRight className="h-3 w-3" />
+                    {tc.viewDetails2} <ArrowRight className="rtl:rotate-180 h-3 w-3" />
                   </div>
                 </div>
               </Link>
@@ -247,7 +247,7 @@ export default async function ProductsPage({
                 <h3 className="font-serif text-xl font-normal text-slate-900">{c.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">{c.body}</p>
                 <div className="mt-5 flex items-center gap-1 text-xs font-medium text-slate-900 group-hover:underline">
-                  {tc.learnMore} <ArrowRight className="h-3 w-3" />
+                  {tc.learnMore} <ArrowRight className="rtl:rotate-180 h-3 w-3" />
                 </div>
               </Link>
             ))}
@@ -269,7 +269,7 @@ export default async function ProductsPage({
               "mt-8 inline-flex h-12 rounded-full bg-white px-7 text-[15px] text-slate-900 hover:bg-slate-100"
             )}
           >
-            <MessageCircle className="mr-2 h-4 w-4" />
+            <MessageCircle className="me-2 h-4 w-4" />
             {tc.chatWhatsApp}
           </a>
         </div>
