@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Medistan
 
-## Getting Started
+Site for Medistan (medistan.co.kr) — dental bone grafts and barrier membranes.
+Next.js 16 (App Router) in five locales, with PostgreSQL behind it for prices
+and, later, accounts and orders.
 
-First, run the development server:
+## Local development
+
+Needs Node 20.9+ and Docker.
 
 ```bash
+cp .env.example .env
+npm install
+npm run db:up        # Postgres in Docker, on localhost:54329
+npm run db:migrate   # apply migrations
+npm run db:seed      # one variant per product size (safe to re-run)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`GET /api/health` returns `{"status":"ok","db":"ok"}` when the app can reach
+the database, and 503 when it cannot.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | What |
+|---|---|
+| `data/products.ts` | Product content and the language-neutral facets filters run on |
+| `dictionaries/*.json` | All copy, per locale (en, ar, fr, de, ru) |
+| `db/schema.ts` | Database tables; `db/migrations/` is generated from it |
+| `lib/` | SEO helpers, catalogue localisation, filtering, WhatsApp links |
 
-## Learn More
+After changing `db/schema.ts`, run `npm run db:generate` and commit the new
+migration file with the change.
 
-To learn more about Next.js, take a look at the following resources:
+## Production (single VPS)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`docker-compose.prod.yml` runs Caddy (automatic TLS), the app and Postgres.
+Only Caddy is exposed; the database has no public port.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+# on the server, with SITE_DOMAIN and POSTGRES_PASSWORD in .env.production
+docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+docker compose -f docker-compose.prod.yml --env-file .env.production run --rm migrate
+```
