@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -57,8 +58,10 @@ export function CheckoutForm({
     setBusy(true);
     try {
       const response = await fetch("/api/orders", { method: "POST", body: new FormData(event.currentTarget) });
-      const data = (await response.json()) as { id?: string; error?: string };
+      const data = (await response.json()) as { id?: string; number?: number; error?: string };
       if (response.ok && data.id) {
+        // Not "purchase": no money has changed hands when an order is placed.
+        track("order_placed", { order_number: data.number });
         announceCartChanged(0);
         router.push(`/${lang}/account/orders/${data.id}?placed=1`);
         return;

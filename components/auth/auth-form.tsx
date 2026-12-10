@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -86,7 +87,10 @@ export function AuthForm({
     }
     // The account now exists and is signed in. If saving the clinic details
     // fails, the account page shows the same fields again, so carry on.
-    if (mode === "register") await saveClinicDetails(form);
+    if (mode === "register") {
+      await saveClinicDetails(form);
+      track("sign_up", { method: "email" });
+    }
     router.push(`/${lang}/account`);
     router.refresh();
   }

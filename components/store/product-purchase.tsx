@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Minus, Plus, ShoppingCart } from "lucide-react";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { announceCartChanged, formatUsd } from "./cart-events";
@@ -124,6 +125,12 @@ export function ProductPurchase({
       if (!response.ok) throw new Error();
       const cart = (await response.json()) as { count: number };
       announceCartChanged(cart.count);
+      track("add_to_cart", {
+        currency: "USD",
+        value: ((current.priceUsdCents ?? 0) * quantity) / 100,
+        item_id: current.id,
+        quantity,
+      });
       setStatus("added");
     } catch {
       setStatus("error");

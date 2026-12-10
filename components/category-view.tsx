@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
-import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { useState, useMemo, useCallback, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -45,6 +44,38 @@ export interface CategoryViewCopy {
   specLineResorption: string;
   /** "Available in {sizes}" */
   availableIn: string;
+}
+
+// ---------------------------------------------------------------------------
+// Filters live in the query string, read straight from the browser.
+//
+// `useSearchParams` would be the obvious tool, but on a statically generated
+// page it forces everything beneath it to render in the browser only — the
+// product list, the FAQ and every product link would be missing from the HTML
+// search engines read. Reading the URL through useSyncExternalStore instead
+// lets the server render the full, unfiltered page and the browser apply any
+// filters in the address once it has loaded.
+// ---------------------------------------------------------------------------
+
+const FILTERS_CHANGED = "medistan:filters-changed";
+
+function subscribeToUrl(onChange: () => void): () => void {
+  window.addEventListener("popstate", onChange);
+  window.addEventListener(FILTERS_CHANGED, onChange);
+  return () => {
+    window.removeEventListener("popstate", onChange);
+    window.removeEventListener(FILTERS_CHANGED, onChange);
+  };
+}
+
+const readSearch = () => window.location.search;
+const noSearch = () => "";
+
+/** Replaces the query string without a navigation, then tells the listeners. */
+function writeSearch(params: URLSearchParams): void {
+  const query = params.toString();
+  window.history.replaceState(null, "", query ? `${window.location.pathname}?${query}` : window.location.pathname);
+  window.dispatchEvent(new Event(FILTERS_CHANGED));
 }
 
 interface CategoryViewProps {
@@ -164,11 +195,9 @@ export function CategoryView({
   t,
   lang = "en",
 }: CategoryViewProps) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const search = useSyncExternalStore(subscribeToUrl, readSearch, noSearch);
+  const searchParams = useMemo(() => new URLSearchParams(search), [search]);
   const [filterOpen, setFilterOpen] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const activeFilters = useMemo(() => {
     const result: Record<string, string[]> = {};
@@ -206,14 +235,17 @@ export function CategoryView({
       } else {
         [...current, value].forEach((v) => params.append(groupId, v));
       }
-      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+      writeSearch(params);
     },
-    [searchParams, router, pathname]
+    [searchParams]
   );
 
   const clearAll = useCallback(() => {
-    router.replace(pathname, { scroll: false });
-  }, [router, pathname]);
+    // Only the filter keys go; anything else in the query string stays.
+    const params = new URLSearchParams(searchParams.toString());
+    for (const group of filterGroups) params.delete(group.id);
+    writeSearch(params);
+  }, [searchParams, filterGroups]);
 
   const filtered = useMemo(() => {
     if (Object.keys(activeFilters).length === 0) return products;
@@ -438,29 +470,20 @@ export function CategoryView({
                 {t.faqTitle}
               </h2>
               <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200">
-                {faqItems.map((item, i) => (
-                  <div key={i}>
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                      className="flex w-full items-center justify-between px-6 py-5 text-start"
-                    >
+                {faqItems.map((item) => (
+                  // Native <details>: the answer is in the HTML for search
+                  // engines and opens without any script.
+                  <details key={item.q} className="group">
+                    <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-5 text-start [&::-webkit-details-marker]:hidden">
                       <span className="pe-4 text-sm font-semibold text-slate-900">
                         {item.q}
                       </span>
-                      <ChevronDown
-                        className={cn(
-                          "h-4 w-4 shrink-0 text-slate-500 transition-transform",
-                          openFaq === i && "rotate-180"
-                        )}
-                      />
-                    </button>
-                    {openFaq === i && (
-                      <div className="px-6 pb-5 text-sm leading-relaxed text-slate-600">
-                        {item.a}
-                      </div>
-                    )}
-                  </div>
+                      <ChevronDown className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180" />
+                    </summary>
+                    <div className="px-6 pb-5 text-sm leading-relaxed text-slate-600">
+                      {item.a}
+                    </div>
+                  </details>
                 ))}
               </div>
             </div>

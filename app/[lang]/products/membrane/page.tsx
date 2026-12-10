@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { CategoryView } from "@/components/category-view";
@@ -119,11 +118,25 @@ export default async function MembranePage({
     ],
   };
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: dict.faq.membrane.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
       />
       <Navbar lang={lang} t={dict.nav} />
 
@@ -153,18 +166,16 @@ export default async function MembranePage({
 
       <section className="py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <Suspense>
-            <CategoryView
-              products={products}
-              filterGroups={filterGroups}
-              relatedTitle={dict.categoryPages.relatedMembrane}
-              relatedProducts={related}
-              categoryWhatsApp={waMsg.membraneCategory}
-              faqItems={dict.faq.membrane}
-              t={dict.filters}
-              lang={lang}
-            />
-          </Suspense>
+          <CategoryView
+            products={products}
+            filterGroups={filterGroups}
+            relatedTitle={dict.categoryPages.relatedMembrane}
+            relatedProducts={related}
+            categoryWhatsApp={waMsg.membraneCategory}
+            faqItems={dict.faq.membrane}
+            t={dict.filters}
+            lang={lang}
+          />
         </div>
       </section>
     </main>
