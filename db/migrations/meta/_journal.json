@@ -15,6 +15,13 @@
       "when": 1796886180923,
       "tag": "0001_curious_tinkerer",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796887302031,
+      "tag": "0002_open_registration",
+      "breakpoints": true
     }
   ]
 }

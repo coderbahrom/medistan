@@ -7,8 +7,10 @@ import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ClinicFields, fieldInput, fieldLabel, type ClinicFieldsCopy } from "./clinic-fields";
+import { saveClinicDetails } from "./profile-form";
 
-export interface AuthFormCopy {
+export interface AuthFormCopy extends ClinicFieldsCopy {
   name: string;
   email: string;
   password: string;
@@ -43,17 +45,17 @@ function messageFor(code: string | undefined, t: AuthFormCopy): string {
   }
 }
 
-export const fieldLabel = "mb-1.5 block text-xs font-medium text-slate-700";
-export const fieldInput = "h-11 rounded-lg border-slate-300 bg-white px-3 text-sm";
-
 export function AuthForm({
   mode,
   lang,
   t,
+  countries = [],
 }: {
   mode: "register" | "login";
   lang: string;
   t: AuthFormCopy;
+  /** Needed for the clinic fields when registering. */
+  countries?: { code: string; name: string }[];
 }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
@@ -81,6 +83,9 @@ export function AuthForm({
       setBusy(false);
       return;
     }
+    // The account now exists and is signed in. If saving the clinic details
+    // fails, the account page shows the same fields again, so carry on.
+    if (mode === "register") await saveClinicDetails(form);
     router.push(`/${lang}/account`);
     router.refresh();
   }
@@ -113,6 +118,8 @@ export function AuthForm({
           <p className="mt-1.5 text-[11px] text-slate-500">{t.passwordHint}</p>
         )}
       </div>
+
+      {mode === "register" && <ClinicFields t={t} countries={countries} />}
 
       {error && (
         <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">

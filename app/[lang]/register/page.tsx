@@ -4,6 +4,7 @@ import { Navbar } from "@/components/navbar";
 import { AuthForm } from "@/components/auth/auth-form";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
+import { listCountries } from "@/lib/countries";
 import { waMsg } from "@/lib/whatsapp";
 import { getDictionary, hasLocale } from "../dictionaries";
 
@@ -30,7 +31,7 @@ export default async function RegisterPage({
           </a>
         }
       >
-        <AuthForm mode="register" lang={lang} t={dict.auth} />
+        <AuthForm mode="register" lang={lang} t={dict.auth} countries={listCountries(lang)} />
       </AuthShell>
     </main>
   );
