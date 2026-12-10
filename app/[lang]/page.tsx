@@ -24,6 +24,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/navbar";
+import { buildNavMenu } from "@/lib/nav-menu";
 import { waMsg } from "@/lib/whatsapp";
 import { products, isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
 import type { Product } from "@/data/products";
@@ -85,7 +86,7 @@ export default async function HomePage({
           __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <Navbar lang={lang} t={dict.nav} />
+      <Navbar lang={lang} t={dict.nav} menu={buildNavMenu(dict.catalog)} />
       <Hero lang={lang} t={dict} />
       <StatsStrip t={dict} />
       <TrustFeatures lang={lang} t={dict} />

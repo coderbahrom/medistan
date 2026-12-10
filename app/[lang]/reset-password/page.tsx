@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/navbar";
+import { buildNavMenu } from "@/lib/nav-menu";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { ResetPasswordForm } from "@/components/auth/password-forms";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
@@ -24,7 +25,7 @@ export default async function ResetPasswordPage({
 
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
-      <Navbar lang={lang} t={dict.nav} />
+      <Navbar lang={lang} t={dict.nav} menu={buildNavMenu(dict.catalog)} />
       <AuthShell title={dict.auth.resetTitle} subtitle="">
         <ResetPasswordForm lang={lang} token={error ? null : (token ?? null)} t={dict.auth} />
       </AuthShell>

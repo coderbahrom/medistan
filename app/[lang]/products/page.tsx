@@ -5,6 +5,7 @@ import { ArrowRight, MessageCircle, ShieldCheck, Globe2, Award, Zap } from "luci
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar";
+import { buildNavMenu } from "@/lib/nav-menu";
 import { waMsg } from "@/lib/whatsapp";
 import { products, getProductsByCategory } from "@/data/products";
 import { isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
@@ -105,7 +106,7 @@ export default async function ProductsPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }}
       />
-      <Navbar lang={lang} t={dict.nav} />
+      <Navbar lang={lang} t={dict.nav} menu={buildNavMenu(dict.catalog)} />
 
       {/* Hero */}
       <section className="border-b border-slate-200/80 bg-linear-to-b from-slate-50/60 to-white py-16 lg:py-24">

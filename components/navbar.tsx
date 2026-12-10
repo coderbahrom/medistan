@@ -17,6 +17,7 @@ import { waMsg } from "@/lib/whatsapp";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { AccountLink } from "@/components/auth/account-link";
 import { CartLink } from "@/components/store/cart-link";
+import type { NavMenu } from "@/lib/nav-menu";
 
 const LOCALES = [
   { code: "en", label: "English" },
@@ -42,20 +43,8 @@ type NavT = {
   viewAllProducts: string;
 };
 
-const boneGrafts = [
-  { name: "Renew Oss™", slug: "renew-oss", spec: "Allograft particulate · 3–4 mo" },
-  { name: "Do Bone™", slug: "do-bone", spec: "Allograft syringe · 3–4 mo" },
-  { name: "Bone Us Allo", slug: "bone-us-allo", spec: "Allograft particulate · Balanced 70/30" },
-  { name: "Titan Bone™", slug: "titan-bone", spec: "High-density cortical · 5–6 mo" },
-  { name: "Titan-X® / Titan-B™", slug: "titan-x", spec: "Bovine xenograft · Permanent scaffold" },
-];
-
-const membranes = [
-  { name: "Diaderm® M", slug: "diaderm-m", spec: "Collagen membrane · 3–4 mo" },
-  { name: "Titan Gide®", slug: "titan-gide", spec: "Pericardium membrane · 4–6 mo" },
-];
-
-export function Navbar({ lang, t }: { lang: string; t: NavT }) {
+export function Navbar({ lang, t, menu }: { lang: string; t: NavT; menu: NavMenu }) {
+  const { boneGrafts, membranes } = menu;
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileProdOpen, setMobileProdOpen] = useState(false);
@@ -128,7 +117,12 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
             <button
               aria-haspopup="true"
               aria-expanded={dropdownOpen}
-              onClick={() => setDropdownOpen((v) => !v)}
+              // Open, never toggle: the pointer entering the button has already
+              // opened the menu, so a toggle here closed it again on every
+              // click — and on a tablet, where a tap sends both events, the
+              // menu could not be opened at all. It closes on leave, Escape
+              // or a click elsewhere.
+              onClick={() => setDropdownOpen(true)}
               onKeyDown={(e) => {
                 if (e.key === "ArrowDown" || e.key === "Enter") { e.preventDefault(); setDropdownOpen(true); }
               }}
@@ -148,7 +142,7 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
                         <li key={p.slug} role="none">
                           <Link href={`/${lang}/products/${p.slug}`} role="menuitem" className="flex flex-col rounded-lg px-3 py-2.5 transition-colors hover:bg-slate-50 focus:bg-slate-50 focus:outline-none">
                             <span className="text-sm font-semibold text-slate-900"><bdi>{p.name}</bdi></span>
-                            <span className="mt-0.5 text-[11px] text-slate-500">{p.spec}</span>
+                            <span className="mt-0.5 text-[11px] text-slate-500">{p.detail}</span>
                           </Link>
                         </li>
                       ))}
@@ -167,7 +161,7 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
                         <li key={p.slug} role="none">
                           <Link href={`/${lang}/products/${p.slug}`} role="menuitem" className="flex flex-col rounded-lg px-3 py-2.5 transition-colors hover:bg-slate-50 focus:bg-slate-50 focus:outline-none">
                             <span className="text-sm font-semibold text-slate-900"><bdi>{p.name}</bdi></span>
-                            <span className="mt-0.5 text-[11px] text-slate-500">{p.spec}</span>
+                            <span className="mt-0.5 text-[11px] text-slate-500">{p.detail}</span>
                           </Link>
                         </li>
                       ))}
@@ -227,20 +221,13 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
           </div>
 
           {ACCOUNTS_ENABLED && <CartLink lang={lang} label={t.cart} />}
-          {ACCOUNTS_ENABLED ? (
+          {ACCOUNTS_ENABLED && (
             <AccountLink
               lang={lang}
               signInLabel={t.signIn}
               accountLabel={t.account}
               className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hidden h-9 text-slate-700 hover:bg-slate-100 hover:text-slate-900 lg:inline-flex")}
             />
-          ) : (
-            <a
-              href={`/${lang}/#contact`}
-              className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hidden h-9 text-slate-700 hover:bg-slate-100 hover:text-slate-900 lg:inline-flex")}
-            >
-              {t.signIn}
-            </a>
           )}
           <a
             href={waMsg.homepageQuote}
@@ -283,7 +270,7 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
                   {boneGrafts.map((p) => (
                     <Link key={p.slug} href={`/${lang}/products/${p.slug}`} className="flex flex-col py-2">
                       <span className="text-sm font-semibold text-slate-900"><bdi>{p.name}</bdi></span>
-                      <span className="text-[11px] text-slate-500">{p.spec}</span>
+                      <span className="text-[11px] text-slate-500">{p.detail}</span>
                     </Link>
                   ))}
                   <Link href={`/${lang}/products/bone-graft-material`} className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-700 hover:text-slate-900">
@@ -294,7 +281,7 @@ export function Navbar({ lang, t }: { lang: string; t: NavT }) {
                   {membranes.map((p) => (
                     <Link key={p.slug} href={`/${lang}/products/${p.slug}`} className="flex flex-col py-2">
                       <span className="text-sm font-semibold text-slate-900"><bdi>{p.name}</bdi></span>
-                      <span className="text-[11px] text-slate-500">{p.spec}</span>
+                      <span className="text-[11px] text-slate-500">{p.detail}</span>
                     </Link>
                   ))}
                   <Link href={`/${lang}/products/membrane`} className="mt-1 flex items-center gap-1 text-xs font-medium text-slate-700 hover:text-slate-900">
