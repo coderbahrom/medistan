@@ -4,6 +4,7 @@ import Script from "next/script";
 import "../globals.css";
 import { getDictionary, hasLocale, locales } from "./dictionaries";
 import { notFound } from "next/navigation";
+import { WhatsAppTracking } from "@/components/whatsapp-tracking";
 import {
   SITE_URL,
   OG_LOCALE,
@@ -111,6 +112,7 @@ export default async function LangLayout({
       <body className="font-sans">
         {/* Each page receives `lang` via params and loads its own dictionary. */}
         {children}
+        <WhatsAppTracking />
       </body>
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}

@@ -127,16 +127,20 @@ export function countMatches(
   ).length;
 }
 
-/** Attach live counts to every option of every group. */
+/**
+ * Attach live counts to every option, and leave out options — and whole
+ * groups — that match nothing: a filter that can only empty the list is noise.
+ */
 export function withCounts(
   products: Product[],
   groups: FilterGroup[]
 ): FilterGroup[] {
-  return groups.map((group) => ({
-    ...group,
-    options: group.options.map((option) => ({
-      ...option,
-      count: countMatches(products, group.id, option),
-    })),
-  }));
+  return groups
+    .map((group) => ({
+      ...group,
+      options: group.options
+        .map((option) => ({ ...option, count: countMatches(products, group.id, option) }))
+        .filter((option) => option.count > 0),
+    }))
+    .filter((group) => group.options.length > 0);
 }
