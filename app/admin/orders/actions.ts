@@ -1,10 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { orders } from "@/db/schema";
 import { requireAdmin } from "@/lib/admin";
+import { notifyOrderStatus } from "@/lib/order-emails";
 import { isCarrier, isOrderStatus } from "@/lib/order-shared";
 import { parsePriceToCents } from "@/lib/variants";
 
@@ -47,7 +49,7 @@ export async function updateOrder(
 
   const db = getDb();
   const [current] = await db
-    .select({ shippedAt: orders.shippedAt, deliveredAt: orders.deliveredAt })
+    .select({ status: orders.status, shippedAt: orders.shippedAt, deliveredAt: orders.deliveredAt })
     .from(orders)
     .where(eq(orders.id, orderId));
   if (!current) return fail("Order not found.");
@@ -65,6 +67,9 @@ export async function updateOrder(
       deliveredAt: current.deliveredAt ?? (status === "delivered" ? now : null),
     })
     .where(eq(orders.id, orderId));
+
+  // The buyer hears about a change of status, not about every edit.
+  if (status !== current.status) after(() => notifyOrderStatus(orderId));
 
   revalidatePath("/admin/orders");
   revalidatePath(`/admin/orders/${orderId}`);

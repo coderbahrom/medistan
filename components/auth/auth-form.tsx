@@ -26,6 +26,7 @@ export interface AuthFormCopy extends ClinicFieldsCopy {
   errEmailTaken: string;
   errPasswordShort: string;
   errInvalidEmail: string;
+  forgotPassword: string;
 }
 
 /** Maps the auth API's error codes onto translated messages. */
@@ -114,8 +115,15 @@ export function AuthForm({
           dir="ltr"
           className={fieldInput}
         />
-        {mode === "register" && (
+        {mode === "register" ? (
           <p className="mt-1.5 text-[11px] text-slate-500">{t.passwordHint}</p>
+        ) : (
+          <Link
+            href={`/${lang}/forgot-password`}
+            className="mt-1.5 inline-block text-[11px] text-slate-500 underline-offset-4 hover:text-slate-900 hover:underline"
+          >
+            {t.forgotPassword}
+          </Link>
         )}
       </div>
 

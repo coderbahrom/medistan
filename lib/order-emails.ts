@@ -1,0 +1,120 @@
+import "server-only";
+import { eq } from "drizzle-orm";
+import { getDictionary, hasLocale } from "@/app/[lang]/dictionaries";
+import { getDb } from "@/db";
+import { users } from "@/db/schema";
+import { fill } from "@/lib/catalog";
+import { countryName } from "@/lib/countries";
+import { renderEmail, sendEmail, siteOrigin } from "@/lib/email";
+import { carrierName, formatOrderNumber, formatUsd, trackingUrl } from "@/lib/order-shared";
+import { getOrder } from "@/lib/orders";
+
+async function load(orderId: string) {
+  const found = await getOrder(orderId);
+  if (!found) return null;
+  const [buyer] = await getDb()
+    .select({ name: users.name, email: users.email })
+    .from(users)
+    .where(eq(users.id, found.order.userId));
+  if (!buyer) return null;
+  const locale = hasLocale(found.order.locale) ? found.order.locale : "en";
+  return { ...found, buyer, locale, dict: await getDictionary(locale) };
+}
+
+/** Who hears about new orders: ORDER_NOTIFY_EMAIL if set, otherwise every admin. */
+async function orderRecipients(): Promise<string[]> {
+  const configured = (process.env.ORDER_NOTIFY_EMAIL ?? "")
+    .split(",")
+    .map((address) => address.trim())
+    .filter(Boolean);
+  if (configured.length > 0) return configured;
+  const admins = await getDb().select({ email: users.email }).from(users).where(eq(users.role, "admin"));
+  return admins.map((a) => a.email);
+}
+
+/** Confirmation to the buyer, in the language they ordered in, and a notice to Medistan. */
+export async function notifyOrderPlaced(orderId: string): Promise<void> {
+  const data = await load(orderId);
+  if (!data) return;
+  const { order, items, buyer, locale, dict } = data;
+  const number = formatOrderNumber(order.number);
+
+  const lines: [string, string][] = items.map((item) => [
+    `${item.productName} · ${item.label} × ${item.quantity}`,
+    formatUsd(item.lineTotalCents),
+  ]);
+
+  await sendEmail({
+    to: buyer.email,
+    subject: fill(dict.emails.orderPlacedSubject, { number }),
+    ...renderEmail({
+      dir: locale === "ar" ? "rtl" : "ltr",
+      greeting: fill(dict.emails.greeting, { name: buyer.name }),
+      paragraphs: [dict.emails.orderPlacedIntro],
+      rows: [
+        ...lines,
+        [dict.store.subtotal, formatUsd(order.subtotalCents)],
+        [dict.orders.shipping, dict.orders.shippingTbc],
+      ],
+      button: { label: dict.emails.viewOrder, url: `${siteOrigin()}/${locale}/account/orders/${order.id}` },
+      footer: dict.emails.footer,
+    }),
+  });
+
+  await sendEmail({
+    to: await orderRecipients(),
+    subject: `New order ${number} — ${order.clinicName}, ${countryName(order.country, "en")}`,
+    ...renderEmail({
+      dir: "ltr",
+      paragraphs: [
+        `${buyer.name} (${buyer.email}) placed order ${number}.`,
+        `Deliver to: ${order.recipientName}, ${order.clinicName}, ${order.addressLine1}, ${order.city}, ${countryName(order.country, "en")}. Phone ${order.phone}.`,
+        ...(order.note ? [`Note from buyer: ${order.note}`] : []),
+      ],
+      rows: [...lines, ["Subtotal", formatUsd(order.subtotalCents)]],
+      button: { label: "Open in admin", url: `${siteOrigin()}/admin/orders/${order.id}` },
+      footer: "Medistan admin",
+    }),
+  });
+}
+
+/** Tells the buyer their order moved on. A shipped order carries its tracking link. */
+export async function notifyOrderStatus(orderId: string): Promise<void> {
+  const data = await load(orderId);
+  if (!data) return;
+  const { order, buyer, locale, dict } = data;
+  if (order.status === "pending") return;
+
+  const t = dict.orders;
+  const status = {
+    paid: t.statusPaid,
+    shipped: t.statusShipped,
+    delivered: t.statusDelivered,
+    cancelled: t.statusCancelled,
+  }[order.status];
+  const number = formatOrderNumber(order.number);
+  const track = order.status === "shipped" ? trackingUrl(order.carrier, order.trackingNumber) : null;
+
+  const rows: [string, string][] = [[t.status, status]];
+  if (order.status !== "cancelled") {
+    rows.push([dict.store.total, formatUsd(order.subtotalCents + (order.shippingCents ?? 0))]);
+  }
+  if (order.status === "shipped" && order.trackingNumber) {
+    rows.push([t.tracking, `${carrierName(order.carrier) ?? ""} ${order.trackingNumber}`.trim()]);
+  }
+
+  await sendEmail({
+    to: buyer.email,
+    subject: fill(dict.emails.statusSubject, { number, status }),
+    ...renderEmail({
+      dir: locale === "ar" ? "rtl" : "ltr",
+      greeting: fill(dict.emails.greeting, { name: buyer.name }),
+      paragraphs: [order.status === "shipped" ? dict.emails.shippedIntro : dict.emails.statusIntro],
+      rows,
+      button: track
+        ? { label: t.trackShipment, url: track }
+        : { label: dict.emails.viewOrder, url: `${siteOrigin()}/${locale}/account/orders/${order.id}` },
+      footer: dict.emails.footer,
+    }),
+  });
+}

@@ -18,7 +18,7 @@ export function AuthShell({
         <h1 className="font-serif text-3xl font-normal tracking-tight text-slate-900 lg:text-4xl">
           {title}
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600">{subtitle}</p>
+        {subtitle && <p className="mt-3 text-sm leading-relaxed text-slate-600">{subtitle}</p>}
         <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
           {children}
         </div>

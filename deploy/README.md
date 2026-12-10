@@ -37,6 +37,11 @@ Fill in `POSTGRES_PASSWORD` (`openssl rand -hex 24`) and `BETTER_AUTH_SECRET`
 `BETTER_AUTH_SECRET` every signed-in session is lost, and without the database
 password a restored backup cannot be opened by the app.
 
+For email, create a Resend account, verify the sending domain there (it gives
+you DNS records to add), and set `RESEND_API_KEY` and `EMAIL_FROM`. Until
+then the site works but sends nothing: no order confirmations, and nobody can
+reset a password.
+
 **Try it on a test address first.** Point a spare name such as
 `new.medistan.co.kr` at the server, set `SITE_DOMAIN=new.medistan.co.kr`, and
 leave the real domain on the current host until everything below works.

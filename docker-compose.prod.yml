@@ -33,6 +33,9 @@ services:
       DATABASE_URL: postgres://medistan:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/medistan
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
       BETTER_AUTH_URL: https://${SITE_DOMAIN}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      ORDER_NOTIFY_EMAIL: ${ORDER_NOTIFY_EMAIL:-}
     depends_on:
       db:
         condition: service_healthy

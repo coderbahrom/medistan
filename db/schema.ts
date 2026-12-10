@@ -217,6 +217,8 @@ export const orders = pgTable(
     postalCode: text("postal_code").notNull(),
     /** Free text from the buyer. */
     note: text("note"),
+    /** Language the buyer ordered in — emails about the order use it. */
+    locale: text("locale").notNull().default("en"),
 
     carrier: text("carrier"),
     trackingNumber: text("tracking_number"),
