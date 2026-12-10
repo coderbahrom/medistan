@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/navbar";
 import { buildNavMenu } from "@/lib/nav-menu";
 import { waMsg } from "@/lib/whatsapp";
+import { CONTACT } from "@/lib/contact";
 import { products, isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
 import type { Product } from "@/data/products";
 import { localizeProducts, fill } from "@/lib/catalog";
@@ -67,6 +68,15 @@ const orgJsonLd = {
   foundingDate: "2024",
   numberOfEmployees: { "@type": "QuantitativeValue", value: "200" },
   sameAs: ["https://medistan.co.kr"],
+  email: CONTACT.email,
+  telephone: CONTACT.phone,
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: CONTACT.email,
+    telephone: CONTACT.phone,
+    availableLanguage: ["English"],
+  },
 };
 
 export default async function HomePage({
@@ -620,6 +630,13 @@ function Footer({ lang, t }: { lang: string; t: Dictionary }) {
               <span className="text-sm font-semibold tracking-tight text-slate-900">Medistan</span>
             </div>
             <p className="mt-3 max-w-xs text-xs leading-relaxed text-slate-500">{t.home.footerTagline}</p>
+            <div className="mt-4 space-y-1 text-xs text-slate-600">
+              <a href={`mailto:${CONTACT.email}`} dir="ltr" className="block w-fit hover:text-slate-900">{CONTACT.email}</a>
+              <a href={CONTACT.phoneHref} dir="ltr" className="block w-fit hover:text-slate-900">{CONTACT.phone}</a>
+              <Link href={`/${lang}/contact`} className="block w-fit font-medium text-slate-900 underline-offset-4 hover:underline">
+                {t.contact.title}
+              </Link>
+            </div>
             <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-slate-400">
               <span>ISO 13485:2016</span>
               <span>·</span>

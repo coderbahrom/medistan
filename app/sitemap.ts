@@ -9,6 +9,7 @@ const PATHS: { path: string; priority: number }[] = [
   { path: "/products", priority: 0.9 },
   { path: "/products/bone-graft-material", priority: 0.8 },
   { path: "/products/membrane", priority: 0.8 },
+  { path: "/contact", priority: 0.6 },
   ...products.map((product) => ({
     path: `/products/${product.slug}`,
     priority: 0.7,
