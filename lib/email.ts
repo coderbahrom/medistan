@@ -1,12 +1,23 @@
 import "server-only";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { CONTACT } from "@/lib/contact";
 
 export interface Email {
   to: string | string[];
   subject: string;
   html: string;
   text: string;
+  /** Where a reply goes. Defaults to Medistan's own inbox. */
+  replyTo?: string;
+}
+
+/**
+ * The sending address is not a mailbox anybody reads, so every message names
+ * one that is: EMAIL_REPLY_TO, or the public contact address.
+ */
+function defaultReplyTo(): string {
+  return process.env.EMAIL_REPLY_TO?.trim() || CONTACT.email;
 }
 
 let warnedAboutMissingKey = false;
@@ -31,7 +42,14 @@ export async function sendEmail(email: Email): Promise<void> {
       const response = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from, to, subject: email.subject, html: email.html, text: email.text }),
+        body: JSON.stringify({
+          from,
+          to,
+          reply_to: email.replyTo ?? defaultReplyTo(),
+          subject: email.subject,
+          html: email.html,
+          text: email.text,
+        }),
       });
       if (!response.ok) {
         console.error(`Email "${email.subject}" was not accepted: ${response.status} ${await response.text()}`);
@@ -43,7 +61,7 @@ export async function sendEmail(email: Email): Promise<void> {
       const dir = path.join(process.cwd(), ".outbox");
       await mkdir(dir, { recursive: true });
       const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.json`;
-      await writeFile(path.join(process.cwd(), ".outbox", name), JSON.stringify({ ...email, to }, null, 2));
+      await writeFile(path.join(process.cwd(), ".outbox", name), JSON.stringify({ ...email, to, replyTo: email.replyTo ?? defaultReplyTo() }, null, 2));
       return;
     }
 

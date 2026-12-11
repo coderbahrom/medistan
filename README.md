@@ -64,6 +64,10 @@ Sent through [Resend](https://resend.com) when `RESEND_API_KEY` and
 - password reset — `/<lang>/forgot-password`. A reset signs out every existing
   session of that account.
 
+The sending address is not a mailbox, so replies go elsewhere: a buyer's reply
+reaches `EMAIL_REPLY_TO` (the contact address on the site if that is empty),
+and a reply to a new-order notice goes to the buyer.
+
 Without the two settings nothing is sent. In development each message is
 written to `./.outbox` as JSON instead, which is how to see what would go out.
 Email is best effort: an order is never refused because a message failed.
