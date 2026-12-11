@@ -43,8 +43,14 @@ account. A price is never read from a request — only the size and quantity.
 ## Orders
 
 From the cart a buyer goes to `/<lang>/checkout`, gives a delivery address and
-places the order. No payment is taken: the order starts as `pending`, and
-Medistan confirms it, sets the shipping cost and sends a payment link by hand.
+places the order. No payment is taken: the order starts as `pending`.
+
+An admin then sets the shipping cost and moves the order to `confirmed`. That
+emails the buyer the total and the payment instructions from the admin
+Settings page, and shows both on the buyer's order page until the order is
+marked `paid`. There is no online payment: the money arrives however the
+instructions say, and an admin marks the order paid by hand. After that it is
+`shipped` (with a tracking number) and `delivered`.
 
 An order is a snapshot — product names, sizes, prices and the address are
 copied in when it is placed. Prices come from the database at that moment,
@@ -56,9 +62,9 @@ a link to the courier, under `/<lang>/account/orders`.
 Sent through [Resend](https://resend.com) when `RESEND_API_KEY` and
 `EMAIL_FROM` are set:
 
-- to the buyer — order confirmation, and a message each time the order's
-  status changes (a shipped order includes its tracking link), in the language
-  they ordered in;
+- to the buyer — a message when the order is placed and each time its status
+  changes, in the language they ordered in. A confirmed order carries the
+  total and how to pay; a shipped order carries its tracking link;
 - to Medistan — a notice for every new order, to `ORDER_NOTIFY_EMAIL` or, if
   that is empty, to every admin account;
 - password reset — `/<lang>/forgot-password`. A reset signs out every existing
@@ -79,8 +85,8 @@ signed-in account).
 
 - **Overview** — new orders, sales, customers, carts not ordered yet, best
   sellers, and a list of what needs attention.
-- **Orders** — every order by stage (new, paid, shipped, delivered,
-  cancelled), searchable by number, clinic or email, with the status, shipping
+- **Orders** — every order by stage (new, awaiting payment, paid, shipped,
+  delivered, cancelled), searchable by number, clinic or email, with the status, shipping
   cost, courier and tracking number to fill in as it moves along. "Draft"
   lists the carts of signed-in customers that have not been ordered. The
   sidebar shows how many orders are still new.
@@ -92,6 +98,9 @@ signed-in account).
 - **Customers** — every registered account with its clinic details and what
   it has ordered. An admin can make another account an admin here, or remove
   that access; nobody can remove their own.
+- **Settings** — the payment instructions a buyer receives when an order is
+  confirmed. Empty until someone fills them in; the buyer is then told the
+  details will follow by email.
 
 There is no admin sign-up. The first admin is made from the command line:
 register the account normally, then promote it. After that, further admins

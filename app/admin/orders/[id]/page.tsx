@@ -7,6 +7,7 @@ import { requireAdmin } from "@/lib/admin";
 import { countryName } from "@/lib/countries";
 import { ADMIN_STATUS_LABEL, formatOrderNumber, formatUsd } from "@/lib/order-shared";
 import { getOrder, getOrderCustomer } from "@/lib/orders";
+import { getPaymentInstructions } from "@/lib/settings";
 import { centsToInput } from "@/lib/variants";
 
 export const metadata: Metadata = { title: "Order" };
@@ -18,7 +19,9 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
   const found = await getOrder(id);
   if (!found) notFound();
   const { order, items } = found;
-  const customer = await getOrderCustomer(order.userId);
+  const [customer, paymentInstructions] = await Promise.all([getOrderCustomer(order.userId), getPaymentInstructions()]);
+  // Until the order is paid, confirming it is what tells the buyer how to pay.
+  const needsInstructions = !paymentInstructions && (order.status === "pending" || order.status === "confirmed");
 
   return (
     <>
@@ -101,6 +104,13 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
 
         <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-5">
           <h2 className="mb-4 text-sm font-semibold">Update order</h2>
+          {needsInstructions && (
+            <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
+              No payment instructions are set. A confirmed order tells the buyer only that payment details will follow by
+              email.{" "}
+              <Link href="/admin/settings" className="font-semibold underline underline-offset-2">Add them in Settings</Link>
+            </p>
+          )}
           <OrderForm
             orderId={order.id}
             status={order.status}

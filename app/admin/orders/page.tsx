@@ -147,7 +147,7 @@ export default async function AdminOrdersPage({
 
           {rows.length === 0 ? (
             <p className={empty}>
-              {q ? `No orders match “${q}”.` : view === "all" ? "No orders yet." : `No ${ADMIN_STATUS_LABEL[view].toLowerCase()} orders.`}
+              {q ? `No orders match “${q}”.` : view === "all" ? "No orders yet." : `Nothing under “${ADMIN_STATUS_LABEL[view]}”.`}
             </p>
           ) : (
             <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">

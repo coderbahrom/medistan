@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Boxes, LayoutDashboard, Package, Tag, Users } from "lucide-react";
+import { Boxes, LayoutDashboard, Package, Settings, Tag, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/admin/products", label: "Products", icon: Boxes },
   { href: "/admin/prices", label: "Prices", icon: Tag },
   { href: "/admin/customers", label: "Customers", icon: Users },
+  { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
 export function AdminNav({ pendingOrders }: { pendingOrders: number }) {

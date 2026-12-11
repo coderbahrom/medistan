@@ -11,6 +11,7 @@ import { fill } from "@/lib/catalog";
 import { countryName } from "@/lib/countries";
 import { carrierName, formatOrderNumber, formatUsd, trackingUrl } from "@/lib/order-shared";
 import { getOrder } from "@/lib/orders";
+import { getPaymentInstructions } from "@/lib/settings";
 import { getDictionary, hasLocale } from "../../../dictionaries";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -38,6 +39,8 @@ export default async function OrderPage({
   const justPlaced = (await searchParams).placed === "1";
   const date = new Intl.DateTimeFormat(lang, { dateStyle: "medium" });
   const track = trackingUrl(order.carrier, order.trackingNumber);
+  // Shown from the moment Medistan confirms the order until it is paid.
+  const paymentInstructions = order.status === "confirmed" ? await getPaymentInstructions() : null;
 
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
@@ -67,6 +70,31 @@ export default async function OrderPage({
             </div>
             <OrderStatusBadge status={order.status} label={statusLabel(order.status, t)} />
           </div>
+
+          {paymentInstructions !== null && (
+            <div className="mt-6 rounded-2xl border border-violet-200 bg-violet-50/60 p-5">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-violet-800">{t.paymentTitle}</div>
+              <div className="mt-2 flex items-baseline justify-between gap-4 text-sm">
+                <span className="text-slate-600">{dict.store.total}</span>
+                <span className="text-base font-semibold text-slate-900">
+                  {formatUsd(order.subtotalCents + (order.shippingCents ?? 0))}
+                </span>
+              </div>
+              {paymentInstructions ? (
+                <>
+                  {/* Written by Medistan in English, whatever the page language. */}
+                  <p dir="ltr" className="mt-3 whitespace-pre-line text-start text-sm leading-relaxed text-slate-800">
+                    {paymentInstructions}
+                  </p>
+                  <p className="mt-3 text-xs text-slate-600">
+                    {fill(t.paymentReference, { number: formatOrderNumber(order.number) })}
+                  </p>
+                </>
+              ) : (
+                <p className="mt-3 text-sm leading-relaxed text-slate-700">{t.paymentPending}</p>
+              )}
+            </div>
+          )}
 
           {order.trackingNumber && (
             <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5">

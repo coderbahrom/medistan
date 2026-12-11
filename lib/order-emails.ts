@@ -8,6 +8,7 @@ import { countryName } from "@/lib/countries";
 import { renderEmail, sendEmail, siteOrigin } from "@/lib/email";
 import { carrierName, formatOrderNumber, formatUsd, trackingUrl } from "@/lib/order-shared";
 import { getOrder } from "@/lib/orders";
+import { getPaymentInstructions } from "@/lib/settings";
 
 async function load(orderId: string) {
   const found = await getOrder(orderId);
@@ -80,21 +81,54 @@ export async function notifyOrderPlaced(orderId: string): Promise<void> {
   });
 }
 
-/** Tells the buyer their order moved on. A shipped order carries its tracking link. */
+/**
+ * Tells the buyer their order moved on. A confirmed order carries the total and
+ * how to pay it; a shipped order carries its tracking link.
+ */
 export async function notifyOrderStatus(orderId: string): Promise<void> {
   const data = await load(orderId);
   if (!data) return;
-  const { order, buyer, locale, dict } = data;
+  const { order, items, buyer, locale, dict } = data;
   if (order.status === "pending") return;
 
   const t = dict.orders;
+  const number = formatOrderNumber(order.number);
+  const viewOrder = { label: dict.emails.viewOrder, url: `${siteOrigin()}/${locale}/account/orders/${order.id}` };
+
+  if (order.status === "confirmed") {
+    const instructions = await getPaymentInstructions();
+    await sendEmail({
+      to: buyer.email,
+      subject: fill(dict.emails.confirmedSubject, { number }),
+      ...renderEmail({
+        dir: locale === "ar" ? "rtl" : "ltr",
+        greeting: fill(dict.emails.greeting, { name: buyer.name }),
+        paragraphs: [dict.emails.confirmedIntro],
+        rows: [
+          ...items.map((item): [string, string] => [
+            `${item.productName} · ${item.label} × ${item.quantity}`,
+            formatUsd(item.lineTotalCents),
+          ]),
+          [dict.store.subtotal, formatUsd(order.subtotalCents)],
+          [t.shipping, order.shippingCents === null ? t.shippingTbc : formatUsd(order.shippingCents)],
+          [dict.store.total, formatUsd(order.subtotalCents + (order.shippingCents ?? 0))],
+        ],
+        note: instructions
+          ? { title: t.paymentTitle, verbatim: instructions, body: fill(t.paymentReference, { number }) }
+          : { title: t.paymentTitle, body: t.paymentPending },
+        button: viewOrder,
+        footer: dict.emails.footer,
+      }),
+    });
+    return;
+  }
+
   const status = {
     paid: t.statusPaid,
     shipped: t.statusShipped,
     delivered: t.statusDelivered,
     cancelled: t.statusCancelled,
   }[order.status];
-  const number = formatOrderNumber(order.number);
   const track = order.status === "shipped" ? trackingUrl(order.carrier, order.trackingNumber) : null;
 
   const rows: [string, string][] = [[t.status, status]];
@@ -115,7 +149,7 @@ export async function notifyOrderStatus(orderId: string): Promise<void> {
       rows,
       button: track
         ? { label: t.trackShipment, url: track }
-        : { label: dict.emails.viewOrder, url: `${siteOrigin()}/${locale}/account/orders/${order.id}` },
+        : viewOrder,
       footer: dict.emails.footer,
     }),
   });
