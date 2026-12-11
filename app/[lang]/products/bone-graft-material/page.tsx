@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
-import { buildNavMenu } from "@/lib/nav-menu";
+import { getNavMenu } from "@/lib/nav-menu";
 import { CategoryView } from "@/components/category-view";
-import { getProductsByCategory, getProductBySlug } from "@/data/products";
 import { withCounts, type FilterGroup } from "@/lib/product-filters";
-import { localizeProducts } from "@/lib/catalog";
+import { fill } from "@/lib/catalog";
+import { getProducts } from "@/lib/catalogue";
 import { waMsg } from "@/lib/whatsapp";
 import { getDictionary, hasLocale, locales } from "../../dictionaries";
 import type { Dictionary } from "../../dictionaries";
@@ -123,10 +123,8 @@ function buildFilterGroups(t: Dictionary["filters"]): FilterGroup[] {
   ];
 }
 
-const boneGraftProducts = getProductsByCategory("bone-graft");
-const relatedMembranes = (["diaderm-m", "titan-gide"] as const)
-  .map((s) => getProductBySlug(s))
-  .filter((p): p is NonNullable<typeof p> => p !== undefined);
+/** Shown under the list as the other half of the procedure. */
+const relatedSlugs = ["diaderm-m", "titan-gide"];
 
 export default async function BoneGraftMaterialPage({
   params,
@@ -137,8 +135,11 @@ export default async function BoneGraftMaterialPage({
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
 
-  const products = localizeProducts(boneGraftProducts, dict.catalog);
-  const related = localizeProducts(relatedMembranes, dict.catalog);
+  const all = await getProducts(lang);
+  const products = all.filter((p) => p.category === "bone-graft");
+  const related = relatedSlugs
+    .map((s) => all.find((p) => p.slug === s))
+    .filter((p): p is NonNullable<typeof p> => p !== undefined);
   const filterGroups = withCounts(products, buildFilterGroups(dict.filters));
 
   const breadcrumbJsonLd = {
@@ -171,7 +172,7 @@ export default async function BoneGraftMaterialPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
       />
-      <Navbar lang={lang} t={dict.nav} menu={buildNavMenu(dict.catalog)} />
+      <Navbar lang={lang} t={dict.nav} menu={await getNavMenu(lang)} />
 
       <nav className="border-b border-slate-100 bg-white px-6 py-3 lg:px-10" aria-label="Breadcrumb">
         <ol className="mx-auto flex max-w-7xl items-center gap-1.5 text-xs text-slate-500">
@@ -186,7 +187,7 @@ export default async function BoneGraftMaterialPage({
       <section className="border-b border-slate-200/80 bg-linear-to-b from-slate-50/60 to-white py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-slate-500">
-            — {dict.products["4products"]}
+            — {fill(dict.filters.productCount, { count: products.length })}
           </div>
           <h1 className="font-serif text-4xl font-normal leading-tight tracking-tight text-slate-900 lg:text-5xl">
             {dict.nav.boneGraftMaterials}

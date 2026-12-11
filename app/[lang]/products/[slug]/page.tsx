@@ -5,33 +5,30 @@ import Image from "next/image";
 import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Navbar } from "@/components/navbar";
-import { buildNavMenu } from "@/lib/nav-menu";
-import {
-  products,
-  getProductBySlug,
-  getRelatedProducts,
-  isBoneGraftSpecs,
-  isMembraneSpecs,
-} from "@/data/products";
+import { getNavMenu } from "@/lib/nav-menu";
+import { products as codeProducts, isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
 import type { Product } from "@/data/products";
 import { getDictionary, hasLocale, locales } from "../../dictionaries";
 import type { Dictionary } from "../../dictionaries";
 import { ProductQuoteButton } from "./quote-button";
 import { ProductPurchase } from "@/components/store/product-purchase";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
-import {
-  localizeProduct,
-  localizeProducts,
-  indicationLabel,
-  indicationDetail,
-  fill,
-} from "@/lib/catalog";
+import { indicationLabel, indicationDetail, fill } from "@/lib/catalog";
+import { getProducts, relatedOf } from "@/lib/catalogue";
 import { alternatesFor, localeUrl, OG_LOCALE, ogAlternateLocales } from "@/lib/seo";
 
+// Where the catalogue is managed in the admin section these pages are rendered
+// per request (see lib/catalogue.ts) and this list is only a hint; a product
+// added there needs no entry here.
 export function generateStaticParams() {
   return locales.flatMap((lang) =>
-    products.map((p) => ({ lang, slug: p.slug }))
+    codeProducts.map((p) => ({ lang, slug: p.slug }))
   );
+}
+
+/** The share-preview picture: the JPEG made for the original photo, else the photo itself. */
+function previewImage(product: Product): string {
+  return product.image === `/products/${product.slug}.webp` ? `/og/${product.slug}.jpg` : product.image;
 }
 
 export async function generateMetadata({
@@ -40,12 +37,12 @@ export async function generateMetadata({
   params: Promise<{ lang: string; slug: string }>;
 }): Promise<Metadata> {
   const { lang, slug } = await params;
-  const product = getProductBySlug(slug);
+  const locale = hasLocale(lang) ? lang : "en";
+  const product = (await getProducts(locale)).find((p) => p.slug === slug);
   if (!product) return {};
 
-  const locale = hasLocale(lang) ? lang : "en";
   const dict = await getDictionary(locale);
-  const localized = localizeProduct(product, dict.catalog);
+  const localized = product;
   const categoryLabel =
     product.category === "bone-graft"
       ? dict.productDetail.boneGraftMaterial
@@ -63,7 +60,7 @@ export async function generateMetadata({
       locale: OG_LOCALE[locale],
       alternateLocale: ogAlternateLocales(locale),
       // A JPEG made for previews: the product photo itself is a transparent WebP.
-      images: [{ url: `/og/${product.slug}.jpg`, width: 1200, height: 630, alt: `${product.name} — ${localized.subcategory}` }],
+      images: [{ url: previewImage(product), width: 1200, height: 630, alt: `${product.name} — ${localized.subcategory}` }],
     },
   };
 }
@@ -90,8 +87,8 @@ function buildSpecRows(
     if (s.handling) rows.push({ label: labels.handling, value: s.handling });
   }
   if (isMembraneSpecs(s)) {
-    rows.push({ label: labels.resorptionTime, value: s.resorptionTime });
-    rows.push({ label: labels.handling, value: s.handling });
+    if (s.resorptionTime) rows.push({ label: labels.resorptionTime, value: s.resorptionTime });
+    if (s.handling) rows.push({ label: labels.handling, value: s.handling });
     if (s.tearResistance) rows.push({ label: labels.tearResistance, value: s.tearResistance });
     if (s.memory) rows.push({ label: labels.memory, value: s.memory });
     if (s.thickness) rows.push({ label: labels.thickness, value: s.thickness });
@@ -112,7 +109,9 @@ function buildSpecRows(
   if (product.dimensions?.length)
     rows.push({ label: labels.dimensions, value: product.dimensions.join(", ") });
   if (product.packaging?.length) rows.push({ label: labels.packaging, value: product.packaging.join(", ") });
-  rows.push({ label: labels.regulatory, value: labels.regulatoryValue });
+  // A product managed in the admin section carries its own line, which may be empty.
+  const regulatory = product.regulatory ?? labels.regulatoryValue;
+  if (regulatory) rows.push({ label: labels.regulatory, value: regulatory });
   return rows;
 }
 
@@ -150,15 +149,17 @@ export default async function ProductDetailPage({
 }) {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
-  const source = getProductBySlug(slug);
-  if (!source) notFound();
+  const all = await getProducts(lang);
+  const product = all.find((p) => p.slug === slug);
+  if (!product) notFound();
 
   const dict = await getDictionary(lang);
   const t = dict.productDetail;
   const tc = dict.common;
 
-  const product = localizeProduct(source, dict.catalog);
-  const related = localizeProducts(getRelatedProducts(source), dict.catalog);
+  const related = relatedOf(product, all);
+  // Under the buy box: the product's own certificates line, else the site-wide one.
+  const certLine = product.regulatory ?? t.certLine;
   const indications = product.facets.indications;
   const categoryLabel = product.category === "bone-graft" ? t.boneGraftMaterial : t.barrierMembrane;
   const categoryPath =
@@ -181,7 +182,9 @@ export default async function ProductDetailPage({
     medicalSpecialty: ["Surgery", "Dentistry"],
     intendedUse: indications.map((key) => indicationLabel(key, dict.indications)).join(", "),
     material: product.specs.material,
-    regulatoryStatus: dict.specLabels.regulatoryValue,
+    ...((product.regulatory ?? dict.specLabels.regulatoryValue)
+      ? { regulatoryStatus: product.regulatory ?? dict.specLabels.regulatoryValue }
+      : {}),
   };
 
   const breadcrumbJsonLd = {
@@ -199,7 +202,7 @@ export default async function ProductDetailPage({
     <main className="min-h-screen bg-white text-slate-900 antialiased">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalDeviceJsonLd).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }} />
-      <Navbar lang={lang} t={dict.nav} menu={buildNavMenu(dict.catalog)} />
+      <Navbar lang={lang} t={dict.nav} menu={await getNavMenu(lang)} />
 
       <nav className="border-b border-slate-100 bg-white px-6 py-3 lg:px-10" aria-label="Breadcrumb">
         <ol className="mx-auto flex max-w-7xl flex-wrap items-center gap-1.5 text-xs text-slate-500">
@@ -282,7 +285,7 @@ export default async function ProductDetailPage({
                   />
                 </div>
               )}
-              <p className="mt-3 text-[11px] text-slate-400">{t.certLine}</p>
+              {certLine && <p className="mt-3 text-[11px] text-slate-400">{certLine}</p>}
             </div>
           </div>
         </div>
@@ -301,7 +304,7 @@ export default async function ProductDetailPage({
             <TabsContent value="overview">
               <div className="max-w-3xl">
                 <h2 className="font-serif text-2xl font-normal text-slate-900">{t.productOverview}</h2>
-                <p className="mt-4 text-base leading-relaxed text-slate-600">{product.description}</p>
+                <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-slate-600">{product.description}</p>
                 <div className="mt-8">
                   <h3 className="mb-3 text-sm font-semibold text-slate-900">{t.primaryIndications}</h3>
                   <ul className="space-y-2">

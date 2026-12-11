@@ -3,10 +3,10 @@ import Image from "next/image";
 import { inArray } from "drizzle-orm";
 import { getDb } from "@/db";
 import { productVariants } from "@/db/schema";
-import { products } from "@/data/products";
 import { PriceForm, type PriceRow } from "@/components/admin/price-form";
 import { requireAdmin } from "@/lib/admin";
-import { catalogueVariantIds, centsToInput, sizesOf, variantId } from "@/lib/variants";
+import { getProducts } from "@/lib/catalogue";
+import { centsToInput } from "@/lib/variants";
 
 export const metadata: Metadata = { title: "Prices" };
 export const dynamic = "force-dynamic";
@@ -14,15 +14,17 @@ export const dynamic = "force-dynamic";
 export default async function AdminPricesPage() {
   await requireAdmin();
 
-  const variants = await getDb()
-    .select()
-    .from(productVariants)
-    .where(inArray(productVariants.id, catalogueVariantIds()));
+  // Hidden products are listed too, so their prices can be set before they go on the site.
+  const products = await getProducts("en", { includeHidden: true });
+  const ids = products.flatMap((p) => (p.sizes ?? []).map((s) => s.id));
+  const variants = ids.length
+    ? await getDb().select().from(productVariants).where(inArray(productVariants.id, ids))
+    : [];
   const byId = new Map(variants.map((v) => [v.id, v]));
 
   const priced = variants.filter((v) => v.priceUsdCents !== null).length;
-  // A size in data/products.ts with no row means the seed has not been run since it was added.
-  const missing = catalogueVariantIds().filter((id) => !byId.has(id));
+  // A size with no row means the catalogue has not been copied into the database yet.
+  const missing = ids.filter((id) => !byId.has(id));
 
   return (
     <>
@@ -42,8 +44,8 @@ export default async function AdminPricesPage() {
 
       <div className="mt-8 space-y-6">
         {products.map((product) => {
-          const rows: PriceRow[] = sizesOf(product)
-            .map((label) => byId.get(variantId(product.slug, label)))
+          const rows: PriceRow[] = (product.sizes ?? [])
+            .map((size) => byId.get(size.id))
             .filter((v) => v !== undefined)
             .map((v) => ({
               id: v.id,
@@ -61,7 +63,14 @@ export default async function AdminPricesPage() {
                   <Image src={product.image} alt="" fill sizes="80px" className="object-contain p-1" />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="text-base font-semibold tracking-tight">{product.name}</h2>
+                  <h2 className="text-base font-semibold tracking-tight">
+                    {product.name}
+                    {product.published === false && (
+                      <span className="ms-2 rounded-full bg-slate-200 px-2 py-0.5 align-middle text-[9px] font-semibold uppercase tracking-wider text-slate-600">
+                        hidden
+                      </span>
+                    )}
+                  </h2>
                   <p className="text-xs text-slate-500">{product.subcategory}</p>
                 </div>
               </div>

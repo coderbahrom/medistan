@@ -3,9 +3,8 @@ import { randomUUID } from "node:crypto";
 import { and, asc, count, desc, eq, ilike, inArray, or, type SQL } from "drizzle-orm";
 import { getDb } from "@/db";
 import { cartItems, dentistProfiles, orderItems, orders, productVariants, users } from "@/db/schema";
-import { getProductBySlug } from "@/data/products";
 import type { OrderStatusValue } from "@/lib/order-shared";
-import { catalogueVariantIds } from "@/lib/variants";
+import { getCatalogueVariantIds, getProducts } from "@/lib/catalogue";
 
 export interface ShippingAddress {
   /** Language the buyer ordered in. */
@@ -34,7 +33,7 @@ export async function createOrderFromCart(
   userId: string,
   address: ShippingAddress
 ): Promise<{ id: string; number: number } | null> {
-  const inCatalogue = catalogueVariantIds();
+  const [inCatalogue, products] = await Promise.all([getCatalogueVariantIds(), getProducts("en")]);
 
   return getDb().transaction(async (tx) => {
     const rows = await tx
@@ -53,8 +52,8 @@ export async function createOrderFromCart(
       .orderBy(asc(cartItems.createdAt));
 
     const lines = rows.flatMap((row) => {
-      const product = getProductBySlug(row.productSlug);
-      if (!product || !row.active || row.priceUsdCents === null || !inCatalogue.includes(row.variantId)) {
+      const product = products.find((p) => p.slug === row.productSlug);
+      if (!product || !row.active || row.priceUsdCents === null || !inCatalogue.has(row.variantId)) {
         return [];
       }
       return [

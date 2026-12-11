@@ -2,8 +2,7 @@ import "server-only";
 import { and, count, desc, eq, gte, inArray, isNull, max, ne, sql, sum } from "drizzle-orm";
 import { getDb } from "@/db";
 import { cartItems, dentistProfiles, orderItems, orders, productVariants, users } from "@/db/schema";
-import { getProductBySlug } from "@/data/products";
-import { catalogueVariantIds } from "@/lib/variants";
+import { getCatalogueVariantIds, getProducts } from "@/lib/catalogue";
 
 // Read-only figures for the admin section. Money is in US cents throughout.
 
@@ -30,7 +29,10 @@ export interface OpenCart {
  * sign in, so the site never sees it.
  */
 export async function getOpenCarts(): Promise<OpenCart[]> {
-  const inCatalogue = catalogueVariantIds();
+  const [inCatalogue, products] = await Promise.all([
+    getCatalogueVariantIds(),
+    getProducts("en", { includeHidden: true }),
+  ]);
   const rows = await getDb()
     .select({
       userId: users.id,
@@ -55,7 +57,7 @@ export async function getOpenCarts(): Promise<OpenCart[]> {
 
   const carts = new Map<string, OpenCart>();
   for (const row of rows) {
-    const product = getProductBySlug(row.productSlug);
+    const product = products.find((p) => p.slug === row.productSlug);
     if (!product) continue;
     let cart = carts.get(row.userId);
     if (!cart) {
@@ -73,7 +75,7 @@ export async function getOpenCarts(): Promise<OpenCart[]> {
       };
       carts.set(row.userId, cart);
     }
-    const buyable = row.active && row.priceUsdCents !== null && inCatalogue.includes(row.variantId);
+    const buyable = row.active && row.priceUsdCents !== null && inCatalogue.has(row.variantId);
     const lineTotalCents = buyable ? row.priceUsdCents! * row.quantity : null;
     cart.lines.push({ productName: product.name, label: row.label, quantity: row.quantity, lineTotalCents });
     cart.units += row.quantity;
@@ -107,7 +109,7 @@ export async function getOverview(): Promise<Overview> {
   const db = getDb();
   const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
   const orderTotal = sql<string>`coalesce(sum(${orders.subtotalCents} + coalesce(${orders.shippingCents}, 0)), 0)`;
-  const inCatalogue = catalogueVariantIds();
+  const inCatalogue = await getCatalogueVariantIds();
 
   const [byStatus, [sales], [recentSales], [customerCount], [recentCustomers], openCarts, variants, top] =
     await Promise.all([
@@ -143,7 +145,7 @@ export async function getOverview(): Promise<Overview> {
     ]);
 
   const n = (status: string) => byStatus.find((r) => r.status === status)?.n ?? 0;
-  const onShelf = variants.filter((v) => inCatalogue.includes(v.id));
+  const onShelf = variants.filter((v) => inCatalogue.has(v.id));
   return {
     newOrders: n("pending"),
     toShip: n("paid"),

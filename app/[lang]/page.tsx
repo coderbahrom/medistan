@@ -24,22 +24,29 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/navbar";
-import { buildNavMenu } from "@/lib/nav-menu";
+import { getNavMenu } from "@/lib/nav-menu";
 import { waMsg } from "@/lib/whatsapp";
 import { CONTACT } from "@/lib/contact";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { ConsentSettingsLink } from "@/components/consent-banner";
-import { products, isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
+import { isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
 import type { Product } from "@/data/products";
-import { localizeProducts, fill } from "@/lib/catalog";
+import { fill } from "@/lib/catalog";
+import { getProducts } from "@/lib/catalogue";
 import { getDictionary, hasLocale } from "./dictionaries";
 import { notFound } from "next/navigation";
 import type { Dictionary } from "./dictionaries";
 
+/** Shown first on the home page; the rest of the catalogue fills any gap. */
 const featuredSlugs = ["renew-oss", "titan-x", "diaderm-m", "titan-gide"];
-const featuredSource = featuredSlugs
-  .map((s) => products.find((p) => p.slug === s))
-  .filter((p): p is NonNullable<typeof p> => p !== undefined);
+
+function pickFeatured(products: Product[]): Product[] {
+  const chosen = featuredSlugs
+    .map((s) => products.find((p) => p.slug === s))
+    .filter((p): p is Product => p !== undefined);
+  const others = products.filter((p) => !chosen.includes(p));
+  return [...chosen, ...others].slice(0, featuredSlugs.length);
+}
 
 function getSpecLine(p: Product, t: Dictionary["filters"]): string {
   if (isBoneGraftSpecs(p.specs)) {
@@ -89,6 +96,7 @@ export default async function HomePage({
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
+  const products = await getProducts(lang);
 
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
@@ -98,15 +106,15 @@ export default async function HomePage({
           __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <Navbar lang={lang} t={dict.nav} menu={buildNavMenu(dict.catalog)} />
+      <Navbar lang={lang} t={dict.nav} menu={await getNavMenu(lang)} />
       <Hero lang={lang} t={dict} />
       <StatsStrip t={dict} />
       <TrustFeatures lang={lang} t={dict} />
-      <FeaturedProducts lang={lang} t={dict} />
+      <FeaturedProducts lang={lang} t={dict} products={products} />
       <Testimonials t={dict} />
       <About t={dict} />
       <FinalCta t={dict} />
-      <Footer lang={lang} t={dict} />
+      <Footer lang={lang} t={dict} products={products} />
       <WhatsAppFloat t={dict.common} />
     </main>
   );
@@ -371,8 +379,8 @@ function TrustFeatures({ lang, t }: { lang: string; t: Dictionary }) {
   );
 }
 
-function FeaturedProducts({ lang, t }: { lang: string; t: Dictionary }) {
-  const featuredProducts = localizeProducts(featuredSource, t.catalog);
+function FeaturedProducts({ lang, t, products }: { lang: string; t: Dictionary; products: Product[] }) {
+  const featuredProducts = pickFeatured(products);
   return (
     <section
       id="products"
@@ -634,7 +642,7 @@ function FinalCta({ t }: { t: Dictionary }) {
   );
 }
 
-function Footer({ lang, t }: { lang: string; t: Dictionary }) {
+function Footer({ lang, t, products }: { lang: string; t: Dictionary; products: Product[] }) {
   return (
     <footer className="bg-white">
       <div className="mx-auto max-w-7xl px-6 py-12 lg:px-10">

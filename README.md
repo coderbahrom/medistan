@@ -13,7 +13,7 @@ cp .env.example .env
 npm install
 npm run db:up        # Postgres in Docker, on localhost:54329
 npm run db:migrate   # apply migrations
-npm run db:seed      # one variant per product size (safe to re-run)
+npm run db:seed      # copy the catalogue into the database (once; safe to re-run)
 npm run dev
 ```
 
@@ -80,6 +80,9 @@ signed-in account).
   cost, courier and tracking number to fill in as it moves along. "Draft"
   lists the carts of signed-in customers that have not been ordered. The
   sidebar shows how many orders are still new.
+- **Products** — the catalogue: add a product, edit its name, photo, text,
+  certificates line, specifications, sizes, filter facets and translations,
+  hide it from the site, or delete it. A change shows on the site at once.
 - **Prices** — the dentist price of every product size, in USD, and whether
   the size is on sale. An empty price means "price on request".
 - **Customers** — every registered account with its clinic details and what
@@ -94,11 +97,27 @@ are made on the Customers page.
 npm run admin:grant -- someone@example.com
 ```
 
+## The catalogue
+
+With a database the catalogue lives in the `products` table and is edited
+under `/admin/products`; the sizes are the rows of `product_variants`, and
+uploaded photos are stored in the `media` table (so the database backup is
+the whole backup) and served from `/media/<file>`. Pages that show products
+are rendered per request, so an edit needs no deploy.
+
+`data/products.ts` and the `catalog` section of the dictionaries are the
+original catalogue. `npm run db:seed` copies them into the database the first
+time and never again: after that, editing those files changes nothing on a
+site with a database. They remain the catalogue of a build without one
+(`NEXT_PUBLIC_ACCOUNTS_ENABLED` off), which is prerendered as before.
+
+`lib/catalogue.ts` is the one place the site reads products from.
+
 ## Where things live
 
 | Path | What |
 |---|---|
-| `data/products.ts` | Product content and the language-neutral facets filters run on |
+| `data/products.ts` | The original catalogue and the fallback without a database — see above |
 | `dictionaries/*.json` | All copy, per locale (en, ar, fr, de, ru) |
 | `db/schema.ts` | Database tables; `db/migrations/` is generated from it |
 | `lib/` | SEO helpers, catalogue localisation, filtering, WhatsApp links |
