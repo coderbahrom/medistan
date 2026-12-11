@@ -129,4 +129,38 @@
     @apply font-sans;
     scroll-behavior: smooth;
   }
+
+  /*
+   * Tailwind 4 leaves buttons with the default arrow. Everything that reacts
+   * to a click shows the hand instead, here once rather than on each element:
+   * buttons, menus and tabs, drop-downs, disclosures, tick boxes and choices
+   * together with the label around them, and file pickers. Links have it
+   * already.
+   */
+  button,
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  select,
+  summary,
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  label:has(input[type="checkbox"], input[type="radio"], input[type="file"]),
+  ::file-selector-button {
+    cursor: pointer;
+  }
+
+  /* A control that will not respond must not look as if it would. */
+  :disabled,
+  [aria-disabled="true"],
+  label:has(:disabled),
+  :disabled::file-selector-button {
+    cursor: default;
+  }
 }
