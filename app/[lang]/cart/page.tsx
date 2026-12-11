@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import { getNavMenu } from "@/lib/nav-menu";
@@ -29,9 +30,20 @@ export default async function CartPage({
       <Navbar lang={lang} t={dict.nav} menu={await getNavMenu(lang)} />
       <section className="bg-linear-to-b from-slate-50/60 to-white px-6 py-14 lg:py-20">
         <div className="mx-auto w-full max-w-3xl">
-          <h1 className="font-serif text-3xl font-normal tracking-tight text-slate-900 lg:text-4xl">
-            {dict.store.cartTitle}
-          </h1>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h1 className="font-serif text-3xl font-normal tracking-tight text-slate-900 lg:text-4xl">
+              {dict.store.cartTitle}
+            </h1>
+            {/* An emptied cart usually means the order went through: point to where it is now. */}
+            {buyer.state !== "signed-out" && (
+              <Link
+                href={`/${lang}/account/orders`}
+                className="text-sm font-medium text-slate-900 underline underline-offset-4"
+              >
+                {dict.orders.myOrders}
+              </Link>
+            )}
+          </div>
           <CartView
             initial={cart}
             viewer={buyer.state}
