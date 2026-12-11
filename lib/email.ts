@@ -85,6 +85,12 @@ export interface EmailContent {
   paragraphs: string[];
   /** Label/value rows, e.g. order lines and totals. */
   rows?: [string, string][];
+  /**
+   * A boxed block under the rows, line breaks kept — e.g. how to pay.
+   * `verbatim` is text Medistan wrote itself, in English, so it stays
+   * left-to-right in an Arabic message; `body` is in the reader's language.
+   */
+  note?: { title: string; verbatim?: string; body: string };
   button?: { label: string; url: string };
   footer: string;
 }
@@ -105,16 +111,23 @@ export function renderEmail(content: EmailContent): { html: string; text: string
         .join("")}</table>`
     : "";
 
+  const note = content.note
+    ? `<div style="margin:0 0 24px;padding:16px 18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;text-align:${align}"><div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#64748b;margin-bottom:8px">${escapeHtml(content.note.title)}</div>${content.note.verbatim ? `<div dir="ltr" style="font-size:14px;line-height:1.6;color:#0f172a;white-space:pre-line;text-align:left;margin-bottom:10px">${escapeHtml(content.note.verbatim)}</div>` : ""}<div style="font-size:${content.note.verbatim ? "13px" : "14px"};line-height:1.6;color:${content.note.verbatim ? "#475569" : "#0f172a"};white-space:pre-line">${escapeHtml(content.note.body)}</div></div>`
+    : "";
+
   const button = content.button
     ? `<p style="margin:8px 0 24px"><a href="${escapeHtml(content.button.url)}" style="display:inline-block;background:#0f172a;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:12px 24px;border-radius:999px">${escapeHtml(content.button.label)}</a></p>`
     : "";
 
-  const html = `<!doctype html><html dir="${content.dir}"><body style="margin:0;background:#f8fafc;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px"><tr><td style="padding:32px;text-align:${align}"><div style="font-size:16px;font-weight:700;color:#0f172a;margin-bottom:24px">Medistan</div>${content.greeting ? p(content.greeting) : ""}${content.paragraphs.map(p).join("")}${rows}${button}<p style="margin:24px 0 0;font-size:12px;color:#94a3b8">${escapeHtml(content.footer)}</p></td></tr></table></td></tr></table></body></html>`;
+  const html = `<!doctype html><html dir="${content.dir}"><body style="margin:0;background:#f8fafc;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px"><tr><td style="padding:32px;text-align:${align}"><div style="font-size:16px;font-weight:700;color:#0f172a;margin-bottom:24px">Medistan</div>${content.greeting ? p(content.greeting) : ""}${content.paragraphs.map(p).join("")}${rows}${note}${button}<p style="margin:24px 0 0;font-size:12px;color:#94a3b8">${escapeHtml(content.footer)}</p></td></tr></table></td></tr></table></body></html>`;
 
   const text = [
     content.greeting,
     ...content.paragraphs,
     ...(content.rows ?? []).map(([label, value]) => `${label}: ${value}`),
+    ...(content.note
+      ? ["", `${content.note.title}:`, ...(content.note.verbatim ? [content.note.verbatim, ""] : []), content.note.body, ""]
+      : []),
     content.button ? `${content.button.label}: ${content.button.url}` : undefined,
     "",
     content.footer,

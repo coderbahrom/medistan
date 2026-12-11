@@ -1,15 +1,20 @@
 // Order helpers that are safe to use in the browser as well as on the server.
 
-export const ORDER_STATUSES = ["pending", "paid", "shipped", "delivered", "cancelled"] as const;
+/**
+ * In the order they normally happen: placed (pending), confirmed by Medistan
+ * with the shipping cost and awaiting payment, paid, shipped, delivered.
+ */
+export const ORDER_STATUSES = ["pending", "confirmed", "paid", "shipped", "delivered", "cancelled"] as const;
 export type OrderStatusValue = (typeof ORDER_STATUSES)[number];
 
 export function isOrderStatus(value: string): value is OrderStatusValue {
   return (ORDER_STATUSES as readonly string[]).includes(value);
 }
 
-/** How the admin section names each status. "New" is an order nobody has confirmed or been paid for yet. */
+/** How the admin section names each status. "New" is an order nobody has confirmed yet. */
 export const ADMIN_STATUS_LABEL: Record<OrderStatusValue, string> = {
   pending: "New",
+  confirmed: "Awaiting payment",
   paid: "Paid",
   shipped: "Shipped",
   delivered: "Delivered",

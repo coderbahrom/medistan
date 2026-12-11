@@ -236,7 +236,8 @@ export const cartItems = pgTable(
 // ---------------------------------------------------------------------------
 
 export const orderStatus = pgEnum("order_status", [
-  "pending", // placed; Medistan has not confirmed it or been paid yet
+  "pending", // placed; Medistan has not confirmed it yet
+  "confirmed", // confirmed with the shipping cost; the buyer has been asked to pay
   "paid",
   "shipped",
   "delivered",
@@ -304,6 +305,16 @@ export const orderItems = pgTable(
     check("order_items_quantity_positive", sql`${t.quantity} > 0`),
   ]
 );
+
+// ---------------------------------------------------------------------------
+// Settings an admin edits in the panel, one row per key.
+// ---------------------------------------------------------------------------
+
+export const settings = pgTable("settings", {
+  key: text("key").primaryKey(),
+  value: text("value").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
 
 export type Order = typeof orders.$inferSelect;
 export type OrderItem = typeof orderItems.$inferSelect;

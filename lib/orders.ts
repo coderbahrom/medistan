@@ -157,7 +157,7 @@ export async function getAllOrders(filter: OrderFilter = {}) {
 /** How many orders are in each status. */
 export async function countOrdersByStatus(): Promise<Record<OrderStatusValue, number>> {
   const rows = await getDb().select({ status: orders.status, n: count() }).from(orders).groupBy(orders.status);
-  const counts: Record<OrderStatusValue, number> = { pending: 0, paid: 0, shipped: 0, delivered: 0, cancelled: 0 };
+  const counts: Record<OrderStatusValue, number> = { pending: 0, confirmed: 0, paid: 0, shipped: 0, delivered: 0, cancelled: 0 };
   for (const row of rows) counts[row.status] = row.n;
   return counts;
 }

@@ -46,6 +46,10 @@ export async function updateOrder(
     return fail("Shipping cost must be a number such as 35 or 35.50, or empty.");
   }
   if (trackingNumber && !carrier) return fail("Choose the courier for this tracking number.");
+  // Confirming emails the buyer the amount to pay, so it has to be complete.
+  if (status === "confirmed" && shippingCents === null) {
+    return fail("Enter the shipping cost first (0 if shipping is free): the buyer is sent the total to pay.");
+  }
 
   const db = getDb();
   const [current] = await db

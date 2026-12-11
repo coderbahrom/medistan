@@ -40,6 +40,10 @@ export default async function AdminOverviewPage() {
       text: `${overview.newOrders} new order${overview.newOrders === 1 ? "" : "s"} to confirm`,
       href: "/admin/orders?status=pending",
     },
+    overview.awaitingPayment > 0 && {
+      text: `${overview.awaitingPayment} confirmed order${overview.awaitingPayment === 1 ? "" : "s"} awaiting payment`,
+      href: "/admin/orders?status=confirmed",
+    },
     overview.toShip > 0 && {
       text: `${overview.toShip} paid order${overview.toShip === 1 ? "" : "s"} to ship`,
       href: "/admin/orders?status=paid",

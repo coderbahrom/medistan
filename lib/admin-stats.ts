@@ -92,6 +92,8 @@ export async function countOpenCarts(): Promise<number> {
 
 export interface Overview {
   newOrders: number;
+  /** Confirmed and waiting for the buyer's payment. */
+  awaitingPayment: number;
   toShip: number;
   openCarts: number;
   customers: number;
@@ -148,6 +150,7 @@ export async function getOverview(): Promise<Overview> {
   const onShelf = variants.filter((v) => inCatalogue.has(v.id));
   return {
     newOrders: n("pending"),
+    awaitingPayment: n("confirmed"),
     toShip: n("paid"),
     openCarts,
     customers: customerCount?.n ?? 0,

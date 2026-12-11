@@ -5,7 +5,8 @@ import { updateOrder, type UpdateOrderState } from "@/app/admin/orders/actions";
 import { CARRIERS, ORDER_STATUSES, type OrderStatusValue } from "@/lib/order-shared";
 
 const STATUS_LABEL: Record<OrderStatusValue, string> = {
-  pending: "New — not confirmed or paid",
+  pending: "New — not confirmed yet",
+  confirmed: "Confirmed — awaiting payment",
   paid: "Paid",
   shipped: "Shipped",
   delivered: "Delivered",
@@ -48,6 +49,9 @@ export function OrderForm({
             <option key={s} value={s}>{STATUS_LABEL[s]}</option>
           ))}
         </select>
+        <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">
+          The buyer is emailed when the status changes. “Confirmed” sends the total with shipping and how to pay.
+        </p>
       </div>
       <div>
         <label htmlFor="shipping" className={label}>Shipping cost, USD</label>
@@ -68,12 +72,15 @@ export function OrderForm({
         <p className="mt-1.5 text-[11px] text-slate-500">The buyer sees this with a link to the courier&rsquo;s tracking page.</p>
       </div>
 
+      {/* The panel is narrow: a refusal gets its own line above the button. */}
+      {state.status === "error" && !pending && (
+        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs leading-relaxed text-red-800">{state.message}</p>
+      )}
       <div className="flex items-center gap-3">
         <button type="submit" disabled={pending} className="h-10 rounded-full bg-slate-900 px-6 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-60">
           {pending ? "Saving…" : "Save"}
         </button>
         {state.status === "saved" && !pending && <span role="status" className="text-xs font-medium text-emerald-700">Saved</span>}
-        {state.status === "error" && !pending && <span role="alert" className="text-xs text-red-700">{state.message}</span>}
       </div>
     </form>
   );
