@@ -73,14 +73,22 @@ Email is best effort: an order is never refused because a message failed.
 `/admin` — English only, no locale prefix, admins only (a 404 for any other
 signed-in account).
 
-- **Orders** — every order, with the status, shipping cost, courier and
-  tracking number to fill in as it moves along. The sidebar shows how many are
-  still pending.
+- **Overview** — new orders, sales, customers, carts not ordered yet, best
+  sellers, and a list of what needs attention.
+- **Orders** — every order by stage (new, paid, shipped, delivered,
+  cancelled), searchable by number, clinic or email, with the status, shipping
+  cost, courier and tracking number to fill in as it moves along. "Draft"
+  lists the carts of signed-in customers that have not been ordered. The
+  sidebar shows how many orders are still new.
 - **Prices** — the dentist price of every product size, in USD, and whether
   the size is on sale. An empty price means "price on request".
-- **Customers** — every registered account with its clinic details.
+- **Customers** — every registered account with its clinic details and what
+  it has ordered. An admin can make another account an admin here, or remove
+  that access; nobody can remove their own.
 
-There is no admin sign-up. Register the account normally, then promote it:
+There is no admin sign-up. The first admin is made from the command line:
+register the account normally, then promote it. After that, further admins
+are made on the Customers page.
 
 ```bash
 npm run admin:grant -- someone@example.com

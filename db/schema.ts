@@ -75,7 +75,10 @@ export const users = pgTable("users", {
   email: text("email").notNull().unique(),
   emailVerified: boolean("email_verified").notNull().default(false),
   image: text("image"),
-  /** "dentist" or "admin". Only `npm run admin:grant` changes it. */
+  /**
+   * "dentist" or "admin". The first admin is made with `npm run admin:grant`;
+   * after that an admin can grant or remove it under /admin/customers.
+   */
   role: text("role").notNull().default("dentist"),
   ...timestamps,
 });

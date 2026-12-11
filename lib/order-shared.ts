@@ -7,6 +7,15 @@ export function isOrderStatus(value: string): value is OrderStatusValue {
   return (ORDER_STATUSES as readonly string[]).includes(value);
 }
 
+/** How the admin section names each status. "New" is an order nobody has confirmed or been paid for yet. */
+export const ADMIN_STATUS_LABEL: Record<OrderStatusValue, string> = {
+  pending: "New",
+  paid: "Paid",
+  shipped: "Shipped",
+  delivered: "Delivered",
+  cancelled: "Cancelled",
+};
+
 /** 1001 → "MD-1001" */
 export function formatOrderNumber(number: number): string {
   return `MD-${number}`;

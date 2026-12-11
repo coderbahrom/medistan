@@ -1,9 +1,10 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { and, asc, count, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, count, desc, eq, ilike, inArray, or, type SQL } from "drizzle-orm";
 import { getDb } from "@/db";
 import { cartItems, dentistProfiles, orderItems, orders, productVariants, users } from "@/db/schema";
 import { getProductBySlug } from "@/data/products";
+import type { OrderStatusValue } from "@/lib/order-shared";
 import { catalogueVariantIds } from "@/lib/variants";
 
 export interface ShippingAddress {
@@ -109,8 +110,32 @@ export async function getOrder(orderId: string, userId?: string) {
   return { order, items };
 }
 
-/** Every order with who placed it, newest first — for the admin list. */
-export async function getAllOrders() {
+export interface OrderFilter {
+  status?: OrderStatusValue;
+  /** Order number ("MD-1004" or "1004"), clinic, recipient or email. */
+  q?: string;
+}
+
+/** Orders with who placed them, newest first — for the admin list. */
+export async function getAllOrders(filter: OrderFilter = {}) {
+  const conditions: SQL[] = [];
+  if (filter.status) conditions.push(eq(orders.status, filter.status));
+
+  const q = filter.q?.trim().slice(0, 80);
+  if (q) {
+    // The search text is matched literally: % and _ are not wildcards here.
+    const like = `%${q.replace(/[\\%_]/g, "\\$&")}%`;
+    const number = /^(?:md-?)?(\d{1,9})$/i.exec(q)?.[1];
+    const matches = [
+      ilike(orders.clinicName, like),
+      ilike(orders.recipientName, like),
+      ilike(users.email, like),
+      number ? eq(orders.number, Number(number)) : undefined,
+    ].filter((c): c is SQL => c !== undefined);
+    const any = or(...matches);
+    if (any) conditions.push(any);
+  }
+
   return getDb()
     .select({
       id: orders.id,
@@ -126,7 +151,16 @@ export async function getAllOrders() {
     })
     .from(orders)
     .innerJoin(users, eq(users.id, orders.userId))
+    .where(conditions.length ? and(...conditions) : undefined)
     .orderBy(desc(orders.createdAt));
+}
+
+/** How many orders are in each status. */
+export async function countOrdersByStatus(): Promise<Record<OrderStatusValue, number>> {
+  const rows = await getDb().select({ status: orders.status, n: count() }).from(orders).groupBy(orders.status);
+  const counts: Record<OrderStatusValue, number> = { pending: 0, paid: 0, shipped: 0, delivered: 0, cancelled: 0 };
+  for (const row of rows) counts[row.status] = row.n;
+  return counts;
 }
 
 export async function countPendingOrders(): Promise<number> {

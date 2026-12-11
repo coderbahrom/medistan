@@ -5,7 +5,7 @@ import { updateOrder, type UpdateOrderState } from "@/app/admin/orders/actions";
 import { CARRIERS, ORDER_STATUSES, type OrderStatusValue } from "@/lib/order-shared";
 
 const STATUS_LABEL: Record<OrderStatusValue, string> = {
-  pending: "Pending — not confirmed or paid",
+  pending: "New — not confirmed or paid",
   paid: "Paid",
   shipped: "Shipped",
   delivered: "Delivered",
