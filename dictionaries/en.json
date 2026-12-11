@@ -622,5 +622,12 @@
     "dealersTitle": "Distributors and dealers",
     "dealersBody": "Wholesale pricing is agreed individually. Tell us your country and the products you are interested in.",
     "replyLanguage": "We reply in English."
+  },
+  "consent": {
+    "label": "Cookies",
+    "message": "We use Google Analytics cookies to see how the site is used. There are no advertising cookies.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "settings": "Cookie settings"
   }
 }

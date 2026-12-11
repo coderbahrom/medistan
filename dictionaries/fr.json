@@ -622,5 +622,12 @@
     "dealersTitle": "Distributeurs et revendeurs",
     "dealersBody": "Les tarifs de gros sont convenus au cas par cas. Indiquez-nous votre pays et les produits qui vous intéressent.",
     "replyLanguage": "Nous répondons en anglais."
+  },
+  "consent": {
+    "label": "Cookies",
+    "message": "Nous utilisons les cookies de Google Analytics pour voir comment le site est utilisé. Il n'y a aucun cookie publicitaire.",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "settings": "Paramètres des cookies"
   }
 }

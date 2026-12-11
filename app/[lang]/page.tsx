@@ -27,6 +27,7 @@ import { Navbar } from "@/components/navbar";
 import { buildNavMenu } from "@/lib/nav-menu";
 import { waMsg } from "@/lib/whatsapp";
 import { CONTACT } from "@/lib/contact";
+import { ConsentSettingsLink } from "@/components/consent-banner";
 import { products, isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
 import type { Product } from "@/data/products";
 import { localizeProducts, fill } from "@/lib/catalog";
@@ -682,8 +683,11 @@ function Footer({ lang, t }: { lang: string; t: Dictionary }) {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-slate-100 pt-6 sm:flex-row sm:items-center">
+        {/* Both items stay at the start of the row: its far end sits under the
+            floating WhatsApp button. */}
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-100 pt-6">
           <p className="text-xs text-slate-500">{t.home.copyright}</p>
+          <ConsentSettingsLink label={t.consent.settings} className="text-xs text-slate-500 underline-offset-4 hover:text-slate-900 hover:underline" />
         </div>
       </div>
     </footer>
