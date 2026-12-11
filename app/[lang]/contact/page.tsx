@@ -4,7 +4,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { buttonVariants } from "@/components/ui/button";
 import { CONTACT } from "@/lib/contact";
-import { buildNavMenu } from "@/lib/nav-menu";
+import { getNavMenu } from "@/lib/nav-menu";
 import { alternatesFor, localeUrl, OG_LOCALE, ogAlternateLocales } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { waMsg } from "@/lib/whatsapp";
@@ -53,7 +53,7 @@ export default async function ContactPage({
 
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
-      <Navbar lang={lang} t={dict.nav} menu={buildNavMenu(dict.catalog)} />
+      <Navbar lang={lang} t={dict.nav} menu={await getNavMenu(lang)} />
 
       <section className="border-b border-slate-200/80 bg-linear-to-b from-slate-50/60 to-white py-14 lg:py-20">
         <div className="mx-auto max-w-5xl px-6 lg:px-10">

@@ -1,4 +1,4 @@
-import { products, type Product } from "@/data/products";
+import type { Product } from "../data/products";
 
 /** "15 × 20 mm" → "15x20mm", "0.3cc" → "0.3cc" */
 function labelKey(label: string): string {
@@ -13,11 +13,6 @@ export function variantId(productSlug: string, label: string): string {
 /** The sizes a product is sold in, as listed in the catalogue. */
 export function sizesOf(product: Product): string[] {
   return product.volumes ?? product.dimensions ?? [];
-}
-
-/** Every variant id the catalogue currently defines. */
-export function catalogueVariantIds(): string[] {
-  return products.flatMap((p) => sizesOf(p).map((label) => variantId(p.slug, label)));
 }
 
 // ---------------------------------------------------------------------------

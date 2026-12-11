@@ -12,7 +12,7 @@ dc up -d --wait db
 echo "==> Applying migrations"
 dc run --rm migrate
 
-echo "==> Syncing product sizes (never touches prices)"
+echo "==> Copying the catalogue into the database (first run only; never touches prices)"
 dc run --rm migrate npx tsx db/seed.ts
 
 echo "==> Starting the app and the web server"

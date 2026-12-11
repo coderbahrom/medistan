@@ -1,5 +1,6 @@
-import { products, isBoneGraftSpecs, isMembraneSpecs, type Product } from "@/data/products";
-import { localizeProducts } from "@/lib/catalog";
+import type { Locale } from "@/app/[lang]/dictionaries";
+import { isBoneGraftSpecs, isMembraneSpecs, type Product } from "@/data/products";
+import { getProducts } from "@/lib/catalogue";
 
 export interface NavItem {
   slug: string;
@@ -34,11 +35,11 @@ function detailOf(p: Product): string {
  * The navbar used to keep its own hand-written, English-only copy of this
  * list, which had to be remembered every time a product changed.
  */
-export function buildNavMenu(catalog: unknown): NavMenu {
+export async function getNavMenu(lang: Locale): Promise<NavMenu> {
+  const products = await getProducts(lang);
   const items = (category: Product["category"]): NavItem[] =>
-    localizeProducts(
-      products.filter((p) => p.category === category),
-      catalog
-    ).map((p) => ({ slug: p.slug, name: p.name, detail: detailOf(p) }));
+    products
+      .filter((p) => p.category === category)
+      .map((p) => ({ slug: p.slug, name: p.name, detail: detailOf(p) }));
   return { boneGrafts: items("bone-graft"), membranes: items("membrane") };
 }

@@ -1,10 +1,13 @@
 // ---------------------------------------------------------------------------
 // Database schema (PostgreSQL, Drizzle ORM)
 //
-// Product *content* — names, specs, photos, translations — stays in
-// `data/products.ts` and the dictionaries, where it is versioned with the code.
-// The database holds what changes without a deploy: what can be bought, and
-// for how much.
+// The database holds what changes without a deploy: the catalogue (products,
+// their text, photos and sizes), what can be bought, and for how much.
+//
+// `data/products.ts` and the dictionaries hold the original catalogue. It is
+// copied into the `products` table once (`npm run db:seed`) and edited in the
+// admin section from then on; the file stays as the fallback for a site that
+// runs without a database.
 // ---------------------------------------------------------------------------
 
 import { sql } from "drizzle-orm";
@@ -12,8 +15,10 @@ import {
   bigint,
   boolean,
   check,
+  customType,
   index,
   integer,
+  jsonb,
   pgEnum,
   pgTable,
   primaryKey,
@@ -21,9 +26,54 @@ import {
   timestamp,
 } from "drizzle-orm/pg-core";
 
+import type { ProductDoc, ProductTranslations } from "../lib/product-record";
+
+const bytea = customType<{ data: Buffer }>({ dataType: () => "bytea" });
+
+/**
+ * A product as it appears on the site. The columns hold what is queried or
+ * sorted on; the text, specifications and filter facets are one JSON document
+ * (`doc`, English) with its translations beside it.
+ */
+export const catalogProducts = pgTable("products", {
+  /** The product's address: /products/<slug>. Never changes once created. */
+  slug: text("slug").primaryKey(),
+  /** Brand name — never translated. */
+  name: text("name").notNull(),
+  /** "bone-graft" or "membrane". */
+  category: text("category").notNull(),
+  /** Hidden products are kept, with their sizes and prices, but not shown or sold. */
+  published: boolean("published").notNull().default(true),
+  sortOrder: integer("sort_order").notNull().default(0),
+  /** `/products/<file>` (shipped with the site) or `/media/<id>` (uploaded). */
+  image: text("image").notNull(),
+  doc: jsonb("doc").$type<ProductDoc>().notNull(),
+  translations: jsonb("translations").$type<ProductTranslations>().notNull().default({}),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+});
+
+export type CatalogProduct = typeof catalogProducts.$inferSelect;
+
+/**
+ * Uploaded photos. Kept in the database rather than on disk so that the
+ * database backup is the whole backup.
+ */
+export const media = pgTable("media", {
+  /** Random; with its extension it is the file name under /media/. */
+  id: text("id").primaryKey(),
+  contentType: text("content_type").notNull(),
+  bytes: bytea("bytes").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 /**
  * One purchasable unit of a product: Renew Oss 0.3cc, Titan Gide 20 × 30 mm.
- * `productSlug` refers to a slug in `data/products.ts`.
+ * `productSlug` is a slug in `products` (deliberately not a foreign key: the
+ * sizes exist before the catalogue is first copied into the database).
  */
 export const productVariants = pgTable(
   "product_variants",

@@ -1,19 +1,15 @@
 import type { MetadataRoute } from "next";
-import { products } from "@/data/products";
+import { getProducts } from "@/lib/catalogue";
 import { locales } from "@/app/[lang]/dictionaries";
 import { localeUrl } from "@/lib/seo";
 
 /** Locale-relative paths, in descending priority order. */
-const PATHS: { path: string; priority: number }[] = [
+const STATIC_PATHS: { path: string; priority: number }[] = [
   { path: "", priority: 1.0 },
   { path: "/products", priority: 0.9 },
   { path: "/products/bone-graft-material", priority: 0.8 },
   { path: "/products/membrane", priority: 0.8 },
   { path: "/contact", priority: 0.6 },
-  ...products.map((product) => ({
-    path: `/products/${product.slug}`,
-    priority: 0.7,
-  })),
 ];
 
 /** hreflang map for one path: every locale plus x-default (English). */
@@ -24,8 +20,13 @@ function languagesFor(path: string): Record<string, string> {
   return languages;
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const products = await getProducts("en");
+  const PATHS = [
+    ...STATIC_PATHS,
+    ...products.map((product) => ({ path: `/products/${product.slug}`, priority: 0.7 })),
+  ];
 
   return locales.flatMap((lang) =>
     PATHS.map(({ path, priority }) => ({

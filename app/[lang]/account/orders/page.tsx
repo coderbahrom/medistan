@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Navbar } from "@/components/navbar";
-import { buildNavMenu } from "@/lib/nav-menu";
+import { getNavMenu } from "@/lib/nav-menu";
 import { OrderStatusBadge, statusLabel } from "@/components/store/order-status";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { getSessionUser } from "@/lib/auth";
@@ -31,7 +31,7 @@ export default async function OrdersPage({
 
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
-      <Navbar lang={lang} t={dict.nav} menu={buildNavMenu(dict.catalog)} />
+      <Navbar lang={lang} t={dict.nav} menu={await getNavMenu(lang)} />
       <section className="bg-linear-to-b from-slate-50/60 to-white px-6 py-14 lg:py-20">
         <div className="mx-auto w-full max-w-3xl">
           <h1 className="font-serif text-3xl font-normal tracking-tight text-slate-900 lg:text-4xl">{t.ordersTitle}</h1>

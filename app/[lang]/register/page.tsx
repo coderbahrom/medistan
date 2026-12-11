@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/navbar";
-import { buildNavMenu } from "@/lib/nav-menu";
+import { getNavMenu } from "@/lib/nav-menu";
 import { AuthForm } from "@/components/auth/auth-form";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
@@ -22,7 +22,7 @@ export default async function RegisterPage({
 
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
-      <Navbar lang={lang} t={dict.nav} menu={buildNavMenu(dict.catalog)} />
+      <Navbar lang={lang} t={dict.nav} menu={await getNavMenu(lang)} />
       <AuthShell
         title={dict.auth.registerTitle}
         subtitle={dict.auth.registerSubtitle}

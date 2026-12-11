@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
   // server.js lands.
   outputFileTracingRoot: process.cwd(),
   turbopack: { root: process.cwd() },
+  experimental: {
+    // The product editor sends the photo with the form; the default is 1 MB.
+    // The photo itself is capped at 5 MB in lib/media.ts.
+    serverActions: { bodySizeLimit: "7mb" },
+  },
 };
 
 export default nextConfig;

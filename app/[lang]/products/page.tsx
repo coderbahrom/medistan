@@ -5,12 +5,12 @@ import { ArrowRight, MessageCircle, ShieldCheck, Globe2, Award, Zap } from "luci
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar";
-import { buildNavMenu } from "@/lib/nav-menu";
+import { getNavMenu } from "@/lib/nav-menu";
 import { waMsg } from "@/lib/whatsapp";
-import { products, getProductsByCategory } from "@/data/products";
 import { isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
 import type { Product } from "@/data/products";
-import { localizeProducts, fill } from "@/lib/catalog";
+import { fill } from "@/lib/catalog";
+import { getProducts } from "@/lib/catalogue";
 import type { Dictionary } from "../dictionaries";
 import { getDictionary, hasLocale, locales } from "../dictionaries";
 import { notFound } from "next/navigation";
@@ -68,15 +68,15 @@ export default async function ProductsPage({
   const t = dict.products;
   const tc = dict.common;
 
-  const featured = localizeProducts(
-    featuredSlugs
-      .map((s) => products.find((p) => p.slug === s))
-      .filter((p): p is NonNullable<typeof p> => p !== undefined),
-    dict.catalog
-  );
+  const products = await getProducts(lang);
+  const chosen = featuredSlugs
+    .map((s) => products.find((p) => p.slug === s))
+    .filter((p): p is Product => p !== undefined);
+  // The hand-picked four first; the rest of the catalogue fills any gap.
+  const featured = [...chosen, ...products.filter((p) => !chosen.includes(p))].slice(0, featuredSlugs.length);
 
-  const boneGrafts = getProductsByCategory("bone-graft");
-  const membranes = getProductsByCategory("membrane");
+  const boneGrafts = products.filter((p) => p.category === "bone-graft");
+  const membranes = products.filter((p) => p.category === "membrane");
 
   const trustBand = [
     { icon: ShieldCheck, label: t.trustBandKFda },
@@ -106,7 +106,7 @@ export default async function ProductsPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }}
       />
-      <Navbar lang={lang} t={dict.nav} menu={buildNavMenu(dict.catalog)} />
+      <Navbar lang={lang} t={dict.nav} menu={await getNavMenu(lang)} />
 
       {/* Hero */}
       <section className="border-b border-slate-200/80 bg-linear-to-b from-slate-50/60 to-white py-16 lg:py-24">
@@ -134,7 +134,7 @@ export default async function ProductsPage({
               className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-8 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/60"
             >
               <div className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                {t["4products"]}
+                {fill(dict.filters.productCount, { count: boneGrafts.length })}
               </div>
               <h2 className="font-serif text-3xl font-normal tracking-tight text-slate-900 lg:text-4xl">
                 {t.boneGraftTitle1}
@@ -160,7 +160,7 @@ export default async function ProductsPage({
               className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-8 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/60"
             >
               <div className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                {t["2products"]}
+                {fill(dict.filters.productCount, { count: membranes.length })}
               </div>
               <h2 className="font-serif text-3xl font-normal tracking-tight text-slate-900 lg:text-4xl">
                 {t.barrierTitle1}

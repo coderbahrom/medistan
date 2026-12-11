@@ -41,33 +41,80 @@ export type ProductSpecs = BoneGraftSpecs | MembraneSpecs;
 // Facets — language-neutral keys every filter matches against
 // ---------------------------------------------------------------------------
 
-export type GraftType = 'allograft' | 'xenograft';
-export type GraftFormat = 'particulate' | 'syringe' | 'high-density' | 'granules';
+export const GRAFT_TYPES = ['allograft', 'xenograft'] as const;
+export type GraftType = (typeof GRAFT_TYPES)[number];
+
+export const GRAFT_FORMATS = ['particulate', 'syringe', 'high-density', 'granules'] as const;
+export type GraftFormat = (typeof GRAFT_FORMATS)[number];
+
 /** Remodeling (bone grafts) or resorption (membranes) window. */
-export type Duration = '3-4' | '4-6' | '5-6' | 'permanent';
-export type TissueOrigin = 'human' | 'bovine' | 'porcine';
-export type MembraneMaterial = 'collagen' | 'pericardium';
-export type Composition = '100-cortical' | '80-20' | '70-30' | 'bovine-cancellous';
+export const DURATIONS = ['3-4', '4-6', '5-6', 'permanent'] as const;
+export type Duration = (typeof DURATIONS)[number];
+
+export const TISSUE_ORIGINS = ['human', 'bovine', 'porcine'] as const;
+export type TissueOrigin = (typeof TISSUE_ORIGINS)[number];
+
+export const MEMBRANE_MATERIALS = ['collagen', 'pericardium'] as const;
+export type MembraneMaterial = (typeof MEMBRANE_MATERIALS)[number];
+
+export const COMPOSITIONS = ['100-cortical', '80-20', '70-30', 'bovine-cancellous'] as const;
+export type Composition = (typeof COMPOSITIONS)[number];
 
 /** Clinical indication keys — labels and long-form copy live in dictionaries. */
-export type Indication =
-  | 'socket-preservation'
-  | 'sinus-augmentation'
-  | 'ridge-augmentation'
-  | 'general-bone-augmentation'
-  | 'extraction-sockets'
-  | 'implant-dehiscence'
-  | 'minimally-invasive-gbr'
-  | 'horizontal-ridge-augmentation'
-  | 'large-bony-defects'
-  | 'aesthetic-zone-augmentation'
-  | 'sinus-lifts'
-  | 'long-term-volume-maintenance'
-  | 'gbr'
-  | 'gtr'
-  | 'large-ridge-augmentation'
-  | 'complex-gbr'
-  | 'sinus-floor-protection';
+export const INDICATIONS = [
+  'socket-preservation',
+  'sinus-augmentation',
+  'ridge-augmentation',
+  'general-bone-augmentation',
+  'extraction-sockets',
+  'implant-dehiscence',
+  'minimally-invasive-gbr',
+  'horizontal-ridge-augmentation',
+  'large-bony-defects',
+  'aesthetic-zone-augmentation',
+  'sinus-lifts',
+  'long-term-volume-maintenance',
+  'gbr',
+  'gtr',
+  'large-ridge-augmentation',
+  'complex-gbr',
+  'sinus-floor-protection',
+] as const;
+export type Indication = (typeof INDICATIONS)[number];
+
+/** The rows of the specification table, per category, in display order. */
+export const BONE_GRAFT_SPEC_KEYS = [
+  'material',
+  'remodelingTime',
+  'sterilization',
+  'format',
+  'density',
+  'porosity',
+  'resorption',
+  'hydrophilicity',
+  'handling',
+  'storage',
+] as const;
+export const MEMBRANE_SPEC_KEYS = [
+  'material',
+  'resorptionTime',
+  'handling',
+  'tearResistance',
+  'memory',
+  'thickness',
+  'storage',
+] as const;
+
+export function specKeysOf(category: Product['category']): readonly string[] {
+  return category === 'bone-graft' ? BONE_GRAFT_SPEC_KEYS : MEMBRANE_SPEC_KEYS;
+}
+
+/** One size a product is sold in; `id` is its key in `product_variants`. */
+export interface ProductSize {
+  id: string;
+  label: string;
+  sku: string | null;
+}
 
 export interface ProductFacets {
   type?: GraftType;
@@ -106,6 +153,16 @@ export interface Product {
   models?: Record<string, string>;
   image: string;
   relatedProducts: string[];
+  /**
+   * Regulatory status / certificates line, e.g. "K-FDA cleared". Absent in
+   * this file: the site-wide default from the dictionaries is shown instead.
+   * Set per product once the catalogue is managed in the admin section.
+   */
+  regulatory?: string;
+  /** Filled in by `lib/catalogue.ts`; not written by hand. */
+  sizes?: ProductSize[];
+  /** False for a product hidden from the site. Absent means visible. */
+  published?: boolean;
 }
 
 // ---------------------------------------------------------------------------

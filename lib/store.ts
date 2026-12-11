@@ -2,10 +2,9 @@ import "server-only";
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { getDb } from "@/db";
 import { cartItems, productVariants } from "@/db/schema";
-import { getProductBySlug } from "@/data/products";
 import { getSessionUser } from "@/lib/auth";
 import { getClinicProfile } from "@/lib/profile";
-import { catalogueVariantIds } from "@/lib/variants";
+import { getCatalogueVariantIds, getProducts } from "@/lib/catalogue";
 
 /**
  * Who is asking. Anyone may see prices and fill a cart; an order needs a
@@ -28,7 +27,7 @@ export const MAX_QUANTITY = 999;
 
 /** A size can be bought when it is in the catalogue, on sale, and priced. */
 export async function getPurchasableVariant(variantId: string) {
-  if (!catalogueVariantIds().includes(variantId)) return null;
+  if (!(await getCatalogueVariantIds()).has(variantId)) return null;
   const [variant] = await getDb()
     .select()
     .from(productVariants)
@@ -38,7 +37,7 @@ export async function getPurchasableVariant(variantId: string) {
 
 /** The on-sale sizes of one product, in catalogue order, with their prices. */
 export async function getVariantsForProduct(productSlug: string) {
-  const inCatalogue = catalogueVariantIds();
+  const inCatalogue = await getCatalogueVariantIds();
   const rows = await getDb()
     .select({
       id: productVariants.id,
@@ -48,7 +47,7 @@ export async function getVariantsForProduct(productSlug: string) {
     .from(productVariants)
     .where(and(eq(productVariants.productSlug, productSlug), eq(productVariants.active, true)))
     .orderBy(asc(productVariants.sortOrder));
-  return rows.filter((r) => inCatalogue.includes(r.id));
+  return rows.filter((r) => inCatalogue.has(r.id));
 }
 
 export interface CartLine {
@@ -81,7 +80,11 @@ export interface CartItemInput {
  * browser, and the prices are always the database's, never the caller's.
  */
 export async function priceCartItems(items: CartItemInput[]): Promise<Cart> {
-  const inCatalogue = catalogueVariantIds();
+  // A hidden product still names its line in the cart; it just cannot be bought.
+  const [inCatalogue, products] = await Promise.all([
+    getCatalogueVariantIds(),
+    getProducts("en", { includeHidden: true }),
+  ]);
   const ids = [...new Set(items.map((i) => i.variantId))];
   const rows = ids.length
     ? await getDb()
@@ -100,9 +103,9 @@ export async function priceCartItems(items: CartItemInput[]): Promise<Cart> {
   const lines: CartLine[] = [];
   for (const item of items) {
     const row = byId.get(item.variantId);
-    const product = row && getProductBySlug(row.productSlug);
+    const product = row && products.find((p) => p.slug === row.productSlug);
     if (!row || !product) continue;
-    const available = row.active && row.priceUsdCents !== null && inCatalogue.includes(row.id);
+    const available = row.active && row.priceUsdCents !== null && inCatalogue.has(row.id);
     const unit = available ? row.priceUsdCents : null;
     lines.push({
       variantId: row.id,
