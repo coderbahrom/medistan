@@ -12,6 +12,7 @@ import { ClinicFields, fieldInput, fieldLabel, type ClinicFieldsCopy } from "./c
 import { saveClinicDetails } from "./profile-form";
 import { GoogleButton, type GoogleButtonCopy } from "./google-button";
 import { GOOGLE_SIGN_IN } from "@/lib/accounts";
+import { hasCheckoutIntent } from "@/components/store/guest-cart";
 
 export interface AuthFormCopy extends ClinicFieldsCopy, GoogleButtonCopy {
   name: string;
@@ -92,7 +93,8 @@ export function AuthForm({
       await saveClinicDetails(form);
       track("sign_up", { method: "email" });
     }
-    router.push(`/${lang}/account`);
+    // Came here from "Proceed to checkout": go back to the cart, not the account page.
+    router.push(`/${lang}/${hasCheckoutIntent() ? "cart" : "account"}`);
     router.refresh();
   }
 

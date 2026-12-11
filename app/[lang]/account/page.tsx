@@ -70,7 +70,7 @@ export default async function AccountPage({
           <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
             <h2 className="text-lg font-semibold tracking-tight text-slate-900">{t.profileTitle}</h2>
             <p className="mt-2 mb-6 text-sm leading-relaxed text-slate-600">{t.profileIntro}</p>
-            <ProfileForm t={t} countries={listCountries(lang)} defaults={profile} />
+            <ProfileForm t={t} lang={lang} countries={listCountries(lang)} defaults={profile} />
           </div>
         </div>
       </section>

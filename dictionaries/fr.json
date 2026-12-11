@@ -490,7 +490,7 @@
   },
   "auth": {
     "registerTitle": "Créer un compte professionnel",
-    "registerSubtitle": "Pour les chirurgiens-dentistes et les cabinets dentaires. Les prix et la commande sont accessibles dès l'inscription.",
+    "registerSubtitle": "Pour les chirurgiens-dentistes et les cabinets dentaires. Vous pouvez commander dès l'inscription.",
     "name": "Nom complet",
     "email": "E-mail",
     "password": "Mot de passe",
@@ -523,7 +523,7 @@
     "confirmProfessional": "Je confirme être un professionnel dentaire autorisé et commander pour un usage professionnel.",
     "saveDetails": "Enregistrer",
     "saved": "Informations enregistrées.",
-    "detailsMissing": "Ajoutez les coordonnées de votre cabinet pour voir les prix et commander.",
+    "detailsMissing": "Ajoutez les coordonnées de votre cabinet pour passer commande.",
     "forgotPassword": "Mot de passe oublié ?",
     "forgotTitle": "Réinitialiser le mot de passe",
     "forgotSubtitle": "Saisissez votre e-mail : nous vous enverrons un lien pour choisir un nouveau mot de passe.",
@@ -542,8 +542,8 @@
   },
   "store": {
     "cart": "Panier",
-    "signInForPrices": "Connectez-vous pour voir les prix et commander en ligne.",
-    "addDetailsForPrices": "Ajoutez les coordonnées de votre cabinet pour voir les prix et commander.",
+    "signInToOrder": "Créez un compte ou connectez-vous pour passer votre commande.",
+    "addDetailsToOrder": "Ajoutez les coordonnées de votre cabinet pour passer votre commande.",
     "addDetails": "Ajouter les coordonnées",
     "size": "Taille",
     "quantity": "Quantité",

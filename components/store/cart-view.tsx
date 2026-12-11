@@ -1,12 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { announceCartChanged, formatUsd } from "./cart-events";
+import {
+  clearCheckoutIntent,
+  mergeGuestCart,
+  previewGuestCart,
+  removeGuestLine,
+  setCheckoutIntent,
+  setGuestLine,
+} from "./guest-cart";
 
 export interface CartCopy {
   cartEmpty: string;
@@ -20,6 +28,10 @@ export interface CartCopy {
   totalNote: string;
   errCart: string;
   proceedToCheckout: string;
+  signInToOrder: string;
+  addDetailsToOrder: string;
+  addDetails: string;
+  signIn: string;
 }
 
 export interface CartLineView {
@@ -33,7 +45,7 @@ export interface CartLineView {
   lineTotalCents: number | null;
 }
 
-interface CartData {
+export interface CartData {
   lines: CartLineView[];
   count: number;
   totalCents: number;
@@ -41,37 +53,96 @@ interface CartData {
 
 const MAX_QUANTITY = 999;
 
-export function CartView({ initial, lang, t }: { initial: CartData; lang: string; t: CartCopy }) {
+/**
+ * The cart page. A buyer (`viewer` "ok") edits the cart in their account,
+ * passed in as `initial`. Anyone else edits the cart in their browser, which
+ * is priced by the server on load, and is asked to sign in only to check out.
+ */
+export function CartView({
+  initial,
+  viewer,
+  lang,
+  t,
+}: {
+  initial: CartData | null;
+  viewer: "signed-out" | "no-profile" | "ok";
+  lang: string;
+  t: CartCopy;
+}) {
+  const inAccount = viewer === "ok";
   const [cart, setCart] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  async function send(request: Promise<Response>) {
+  useEffect(() => {
+    let cancelled = false;
+    if (inAccount) {
+      // Arrived from sign-in with a browser cart: it joins the account's cart.
+      clearCheckoutIntent();
+      mergeGuestCart().then((merged) => {
+        if (cancelled || !merged) return;
+        setCart(merged);
+        announceCartChanged(merged.count);
+      });
+    } else {
+      previewGuestCart().then((priced) => {
+        if (cancelled) return;
+        if (priced) setCart(priced);
+        else setFailed(true);
+      });
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [inAccount]);
+
+  async function apply(next: Promise<CartData | null>) {
     setBusy(true);
     setFailed(false);
-    try {
-      const response = await request;
-      if (!response.ok) throw new Error();
-      const next = (await response.json()) as CartData;
-      setCart(next);
-      announceCartChanged(next.count);
-    } catch {
+    const result = await next;
+    if (result) {
+      setCart(result);
+      if (inAccount) announceCartChanged(result.count);
+    } else {
       setFailed(true);
     }
     setBusy(false);
   }
 
-  const setQuantity = (variantId: string, quantity: number) =>
-    send(
-      fetch("/api/cart", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ variantId, quantity, mode: "set" }),
-      })
-    );
+  const fromAccount = (request: Promise<Response>) =>
+    request.then((r) => (r.ok ? (r.json() as Promise<CartData>) : null)).catch(() => null);
 
-  const remove = (variantId: string) =>
-    send(fetch(`/api/cart?variantId=${encodeURIComponent(variantId)}`, { method: "DELETE" }));
+  const setQuantity = (variantId: string, quantity: number) => {
+    if (!inAccount) {
+      setGuestLine(variantId, quantity);
+      return apply(previewGuestCart());
+    }
+    return apply(
+      fromAccount(
+        fetch("/api/cart", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ variantId, quantity, mode: "set" }),
+        })
+      )
+    );
+  };
+
+  const remove = (variantId: string) => {
+    if (!inAccount) {
+      removeGuestLine(variantId);
+      return apply(previewGuestCart());
+    }
+    return apply(fromAccount(fetch(`/api/cart?variantId=${encodeURIComponent(variantId)}`, { method: "DELETE" })));
+  };
+
+  if (cart === null) {
+    return failed ? (
+      <p role="alert" className="mt-8 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">{t.errCart}</p>
+    ) : (
+      <div className="mt-8 h-40 animate-pulse rounded-2xl border border-slate-200 bg-slate-50/60" aria-hidden />
+    );
+  }
 
   if (cart.lines.length === 0) {
     return (
@@ -94,7 +165,7 @@ export function CartView({ initial, lang, t }: { initial: CartData; lang: string
               <Link href={`/${lang}/products/${line.productSlug}`} className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-slate-50">
                 <Image src={line.image} alt="" fill sizes="96px" className="object-contain p-1" />
               </Link>
-              <div className="min-w-0 flex-1">
+              <div className="min-w-40 flex-1">
                 <Link href={`/${lang}/products/${line.productSlug}`} className="text-sm font-semibold text-slate-900 hover:underline">
                   <bdi>{line.productName}</bdi>
                 </Link>
@@ -120,7 +191,7 @@ export function CartView({ initial, lang, t }: { initial: CartData; lang: string
                 </div>
               )}
 
-              <div className="w-24 text-end text-sm font-semibold text-slate-900">
+              <div className="ms-auto w-24 text-end text-sm font-semibold text-slate-900">
                 {line.lineTotalCents !== null ? formatUsd(line.lineTotalCents) : "—"}
               </div>
               <button type="button" disabled={busy} onClick={() => remove(line.variantId)} aria-label={`${t.remove}: ${line.productName} ${line.label}`} className="flex h-9 w-9 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-red-600">
@@ -141,13 +212,42 @@ export function CartView({ initial, lang, t }: { initial: CartData; lang: string
           <span className="font-serif text-3xl tracking-tight text-slate-900">{formatUsd(cart.totalCents)}</span>
         </div>
         <p className="max-w-sm text-end text-[11px] text-slate-500">{t.totalNote}</p>
-        {cart.count > 0 && (
+        {cart.count > 0 && inAccount && (
           <Link
             href={`/${lang}/checkout`}
             className={cn(buttonVariants({ size: "lg" }), "mt-4 h-12 rounded-full bg-slate-900 px-8 text-[15px] text-white hover:bg-slate-800")}
           >
             {t.proceedToCheckout}
           </Link>
+        )}
+        {cart.count > 0 && viewer === "signed-out" && (
+          <>
+            <Link
+              href={`/${lang}/register`}
+              onClick={setCheckoutIntent}
+              className={cn(buttonVariants({ size: "lg" }), "mt-4 h-12 rounded-full bg-slate-900 px-8 text-[15px] text-white hover:bg-slate-800")}
+            >
+              {t.proceedToCheckout}
+            </Link>
+            <p className="mt-2 max-w-sm text-end text-xs text-slate-600">
+              {t.signInToOrder}{" "}
+              <Link href={`/${lang}/login`} onClick={setCheckoutIntent} className="font-semibold text-slate-900 underline underline-offset-4">
+                {t.signIn}
+              </Link>
+            </p>
+          </>
+        )}
+        {cart.count > 0 && viewer === "no-profile" && (
+          <>
+            <Link
+              href={`/${lang}/account`}
+              onClick={setCheckoutIntent}
+              className={cn(buttonVariants({ size: "lg" }), "mt-4 h-12 rounded-full bg-slate-900 px-8 text-[15px] text-white hover:bg-slate-800")}
+            >
+              {t.addDetails}
+            </Link>
+            <p className="mt-2 max-w-sm text-end text-xs text-slate-600">{t.addDetailsToOrder}</p>
+          </>
         )}
       </div>
     </div>

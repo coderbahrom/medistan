@@ -27,6 +27,7 @@ import { Navbar } from "@/components/navbar";
 import { buildNavMenu } from "@/lib/nav-menu";
 import { waMsg } from "@/lib/whatsapp";
 import { CONTACT } from "@/lib/contact";
+import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { ConsentSettingsLink } from "@/components/consent-banner";
 import { products, isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
 import type { Product } from "@/data/products";
@@ -159,17 +160,29 @@ function Hero({ lang, t }: { lang: string; t: Dictionary }) {
               {t.common.exploreCatalog}
               <ArrowRight className="rtl:rotate-180 ms-2 h-4 w-4" />
             </Link>
-            <a
-              href={waMsg.homepageQuote}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "h-12 rounded-full border-slate-300 bg-white px-7 text-[15px] text-slate-900 hover:bg-slate-50"
-              )}
-            >
-              {t.common.requestAQuote}
-            </a>
+            {ACCOUNTS_ENABLED ? (
+              <Link
+                href={`/${lang}/register`}
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "h-12 rounded-full border-slate-300 bg-white px-7 text-[15px] text-slate-900 hover:bg-slate-50"
+                )}
+              >
+                {t.auth.createAccount}
+              </Link>
+            ) : (
+              <a
+                href={waMsg.homepageQuote}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "h-12 rounded-full border-slate-300 bg-white px-7 text-[15px] text-slate-900 hover:bg-slate-50"
+                )}
+              >
+                {t.common.requestAQuote}
+              </a>
+            )}
           </div>
 
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-xs uppercase tracking-[0.16em] text-slate-500">
@@ -430,17 +443,20 @@ function FeaturedProducts({ lang, t }: { lang: string; t: Dictionary }) {
                   {t.common.viewDetails}
                   <ArrowRight className="rtl:rotate-180 ms-1.5 h-3 w-3" />
                 </Link>
-                <a
-                  href={waMsg.productCard(p.name)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    buttonVariants({ size: "sm" }),
-                    "h-9 rounded-full bg-slate-900 px-4 text-xs font-medium text-white hover:bg-slate-800"
-                  )}
-                >
-                  {t.common.quote}
-                </a>
+                {/* With the store on, the product page is where a clinic orders. */}
+                {!ACCOUNTS_ENABLED && (
+                  <a
+                    href={waMsg.productCard(p.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      buttonVariants({ size: "sm" }),
+                      "h-9 rounded-full bg-slate-900 px-4 text-xs font-medium text-white hover:bg-slate-800"
+                    )}
+                  >
+                    {t.common.quote}
+                  </a>
+                )}
               </CardFooter>
             </Card>
           ))}

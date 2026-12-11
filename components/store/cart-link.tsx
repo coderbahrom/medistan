@@ -1,34 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ShoppingCart } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { onCartChanged } from "./cart-events";
+import { guestCount, mergeGuestCart, subscribeGuestCart } from "./guest-cart";
 
-/** Navbar cart icon with a count. Rendered only for signed-in visitors. */
+/**
+ * Navbar cart icon with a count, shown to everyone. A visitor's count comes
+ * from the cart in their browser; a buyer's from their account — and when a
+ * buyer arrives with a browser cart, it is moved into the account here.
+ */
 export function CartLink({ lang, label }: { lang: string; label: string }) {
   const { data: session } = authClient.useSession();
   const signedIn = Boolean(session);
-  const [count, setCount] = useState(0);
+  const inBrowser = useSyncExternalStore(subscribeGuestCart, guestCount, () => 0);
+  const [inAccount, setInAccount] = useState<number | null>(null);
 
   useEffect(() => {
     if (!signedIn) return;
     let cancelled = false;
-    fetch("/api/cart")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((cart: { count: number } | null) => {
-        if (!cancelled && cart) setCount(cart.count);
+    mergeGuestCart()
+      .then((merged) => merged ?? fetch("/api/cart").then((r) => (r.ok ? r.json() : null)))
+      .then((cart: { state?: string; count: number } | null) => {
+        // An account without clinic details has no cart yet; its browser cart still counts.
+        if (!cancelled && cart && cart.state !== "signed-out" && cart.state !== "no-profile") {
+          setInAccount(cart.count);
+        }
       })
       .catch(() => {});
-    const stop = onCartChanged(setCount);
+    const stop = onCartChanged(setInAccount);
     return () => {
       cancelled = true;
       stop();
     };
   }, [signedIn]);
 
-  if (!signedIn) return null;
+  const count = signedIn && inAccount !== null ? inAccount : inBrowser;
 
   return (
     <Link

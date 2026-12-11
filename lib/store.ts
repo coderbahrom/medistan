@@ -8,8 +8,9 @@ import { getClinicProfile } from "@/lib/profile";
 import { catalogueVariantIds } from "@/lib/variants";
 
 /**
- * Who is asking. Prices and the cart are for signed-in buyers who have saved
- * their clinic details — which is where they declare they are a professional.
+ * Who is asking. Anyone may see prices and fill a cart; an order needs a
+ * signed-in buyer who has saved their clinic details — which is where they
+ * declare they are a professional.
  */
 export type Buyer =
   | { state: "signed-out" }
@@ -69,37 +70,49 @@ export interface Cart {
   totalCents: number;
 }
 
-export async function getCart(userId: string): Promise<Cart> {
+export interface CartItemInput {
+  variantId: string;
+  quantity: number;
+}
+
+/**
+ * Prices a list of sizes and quantities, in the order given. The same lines
+ * come out whether the list is an account's cart or one kept in a visitor's
+ * browser, and the prices are always the database's, never the caller's.
+ */
+export async function priceCartItems(items: CartItemInput[]): Promise<Cart> {
   const inCatalogue = catalogueVariantIds();
-  const rows = await getDb()
-    .select({
-      variantId: cartItems.variantId,
-      quantity: cartItems.quantity,
-      productSlug: productVariants.productSlug,
-      label: productVariants.label,
-      priceUsdCents: productVariants.priceUsdCents,
-      active: productVariants.active,
-    })
-    .from(cartItems)
-    .innerJoin(productVariants, eq(productVariants.id, cartItems.variantId))
-    .where(eq(cartItems.userId, userId))
-    .orderBy(asc(cartItems.createdAt));
+  const ids = [...new Set(items.map((i) => i.variantId))];
+  const rows = ids.length
+    ? await getDb()
+        .select({
+          id: productVariants.id,
+          productSlug: productVariants.productSlug,
+          label: productVariants.label,
+          priceUsdCents: productVariants.priceUsdCents,
+          active: productVariants.active,
+        })
+        .from(productVariants)
+        .where(inArray(productVariants.id, ids))
+    : [];
+  const byId = new Map(rows.map((r) => [r.id, r]));
 
   const lines: CartLine[] = [];
-  for (const row of rows) {
-    const product = getProductBySlug(row.productSlug);
-    if (!product) continue;
-    const available = row.active && row.priceUsdCents !== null && inCatalogue.includes(row.variantId);
+  for (const item of items) {
+    const row = byId.get(item.variantId);
+    const product = row && getProductBySlug(row.productSlug);
+    if (!row || !product) continue;
+    const available = row.active && row.priceUsdCents !== null && inCatalogue.includes(row.id);
     const unit = available ? row.priceUsdCents : null;
     lines.push({
-      variantId: row.variantId,
+      variantId: row.id,
       productSlug: row.productSlug,
       productName: product.name,
       image: product.image,
       label: row.label,
-      quantity: row.quantity,
+      quantity: item.quantity,
       unitPriceCents: unit,
-      lineTotalCents: unit === null ? null : unit * row.quantity,
+      lineTotalCents: unit === null ? null : unit * item.quantity,
     });
   }
 
@@ -109,6 +122,37 @@ export async function getCart(userId: string): Promise<Cart> {
     count: buyable.reduce((n, l) => n + l.quantity, 0),
     totalCents: buyable.reduce((n, l) => n + (l.lineTotalCents ?? 0), 0),
   };
+}
+
+export async function getCart(userId: string): Promise<Cart> {
+  const items = await getDb()
+    .select({ variantId: cartItems.variantId, quantity: cartItems.quantity })
+    .from(cartItems)
+    .where(eq(cartItems.userId, userId))
+    .orderBy(asc(cartItems.createdAt));
+  return priceCartItems(items);
+}
+
+/** Reads `[{ variantId, quantity }]` from a request body; null when it is not a sane cart. */
+export function parseCartItems(value: unknown, maxLines = 60): CartItemInput[] | null {
+  if (!Array.isArray(value) || value.length > maxLines) return null;
+  const merged = new Map<string, number>();
+  for (const entry of value) {
+    const variantId = (entry as { variantId?: unknown } | null)?.variantId;
+    const quantity = (entry as { quantity?: unknown } | null)?.quantity;
+    if (
+      typeof variantId !== "string" ||
+      !variantId ||
+      variantId.length > 120 ||
+      typeof quantity !== "number" ||
+      !Number.isInteger(quantity) ||
+      quantity < 1
+    ) {
+      return null;
+    }
+    merged.set(variantId, Math.min(MAX_QUANTITY, (merged.get(variantId) ?? 0) + quantity));
+  }
+  return [...merged].map(([variantId, quantity]) => ({ variantId, quantity }));
 }
 
 /** Sets a line to `quantity`, or adds `quantity` to it when `mode` is "add". */

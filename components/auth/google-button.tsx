@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
+import { hasCheckoutIntent } from "@/components/store/guest-cart";
 
 export interface GoogleButtonCopy {
   continueWithGoogle: string;
@@ -40,9 +41,10 @@ export function GoogleButton({ lang, t }: { lang: string; t: GoogleButtonCopy })
     setFailed(false);
     const result = await authClient.signIn.social({
       provider: "google",
-      // A new account has no clinic details yet; the account page asks for
-      // them before prices and ordering open.
-      callbackURL: `/${lang}/account`,
+      // Back to the cart when this sign-in was started from "Proceed to
+      // checkout". A new account has no clinic details yet; the account page
+      // (or the cart, which points there) asks for them before an order.
+      callbackURL: `/${lang}/${hasCheckoutIntent() ? "cart" : "account"}`,
       errorCallbackURL: `/${lang}/login`,
     });
     // On success the browser is already leaving for Google.

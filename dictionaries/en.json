@@ -490,7 +490,7 @@
   },
   "auth": {
     "registerTitle": "Create a professional account",
-    "registerSubtitle": "For dentists and dental clinics. Prices and ordering open as soon as you register.",
+    "registerSubtitle": "For dentists and dental clinics. You can order as soon as you register.",
     "name": "Full name",
     "email": "Email",
     "password": "Password",
@@ -523,7 +523,7 @@
     "confirmProfessional": "I confirm that I am a licensed dental professional and that I order for professional use.",
     "saveDetails": "Save details",
     "saved": "Details saved.",
-    "detailsMissing": "Add your clinic details to see prices and place orders.",
+    "detailsMissing": "Add your clinic details to place orders.",
     "forgotPassword": "Forgot your password?",
     "forgotTitle": "Reset your password",
     "forgotSubtitle": "Enter your email and we will send you a link to choose a new password.",
@@ -542,8 +542,8 @@
   },
   "store": {
     "cart": "Cart",
-    "signInForPrices": "Sign in to see prices and order online.",
-    "addDetailsForPrices": "Add your clinic details to see prices and order.",
+    "signInToOrder": "Create an account or sign in to place your order.",
+    "addDetailsToOrder": "Add your clinic details to place your order.",
     "addDetails": "Add clinic details",
     "size": "Size",
     "quantity": "Quantity",
