@@ -622,5 +622,12 @@
     "dealersTitle": "Händler und Distributoren",
     "dealersBody": "Großhandelspreise werden individuell vereinbart. Nennen Sie uns Ihr Land und die Produkte, die Sie interessieren.",
     "replyLanguage": "Wir antworten auf Englisch."
+  },
+  "consent": {
+    "label": "Cookies",
+    "message": "Wir verwenden Cookies von Google Analytics, um zu sehen, wie die Website genutzt wird. Es gibt keine Werbe-Cookies.",
+    "accept": "Akzeptieren",
+    "decline": "Ablehnen",
+    "settings": "Cookie-Einstellungen"
   }
 }

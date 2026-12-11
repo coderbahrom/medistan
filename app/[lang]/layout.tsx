@@ -5,6 +5,8 @@ import "../globals.css";
 import { getDictionary, hasLocale, locales } from "./dictionaries";
 import { notFound } from "next/navigation";
 import { WhatsAppTracking } from "@/components/whatsapp-tracking";
+import { ConsentBanner } from "@/components/consent-banner";
+import { CONSENT_KEY, CONSENT_REQUIRED_REGIONS } from "@/lib/consent";
 import {
   SITE_URL,
   OG_LOCALE,
@@ -14,16 +16,6 @@ import {
 } from "@/lib/seo";
 
 const GA_ID = "G-X6C3F0TZ91";
-
-// Where the law requires consent before analytics cookies are set: the EEA,
-// the United Kingdom and Switzerland. Visitors from these places are measured
-// without cookies (Google Consent Mode); nobody is asked anything, because
-// there is no banner to ask with. Everywhere else analytics works as before.
-const CONSENT_REQUIRED_REGIONS = [
-  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
-  "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
-  "IS", "LI", "NO", "GB", "CH",
-];
 
 const sans = Inter({
   subsets: ["latin"],
@@ -110,6 +102,7 @@ export default async function LangLayout({
   if (!hasLocale(lang)) notFound();
 
   const dir = lang === "ar" ? "rtl" : "ltr";
+  const dict = await getDictionary(lang);
 
   return (
     <html
@@ -121,26 +114,35 @@ export default async function LangLayout({
         {/* Each page receives `lang` via params and loads its own dictionary. */}
         {children}
         <WhatsAppTracking />
+        <ConsentBanner t={dict.consent} />
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+          strategy="afterInteractive"
+        />
+        {/* Cookies start switched off where consent is required. A choice the
+            visitor made earlier is applied before the first page view is sent. */}
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+              analytics_storage: 'denied',
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              region: ${JSON.stringify(CONSENT_REQUIRED_REGIONS)}
+            });
+            try {
+              var choice = localStorage.getItem(${JSON.stringify(CONSENT_KEY)});
+              if (choice === 'granted' || choice === 'denied') {
+                gtag('consent', 'update', { analytics_storage: choice });
+              }
+            } catch (e) {}
+            gtag('js', new Date());
+            gtag('config', '${GA_ID}');
+          `}
+        </Script>
       </body>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-        strategy="afterInteractive"
-      />
-      <Script id="gtag-init" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('consent', 'default', {
-            analytics_storage: 'denied',
-            ad_storage: 'denied',
-            ad_user_data: 'denied',
-            ad_personalization: 'denied',
-            region: ${JSON.stringify(CONSENT_REQUIRED_REGIONS)}
-          });
-          gtag('js', new Date());
-          gtag('config', '${GA_ID}');
-        `}
-      </Script>
     </html>
   );
 }
