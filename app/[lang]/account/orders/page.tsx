@@ -3,11 +3,9 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import { getNavMenu } from "@/lib/nav-menu";
-import { OrderStatusBadge, statusLabel } from "@/components/store/order-status";
+import { OrderList } from "@/components/store/order-list";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { getSessionUser } from "@/lib/auth";
-import { fill } from "@/lib/catalog";
-import { formatOrderNumber, formatUsd } from "@/lib/order-shared";
 import { getOrdersForUser } from "@/lib/orders";
 import { getDictionary, hasLocale } from "../../dictionaries";
 
@@ -27,7 +25,6 @@ export default async function OrdersPage({
   const dict = await getDictionary(lang);
   const t = dict.orders;
   const list = await getOrdersForUser(user.id);
-  const date = new Intl.DateTimeFormat(lang, { dateStyle: "medium" });
 
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
@@ -44,26 +41,9 @@ export default async function OrdersPage({
               </Link>
             </div>
           ) : (
-            <ul className="mt-8 divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white">
-              {list.map((o) => (
-                <li key={o.id}>
-                  <Link href={`/${lang}/account/orders/${o.id}`} className="flex flex-wrap items-center justify-between gap-3 p-5 hover:bg-slate-50">
-                    <div>
-                      <div className="text-sm font-semibold text-slate-900">
-                        {fill(t.orderNumber, { number: formatOrderNumber(o.number) })}
-                      </div>
-                      <div className="mt-0.5 text-xs text-slate-500">
-                        {fill(t.placedOn, { date: date.format(o.createdAt) })}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-4">
-                      <OrderStatusBadge status={o.status} label={statusLabel(o.status, t)} />
-                      <span className="text-sm font-semibold">{formatUsd(o.subtotalCents + (o.shippingCents ?? 0))}</span>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-8">
+              <OrderList orders={list} lang={lang} t={t} />
+            </div>
           )}
         </div>
       </section>

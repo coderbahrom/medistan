@@ -5,10 +5,12 @@ import { Navbar } from "@/components/navbar";
 import { getNavMenu } from "@/lib/nav-menu";
 import { ProfileForm } from "@/components/auth/profile-form";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { OrderList } from "@/components/store/order-list";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { getSessionUser } from "@/lib/auth";
 import { fill } from "@/lib/catalog";
 import { listCountries } from "@/lib/countries";
+import { getOrdersForUser } from "@/lib/orders";
 import { getClinicProfile } from "@/lib/profile";
 import { getDictionary, hasLocale } from "../dictionaries";
 
@@ -28,7 +30,9 @@ export default async function AccountPage({
 
   const dict = await getDictionary(lang);
   const t = dict.auth;
-  const profile = await getClinicProfile(user.id);
+  const [profile, orders] = await Promise.all([getClinicProfile(user.id), getOrdersForUser(user.id)]);
+  // The latest few here; the rest are one click away.
+  const SHOWN = 3;
 
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
@@ -45,12 +49,6 @@ export default async function AccountPage({
               </p>
             </div>
             <div className="flex items-center gap-3">
-              <Link
-                href={`/${lang}/account/orders`}
-                className="text-xs font-medium text-slate-900 underline-offset-4 hover:underline"
-              >
-                {dict.orders.myOrders}
-              </Link>
               {user.role === "admin" && (
                 <Link href="/admin" className="text-xs font-medium text-slate-900 underline-offset-4 hover:underline">
                   Admin
@@ -66,6 +64,30 @@ export default async function AccountPage({
               {t.detailsMissing}
             </p>
           )}
+
+          <div className="mt-8">
+            <div className="mb-3 flex items-baseline justify-between gap-4">
+              <h2 className="text-lg font-semibold tracking-tight text-slate-900">{dict.orders.ordersTitle}</h2>
+              {orders.length > SHOWN && (
+                <Link
+                  href={`/${lang}/account/orders`}
+                  className="text-xs font-medium text-slate-900 underline underline-offset-4"
+                >
+                  {dict.orders.backToOrders} ({orders.length})
+                </Link>
+              )}
+            </div>
+            {orders.length === 0 ? (
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600">
+                {dict.orders.noOrders}{" "}
+                <Link href={`/${lang}/products`} className="font-medium text-slate-900 underline underline-offset-4">
+                  {dict.store.browseProducts}
+                </Link>
+              </div>
+            ) : (
+              <OrderList orders={orders.slice(0, SHOWN)} lang={lang} t={dict.orders} />
+            )}
+          </div>
 
           <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
             <h2 className="text-lg font-semibold tracking-tight text-slate-900">{t.profileTitle}</h2>
