@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { ClinicFields, type ClinicFieldsCopy, type ClinicValues } from "./clinic-fields";
+import { hasCheckoutIntent } from "@/components/store/guest-cart";
 
 export interface ProfileFormCopy extends ClinicFieldsCopy {
   saveDetails: string;
@@ -28,10 +29,12 @@ export async function saveClinicDetails(form: FormData): Promise<"ok" | "require
 
 export function ProfileForm({
   t,
+  lang,
   countries,
   defaults,
 }: {
   t: ProfileFormCopy;
+  lang: string;
   countries: { code: string; name: string }[];
   defaults: ClinicValues | null;
 }) {
@@ -43,7 +46,10 @@ export function ProfileForm({
     setState("busy");
     const result = await saveClinicDetails(new FormData(event.currentTarget));
     setState(result === "ok" ? "saved" : result);
-    if (result === "ok") router.refresh();
+    if (result !== "ok") return;
+    // Clinic details were the last thing missing for an order already in the cart.
+    if (hasCheckoutIntent()) router.push(`/${lang}/cart`);
+    router.refresh();
   }
 
   return (

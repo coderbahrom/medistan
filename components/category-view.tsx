@@ -17,6 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
 import { matchProduct, type FilterGroup } from "@/lib/product-filters";
 import { fill } from "@/lib/catalog";
+import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 
 // ---------------------------------------------------------------------------
 // Props — everything crossing the server boundary is plain data
@@ -404,18 +405,20 @@ export function CategoryView({
                         {t.viewDetails}
                         <ArrowRight className="rtl:rotate-180 ms-1.5 h-3 w-3" />
                       </Link>
-                      <a
-                        href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "821044959591"}?text=${encodeURIComponent(`Hello Medistan, I'd like a wholesale quote for ${p.name}. Expected quantity: [fill in]. My clinic and country: [fill in].`)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={fill(t.quoteAria, { product: p.name })}
-                        className={cn(
-                          buttonVariants({ size: "sm" }),
-                          "h-9 rounded-full bg-[#25D366] px-3 text-white hover:bg-[#22c55e]"
-                        )}
-                      >
-                        <MessageCircle className="h-3.5 w-3.5" />
-                      </a>
+                      {!ACCOUNTS_ENABLED && (
+                        <a
+                          href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "821044959591"}?text=${encodeURIComponent(`Hello Medistan, I'd like a wholesale quote for ${p.name}. Expected quantity: [fill in]. My clinic and country: [fill in].`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={fill(t.quoteAria, { product: p.name })}
+                          className={cn(
+                            buttonVariants({ size: "sm" }),
+                            "h-9 rounded-full bg-[#25D366] px-3 text-white hover:bg-[#22c55e]"
+                          )}
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>

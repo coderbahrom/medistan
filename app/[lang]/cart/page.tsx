@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import { buildNavMenu } from "@/lib/nav-menu";
 import { CartView } from "@/components/store/cart-view";
@@ -18,13 +18,11 @@ export default async function CartPage({
   const { lang } = await params;
   if (!ACCOUNTS_ENABLED || !hasLocale(lang)) notFound();
 
+  // Anyone can fill a cart. Until a visitor signs in and adds clinic details it
+  // lives in their browser, so there is nothing to load for them here.
   const buyer = await getBuyer();
-  if (buyer.state === "signed-out") redirect(`/${lang}/login`);
-  // Clinic details come first: that is where the buyer declares they are a professional.
-  if (buyer.state === "no-profile") redirect(`/${lang}/account`);
-
   const dict = await getDictionary(lang);
-  const cart = await getCart(buyer.userId);
+  const cart = buyer.state === "ok" ? await getCart(buyer.userId) : null;
 
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
@@ -34,7 +32,12 @@ export default async function CartPage({
           <h1 className="font-serif text-3xl font-normal tracking-tight text-slate-900 lg:text-4xl">
             {dict.store.cartTitle}
           </h1>
-          <CartView initial={cart} lang={lang} t={{ ...dict.store, proceedToCheckout: dict.orders.proceedToCheckout }} />
+          <CartView
+            initial={cart}
+            viewer={buyer.state}
+            lang={lang}
+            t={{ ...dict.store, proceedToCheckout: dict.orders.proceedToCheckout, signIn: dict.auth.signIn }}
+          />
         </div>
       </section>
     </main>

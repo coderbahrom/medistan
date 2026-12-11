@@ -7,11 +7,9 @@ import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { announceCartChanged, formatUsd } from "./cart-events";
+import { addGuestLine } from "./guest-cart";
 
 export interface PurchaseCopy {
-  signInForPrices: string;
-  addDetailsForPrices: string;
-  addDetails: string;
   size: string;
   quantity: string;
   priceOnRequest: string;
@@ -19,8 +17,6 @@ export interface PurchaseCopy {
   added: string;
   viewCart: string;
   errCart: string;
-  signIn: string;
-  createAccount: string;
 }
 
 interface Variant {
@@ -29,18 +25,19 @@ interface Variant {
   priceUsdCents: number | null;
 }
 
+type Viewer = "signed-out" | "no-profile" | "ok";
+
 type Load =
   | { state: "loading" }
-  | { state: "signed-out" }
-  | { state: "no-profile" }
-  | { state: "ok"; variants: Variant[] }
+  | { state: "ok"; viewer: Viewer; variants: Variant[] }
   | { state: "error" };
 
 const MAX_QUANTITY = 999;
 
 /**
- * The buy box on a product page. The page is static; this asks the server who
- * is looking and shows prices only to signed-in buyers with clinic details.
+ * The buy box on a product page. The page is static; sizes and prices are
+ * fetched here and shown to everyone. A buyer's cart is kept in their account;
+ * a visitor's is kept in the browser until they sign in to order.
  */
 export function ProductPurchase({
   productSlug,
@@ -60,13 +57,11 @@ export function ProductPurchase({
     let cancelled = false;
     fetch(`/api/store/variants?product=${encodeURIComponent(productSlug)}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((data: { state: "signed-out" | "no-profile" } | { state: "ok"; variants: Variant[] }) => {
+      .then((data: { viewer: Viewer; variants: Variant[] }) => {
         if (cancelled) return;
-        setLoad(data);
-        if (data.state === "ok") {
-          // Preselect the first size that can actually be bought.
-          setSelected((data.variants.find((v) => v.priceUsdCents !== null) ?? data.variants[0])?.id ?? null);
-        }
+        setLoad({ state: "ok", viewer: data.viewer, variants: data.variants });
+        // Preselect the first size that can actually be bought.
+        setSelected((data.variants.find((v) => v.priceUsdCents !== null) ?? data.variants[0])?.id ?? null);
       })
       .catch(() => !cancelled && setLoad({ state: "error" }));
     return () => {
@@ -82,49 +77,33 @@ export function ProductPurchase({
   // If prices cannot be loaded the WhatsApp quote button below still works.
   if (load.state === "error") return null;
 
-  if (load.state === "signed-out") {
-    return (
-      <div className={box}>
-        <p className="text-sm text-slate-700">{t.signInForPrices}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={`/${lang}/login`} className={cn(buttonVariants({ size: "sm" }), "h-9 rounded-full bg-slate-900 px-5 text-xs text-white hover:bg-slate-800")}>
-            {t.signIn}
-          </Link>
-          <Link href={`/${lang}/register`} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-9 rounded-full border-slate-300 bg-white px-5 text-xs")}>
-            {t.createAccount}
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
-  if (load.state === "no-profile") {
-    return (
-      <div className={box}>
-        <p className="text-sm text-slate-700">{t.addDetailsForPrices}</p>
-        <Link href={`/${lang}/account`} className={cn(buttonVariants({ size: "sm" }), "mt-3 h-9 rounded-full bg-slate-900 px-5 text-xs text-white hover:bg-slate-800")}>
-          {t.addDetails}
-        </Link>
-      </div>
-    );
-  }
-
   if (load.variants.length === 0) return null;
   const current = load.variants.find((v) => v.id === selected) ?? null;
   const canBuy = current !== null && current.priceUsdCents !== null;
+
+  const viewer = load.viewer;
 
   async function addToCart() {
     if (!current || !canBuy) return;
     setStatus("busy");
     try {
-      const response = await fetch("/api/cart", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ variantId: current.id, quantity, mode: "add" }),
-      });
-      if (!response.ok) throw new Error();
-      const cart = (await response.json()) as { count: number };
-      announceCartChanged(cart.count);
+      // 401/403: the session ended since the page loaded — fall back to the browser cart.
+      const response =
+        viewer === "ok"
+          ? await fetch("/api/cart", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ variantId: current.id, quantity, mode: "add" }),
+            })
+          : null;
+      if (response?.ok) {
+        const cart = (await response.json()) as { count: number };
+        announceCartChanged(cart.count);
+      } else if (!response || response.status === 401 || response.status === 403) {
+        addGuestLine(current.id, quantity);
+      } else {
+        throw new Error();
+      }
       track("add_to_cart", {
         currency: "USD",
         value: ((current.priceUsdCents ?? 0) * quantity) / 100,

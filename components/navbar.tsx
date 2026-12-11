@@ -101,7 +101,7 @@ export function Navbar({ lang, t, menu }: { lang: string; t: NavT; menu: NavMenu
           </div>
           <div className="flex flex-col leading-none">
             <span className="text-[15px] font-semibold tracking-tight text-slate-900">Medistan</span>
-            <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500">Dental · Seoul</span>
+            <span className="whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500">Dental · Seoul</span>
           </div>
         </Link>
 
@@ -189,8 +189,9 @@ export function Navbar({ lang, t, menu }: { lang: string; t: NavT; menu: NavMenu
 
         {/* Actions */}
         <div className="flex items-center gap-2">
-          {/* Language switcher */}
-          <div ref={langRef} className="relative">
+          {/* Language switcher. With the store on, a phone's header has no room
+              for it beside the cart and sign-in; the mobile menu has its own. */}
+          <div ref={langRef} className={cn("relative", ACCOUNTS_ENABLED && "hidden md:block")}>
             <button
               onClick={() => setLangOpen((v) => !v)}
               aria-expanded={langOpen}
@@ -220,24 +221,29 @@ export function Navbar({ lang, t, menu }: { lang: string; t: NavT; menu: NavMenu
             )}
           </div>
 
-          {ACCOUNTS_ENABLED && <CartLink lang={lang} label={t.cart} />}
-          {ACCOUNTS_ENABLED && (
-            <AccountLink
-              lang={lang}
-              signInLabel={t.signIn}
-              accountLabel={t.account}
-              className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hidden h-9 text-slate-700 hover:bg-slate-100 hover:text-slate-900 lg:inline-flex")}
-            />
+          {/* With the store on, ordering is the main path: the cart and sign-in
+              are always in view, and WhatsApp stays under Contact for dealers. */}
+          {ACCOUNTS_ENABLED ? (
+            <>
+              <CartLink lang={lang} label={t.cart} />
+              <AccountLink
+                lang={lang}
+                signInLabel={t.signIn}
+                accountLabel={t.account}
+                className={cn(buttonVariants({ size: "sm" }), "h-9 rounded-full bg-slate-900 px-4 text-white hover:bg-slate-800 sm:px-5")}
+              />
+            </>
+          ) : (
+            <a
+              href={waMsg.homepageQuote}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ size: "sm" }), "hidden h-9 rounded-full bg-slate-900 px-5 text-white hover:bg-slate-800 md:inline-flex")}
+            >
+              {t.requestQuote}
+              <ArrowRight className="rtl:rotate-180 ms-1.5 h-3.5 w-3.5" />
+            </a>
           )}
-          <a
-            href={waMsg.homepageQuote}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(buttonVariants({ size: "sm" }), "hidden h-9 rounded-full bg-slate-900 px-5 text-white hover:bg-slate-800 md:inline-flex")}
-          >
-            {t.requestQuote}
-            <ArrowRight className="rtl:rotate-180 ms-1.5 h-3.5 w-3.5" />
-          </a>
           <button
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -304,15 +310,6 @@ export function Navbar({ lang, t, menu }: { lang: string; t: NavT; menu: NavMenu
               </a>
             ))}
 
-            {ACCOUNTS_ENABLED && (
-              <AccountLink
-                lang={lang}
-                signInLabel={t.signIn}
-                accountLabel={t.account}
-                className="flex items-center py-3 text-sm font-medium text-slate-900"
-              />
-            )}
-
             {/* Mobile language switcher */}
             <div className="py-3">
               <div className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500">Language</div>
@@ -334,17 +331,19 @@ export function Navbar({ lang, t, menu }: { lang: string; t: NavT; menu: NavMenu
               </div>
             </div>
 
-            <div className="py-3">
-              <a
-                href={waMsg.homepageQuote}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(buttonVariants({ size: "sm" }), "w-full justify-center rounded-full bg-slate-900 text-white")}
-              >
-                <MessageCircle className="me-2 h-4 w-4" />
-                {t.requestQuote}
-              </a>
-            </div>
+            {!ACCOUNTS_ENABLED && (
+              <div className="py-3">
+                <a
+                  href={waMsg.homepageQuote}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(buttonVariants({ size: "sm" }), "w-full justify-center rounded-full bg-slate-900 text-white")}
+                >
+                  <MessageCircle className="me-2 h-4 w-4" />
+                  {t.requestQuote}
+                </a>
+              </div>
+            )}
           </nav>
         </div>
       )}

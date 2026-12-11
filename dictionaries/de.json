@@ -490,7 +490,7 @@
   },
   "auth": {
     "registerTitle": "Fachkonto erstellen",
-    "registerSubtitle": "Für Zahnärztinnen, Zahnärzte und Praxen. Preise und Bestellung stehen direkt nach der Registrierung zur Verfügung.",
+    "registerSubtitle": "Für Zahnärztinnen, Zahnärzte und Praxen. Sie können direkt nach der Registrierung bestellen.",
     "name": "Vollständiger Name",
     "email": "E-Mail",
     "password": "Passwort",
@@ -523,7 +523,7 @@
     "confirmProfessional": "Ich bestätige, dass ich zugelassene zahnmedizinische Fachkraft bin und für den professionellen Gebrauch bestelle.",
     "saveDetails": "Angaben speichern",
     "saved": "Angaben gespeichert.",
-    "detailsMissing": "Ergänzen Sie Ihre Praxisdaten, um Preise zu sehen und zu bestellen.",
+    "detailsMissing": "Ergänzen Sie Ihre Praxisdaten, um bestellen zu können.",
     "forgotPassword": "Passwort vergessen?",
     "forgotTitle": "Passwort zurücksetzen",
     "forgotSubtitle": "Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Link, über den Sie ein neues Passwort wählen.",
@@ -542,8 +542,8 @@
   },
   "store": {
     "cart": "Warenkorb",
-    "signInForPrices": "Melden Sie sich an, um Preise zu sehen und online zu bestellen.",
-    "addDetailsForPrices": "Ergänzen Sie Ihre Praxisdaten, um Preise zu sehen und zu bestellen.",
+    "signInToOrder": "Erstellen Sie ein Konto oder melden Sie sich an, um Ihre Bestellung aufzugeben.",
+    "addDetailsToOrder": "Ergänzen Sie Ihre Praxisdaten, um Ihre Bestellung aufzugeben.",
     "addDetails": "Praxisdaten ergänzen",
     "size": "Größe",
     "quantity": "Menge",

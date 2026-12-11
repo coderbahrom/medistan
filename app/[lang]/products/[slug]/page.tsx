@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Navbar } from "@/components/navbar";
 import { buildNavMenu } from "@/lib/nav-menu";
@@ -254,19 +254,34 @@ export default async function ProductDetailPage({
                 <ProductPurchase
                   productSlug={product.slug}
                   lang={lang}
-                  t={{ ...dict.store, signIn: dict.auth.signIn, createAccount: dict.auth.createAccount }}
+                  t={dict.store}
                 />
               )}
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <ProductQuoteButton
-                  productName={product.name}
-                  categoryLabel={categoryLabel}
-                  sizeOptions={sizeOptions}
-                  waNumber={waNumber}
-                  label={t.requestQuote}
-                />
-              </div>
+              {ACCOUNTS_ENABLED ? (
+                // The buy box above is how a clinic orders; WhatsApp is for dealers.
+                <a
+                  href={`https://wa.me/${waNumber}?text=${encodeURIComponent(
+                    `Hello Medistan, I'm a distributor and would like to discuss ${product.name} (${categoryLabel}). Expected volume: [fill in]. Company/Country: [fill in].`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-slate-600 underline-offset-4 hover:text-slate-900 hover:underline"
+                >
+                  <MessageCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  {dict.auth.dealerNote}
+                </a>
+              ) : (
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <ProductQuoteButton
+                    productName={product.name}
+                    categoryLabel={categoryLabel}
+                    sizeOptions={sizeOptions}
+                    waNumber={waNumber}
+                    label={t.requestQuote}
+                  />
+                </div>
+              )}
               <p className="mt-3 text-[11px] text-slate-400">{t.certLine}</p>
             </div>
           </div>
