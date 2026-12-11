@@ -63,6 +63,8 @@ export async function notifyOrderPlaced(orderId: string): Promise<void> {
 
   await sendEmail({
     to: await orderRecipients(),
+    // Replying to the notice writes straight to the buyer.
+    replyTo: buyer.email,
     subject: `New order ${number} — ${order.clinicName}, ${countryName(order.country, "en")}`,
     ...renderEmail({
       dir: "ltr",

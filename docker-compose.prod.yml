@@ -39,6 +39,7 @@ services:
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       EMAIL_FROM: ${EMAIL_FROM:-}
+      EMAIL_REPLY_TO: ${EMAIL_REPLY_TO:-}
       ORDER_NOTIFY_EMAIL: ${ORDER_NOTIFY_EMAIL:-}
     depends_on:
       db:
