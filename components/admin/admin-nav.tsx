@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Package, Tag, Users } from "lucide-react";
+import { LayoutDashboard, Package, Tag, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
+  { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/orders", label: "Orders", icon: Package },
   { href: "/admin/prices", label: "Prices", icon: Tag },
   { href: "/admin/customers", label: "Customers", icon: Users },
@@ -14,9 +15,9 @@ const LINKS = [
 export function AdminNav({ pendingOrders }: { pendingOrders: number }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Admin" className="flex gap-1 lg:flex-col">
+    <nav aria-label="Admin" className="flex flex-wrap gap-1 lg:flex-col lg:flex-nowrap">
       {LINKS.map(({ href, label, icon: Icon }) => {
-        const active = pathname === href || pathname.startsWith(`${href}/`);
+        const active = pathname === href || (href !== "/admin" && pathname.startsWith(`${href}/`));
         return (
           <Link
             key={href}

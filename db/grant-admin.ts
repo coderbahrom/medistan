@@ -1,6 +1,6 @@
 // Makes an existing account an admin:  npm run admin:grant -- someone@example.com
-// The account must already be registered. This script is the only way a role
-// changes — nothing in the web app can do it.
+// The account must already be registered. Use this for the first admin; once
+// there is one, admins grant and remove the role under /admin/customers.
 
 import "dotenv/config";
 import { eq } from "drizzle-orm";

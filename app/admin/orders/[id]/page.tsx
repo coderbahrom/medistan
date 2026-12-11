@@ -5,7 +5,7 @@ import { OrderForm } from "@/components/admin/order-form";
 import { OrderStatusBadge } from "@/components/store/order-status";
 import { requireAdmin } from "@/lib/admin";
 import { countryName } from "@/lib/countries";
-import { formatOrderNumber, formatUsd } from "@/lib/order-shared";
+import { ADMIN_STATUS_LABEL, formatOrderNumber, formatUsd } from "@/lib/order-shared";
 import { getOrder, getOrderCustomer } from "@/lib/orders";
 import { centsToInput } from "@/lib/variants";
 
@@ -25,7 +25,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
       <Link href="/admin/orders" className="text-xs font-medium text-slate-500 hover:text-slate-900">← All orders</Link>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <h1 className="font-serif text-3xl font-normal tracking-tight">{formatOrderNumber(order.number)}</h1>
-        <OrderStatusBadge status={order.status} label={order.status} />
+        <OrderStatusBadge status={order.status} label={ADMIN_STATUS_LABEL[order.status]} />
       </div>
       <p className="mt-2 text-sm text-slate-600">Placed {order.createdAt.toISOString().slice(0, 16).replace("T", " ")} UTC</p>
 
