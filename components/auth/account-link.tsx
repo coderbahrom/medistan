@@ -25,3 +25,14 @@ export function AccountLink({
     </Link>
   );
 }
+
+/** Navbar entry to a buyer's orders. Visitors have none, so it shows only once signed in. */
+export function OrdersLink({ lang, label, className }: { lang: string; label: string; className?: string }) {
+  const { data } = authClient.useSession();
+  if (!data) return null;
+  return (
+    <Link href={`/${lang}/account/orders`} className={className}>
+      {label}
+    </Link>
+  );
+}

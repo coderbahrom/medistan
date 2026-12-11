@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { waMsg } from "@/lib/whatsapp";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
-import { AccountLink } from "@/components/auth/account-link";
+import { AccountLink, OrdersLink } from "@/components/auth/account-link";
 import { CartLink } from "@/components/store/cart-link";
 import type { NavMenu } from "@/lib/nav-menu";
 
@@ -35,6 +35,7 @@ type NavT = {
   signIn: string;
   account: string;
   cart: string;
+  orders: string;
   requestQuote: string;
   boneGraftMaterials: string;
   membranes: string;
@@ -225,6 +226,13 @@ export function Navbar({ lang, t, menu }: { lang: string; t: NavT; menu: NavMenu
               are always in view, and WhatsApp stays under Contact for dealers. */}
           {ACCOUNTS_ENABLED ? (
             <>
+              {/* Only where the header has room for it: a phone has it in the mobile
+                  menu, and at every width the account page opens with the orders. */}
+              <OrdersLink
+                lang={lang}
+                label={t.orders}
+                className="hidden px-2 text-sm font-medium whitespace-nowrap text-slate-700 transition-colors hover:text-slate-900 lg:inline"
+              />
               <CartLink lang={lang} label={t.cart} />
               <AccountLink
                 lang={lang}
@@ -309,6 +317,14 @@ export function Navbar({ lang, t, menu }: { lang: string; t: NavT; menu: NavMenu
                 {item.label}
               </a>
             ))}
+
+            {ACCOUNTS_ENABLED && (
+              <OrdersLink
+                lang={lang}
+                label={t.orders}
+                className="flex items-center py-3 text-sm font-medium text-slate-900"
+              />
+            )}
 
             {/* Mobile language switcher */}
             <div className="py-3">
