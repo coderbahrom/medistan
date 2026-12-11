@@ -10,8 +10,10 @@ import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ClinicFields, fieldInput, fieldLabel, type ClinicFieldsCopy } from "./clinic-fields";
 import { saveClinicDetails } from "./profile-form";
+import { GoogleButton, type GoogleButtonCopy } from "./google-button";
+import { GOOGLE_SIGN_IN } from "@/lib/accounts";
 
-export interface AuthFormCopy extends ClinicFieldsCopy {
+export interface AuthFormCopy extends ClinicFieldsCopy, GoogleButtonCopy {
   name: string;
   email: string;
   password: string;
@@ -21,7 +23,6 @@ export interface AuthFormCopy extends ClinicFieldsCopy {
   signIn: string;
   noAccount: string;
   register: string;
-  working: string;
   errGeneric: string;
   errInvalidCredentials: string;
   errEmailTaken: string;
@@ -96,6 +97,8 @@ export function AuthForm({
   }
 
   return (
+    <>
+    {GOOGLE_SIGN_IN && <GoogleButton lang={lang} t={t} />}
     <form onSubmit={onSubmit} className="space-y-4" noValidate={false}>
       {mode === "register" && (
         <div>
@@ -160,5 +163,6 @@ export function AuthForm({
         </Link>
       </p>
     </form>
+    </>
   );
 }

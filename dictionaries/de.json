@@ -534,7 +534,11 @@
     "savePassword": "Passwort speichern",
     "resetDone": "Ihr Passwort wurde geändert. Sie können sich jetzt anmelden.",
     "resetInvalid": "Dieser Link ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen an.",
-    "backToSignIn": "Zurück zur Anmeldung"
+    "backToSignIn": "Zurück zur Anmeldung",
+    "continueWithGoogle": "Weiter mit Google",
+    "errGoogle": "Die Anmeldung mit Google wurde nicht abgeschlossen. Bitte versuchen Sie es erneut.",
+    "errGoogleExistingAccount": "Für diese E-Mail-Adresse gibt es bereits ein Konto mit Passwort. Melden Sie sich unten mit E-Mail und Passwort an.",
+    "or": "oder"
   },
   "store": {
     "cart": "Warenkorb",

@@ -42,6 +42,13 @@ you DNS records to add), and set `RESEND_API_KEY` and `EMAIL_FROM`. Until
 then the site works but sends nothing: no order confirmations, and nobody can
 reset a password.
 
+For "Continue with Google", create an OAuth client in Google Cloud Console
+(APIs & Services → Credentials → Create credentials → OAuth client ID → Web
+application) with the authorised redirect URI
+`https://<SITE_DOMAIN>/api/auth/callback/google`, and set `GOOGLE_CLIENT_ID`
+and `GOOGLE_CLIENT_SECRET`. Each domain the site is served on needs its own
+redirect URI in that client. Leave both empty and the button is not shown.
+
 **Try it on a test address first.** Point a spare name such as
 `new.medistan.co.kr` at the server, set `SITE_DOMAIN=new.medistan.co.kr`, and
 leave the real domain on the current host until everything below works.

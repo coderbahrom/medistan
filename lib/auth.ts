@@ -9,6 +9,9 @@ import { fill } from "@/lib/catalog";
 import { renderEmail, sendEmail } from "@/lib/email";
 
 function createAuth() {
+  const googleClientId = process.env.GOOGLE_CLIENT_ID;
+  const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+
   return betterAuth({
     baseURL: process.env.BETTER_AUTH_URL,
     secret: process.env.BETTER_AUTH_SECRET,
@@ -46,6 +49,27 @@ function createAuth() {
           }),
         });
       },
+    },
+    // Google sign-in is on only when both values are set.
+    socialProviders:
+      googleClientId && googleClientSecret
+        ? {
+            google: {
+              clientId: googleClientId,
+              clientSecret: googleClientSecret,
+              // Always let the visitor pick the account: clinic computers
+              // are shared.
+              prompt: "select_account",
+            },
+          }
+        : undefined,
+    // Account linking is left at the library's default on purpose: a Google
+    // sign-in is NOT attached to an existing password account, because
+    // nobody has proved they own that account's email address. Such a
+    // visitor is sent back to sign in with their password.
+    account: {
+      // Google's tokens are not used after sign-in; never keep them readable.
+      encryptOAuthTokens: true,
     },
     user: {
       additionalFields: {

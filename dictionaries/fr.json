@@ -534,7 +534,11 @@
     "savePassword": "Enregistrer le mot de passe",
     "resetDone": "Votre mot de passe a été modifié. Vous pouvez maintenant vous connecter.",
     "resetInvalid": "Ce lien est invalide ou a expiré. Veuillez en demander un nouveau.",
-    "backToSignIn": "Retour à la connexion"
+    "backToSignIn": "Retour à la connexion",
+    "continueWithGoogle": "Continuer avec Google",
+    "errGoogle": "La connexion avec Google n'a pas abouti. Veuillez réessayer.",
+    "errGoogleExistingAccount": "Un compte avec mot de passe existe déjà pour cette adresse. Connectez-vous ci-dessous avec votre e-mail et votre mot de passe.",
+    "or": "ou"
   },
   "store": {
     "cart": "Panier",
