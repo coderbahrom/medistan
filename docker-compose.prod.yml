@@ -28,11 +28,15 @@ services:
       args:
         NEXT_PUBLIC_ACCOUNTS_ENABLED: ${NEXT_PUBLIC_ACCOUNTS_ENABLED:-false}
         NEXT_PUBLIC_WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-821044959591}
+        # The Google button appears exactly when a client ID is configured.
+        NEXT_PUBLIC_GOOGLE_SIGN_IN: ${GOOGLE_CLIENT_ID:+true}
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://medistan:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/medistan
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
       BETTER_AUTH_URL: https://${SITE_DOMAIN}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       EMAIL_FROM: ${EMAIL_FROM:-}
       ORDER_NOTIFY_EMAIL: ${ORDER_NOTIFY_EMAIL:-}

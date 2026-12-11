@@ -534,7 +534,11 @@
     "savePassword": "Save password",
     "resetDone": "Your password has been changed. You can sign in now.",
     "resetInvalid": "This reset link is invalid or has expired. Please request a new one.",
-    "backToSignIn": "Back to sign in"
+    "backToSignIn": "Back to sign in",
+    "continueWithGoogle": "Continue with Google",
+    "errGoogle": "Google sign-in did not complete. Please try again.",
+    "errGoogleExistingAccount": "This email already has an account with a password. Sign in with your email and password below.",
+    "or": "or"
   },
   "store": {
     "cart": "Cart",
