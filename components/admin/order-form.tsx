@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { updateOrder, type UpdateOrderState } from "@/app/admin/orders/actions";
+import { updateOrder, type UpdateOrderState } from "@/app/admin/(panel)/orders/actions";
 import { CARRIERS, ORDER_STATUSES, type OrderStatusValue } from "@/lib/order-shared";
 
 const STATUS_LABEL: Record<OrderStatusValue, string> = {

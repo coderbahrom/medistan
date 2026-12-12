@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { saveProductPrices, type SavePricesState } from "@/app/admin/prices/actions";
+import { saveProductPrices, type SavePricesState } from "@/app/admin/(panel)/prices/actions";
 
 export interface PriceRow {
   id: string;

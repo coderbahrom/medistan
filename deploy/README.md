@@ -49,6 +49,24 @@ application) with the authorised redirect URI
 and `GOOGLE_CLIENT_SECRET`. Each domain the site is served on needs its own
 redirect URI in that client. Leave both empty and the button is not shown.
 
+**The admin section on a host of its own (recommended).** Point a second
+name, for example `admin.medistan.co.kr`, at the server (an `A` record with the
+same IP address) and set `ADMIN_DOMAIN=admin.medistan.co.kr` in
+`.env.production`. From the next deploy:
+
+- `/admin` answers only on that host; on the store's address it redirects
+  there, and the admin host serves nothing of the store.
+- The admin host has its own sign-in page and its own session. Being signed in
+  on the store does not sign you in to the admin section, and the other way
+  round.
+- If admins sign in with Google, add
+  `https://<ADMIN_DOMAIN>/api/auth/callback/google` to the OAuth client's
+  redirect URIs as well.
+
+Set the DNS record before the deploy: Caddy asks for the certificate as soon
+as it starts with the new name. Without `ADMIN_DOMAIN` the admin section
+stays at `/admin` on the store's address.
+
 **Try it on a test address first.** Point a spare name such as
 `new.medistan.co.kr` at the server, set `SITE_DOMAIN=new.medistan.co.kr`, and
 leave the real domain on the current host until everything below works.
@@ -97,7 +115,7 @@ To restore — this overwrites the current database:
 ## 6. Moving the real domain
 
 1. Check the test address thoroughly: register, add to cart, place an order,
-   update it in `/admin`.
+   update it in the admin section.
 2. Set `SITE_DOMAIN=medistan.co.kr` in `.env.production`.
 3. Change the domain's DNS `A` record to the server's IP address.
 4. Once DNS has moved, run `./deploy/deploy.sh` again. Caddy fetches the

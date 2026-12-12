@@ -6,6 +6,7 @@ import { users } from "@/db/schema";
 import { fill } from "@/lib/catalog";
 import { countryName } from "@/lib/countries";
 import { renderEmail, sendEmail, siteOrigin } from "@/lib/email";
+import { adminUrl } from "@/lib/hosts";
 import { carrierName, formatOrderNumber, formatUsd, trackingUrl } from "@/lib/order-shared";
 import { getOrder } from "@/lib/orders";
 import { paypalEnabled } from "@/lib/paypal";
@@ -76,7 +77,7 @@ export async function notifyOrderPlaced(orderId: string): Promise<void> {
         ...(order.note ? [`Note from buyer: ${order.note}`] : []),
       ],
       rows: [...lines, ["Subtotal", formatUsd(order.subtotalCents)]],
-      button: { label: "Open in admin", url: `${siteOrigin()}/admin/orders/${order.id}` },
+      button: { label: "Open in admin", url: adminUrl(`/admin/orders/${order.id}`) },
       footer: "Medistan admin",
     }),
   });
@@ -200,7 +201,7 @@ export async function notifyPaypalPayment(orderId: string): Promise<void> {
         ["Amount", amount],
         ["PayPal transaction", order.paypalCaptureId ?? "—"],
       ],
-      button: { label: "Open in admin", url: `${siteOrigin()}/admin/orders/${order.id}` },
+      button: { label: "Open in admin", url: adminUrl(`/admin/orders/${order.id}`) },
       footer: "Medistan admin",
     }),
   });

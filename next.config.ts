@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   output: "standalone",
   // Do not advertise the framework in every response.
   poweredByHeader: false,
+  // Development only: lets the dev server be opened as admin.localhost when
+  // trying the admin section on a host of its own (ADMIN_DOMAIN).
+  allowedDevOrigins: ["admin.localhost"],
   // Pin both roots to this project. Without it Next walks up to the nearest
   // lockfile, and a stray one in a parent folder changes where the standalone
   // server.js lands.

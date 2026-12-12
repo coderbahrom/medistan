@@ -30,7 +30,19 @@ function messageFor(code: string, t: GoogleButtonCopy): string | null {
   return t.errGoogle;
 }
 
-export function GoogleButton({ lang, t }: { lang: string; t: GoogleButtonCopy }) {
+export function GoogleButton({
+  lang,
+  t,
+  callbackURL,
+  errorCallbackURL,
+}: {
+  lang: string;
+  t: GoogleButtonCopy;
+  /** Where to land after signing in. Default: the account page, or the cart. */
+  callbackURL?: string;
+  /** Where Google's errors are shown. Default: the store's sign-in page. */
+  errorCallbackURL?: string;
+}) {
   const returned = useSyncExternalStore(subscribe, readError, noError);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -44,8 +56,8 @@ export function GoogleButton({ lang, t }: { lang: string; t: GoogleButtonCopy })
       // Back to the cart when this sign-in was started from "Proceed to
       // checkout". A new account has no clinic details yet; the account page
       // (or the cart, which points there) asks for them before an order.
-      callbackURL: `/${lang}/${hasCheckoutIntent() ? "cart" : "account"}`,
-      errorCallbackURL: `/${lang}/login`,
+      callbackURL: callbackURL ?? `/${lang}/${hasCheckoutIntent() ? "cart" : "account"}`,
+      errorCallbackURL: errorCallbackURL ?? `/${lang}/login`,
     });
     // On success the browser is already leaving for Google.
     if (result.error) {

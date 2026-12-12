@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { savePaymentInstructions, type SettingsState } from "@/app/admin/settings/actions";
+import { savePaymentInstructions, type SettingsState } from "@/app/admin/(panel)/settings/actions";
 
 const INITIAL: SettingsState = { status: "idle" };
 
