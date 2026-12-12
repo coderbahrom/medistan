@@ -17,6 +17,7 @@ import { waMsg } from "@/lib/whatsapp";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { AccountLink, OrdersLink } from "@/components/auth/account-link";
 import { CartLink } from "@/components/store/cart-link";
+import { BrandMark } from "@/components/brand-mark";
 import type { NavMenu } from "@/lib/nav-menu";
 
 const LOCALES = [
@@ -97,9 +98,7 @@ export function Navbar({ lang, t, menu }: { lang: string; t: NavT; menu: NavMenu
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:h-20 lg:px-10">
         {/* Logo */}
         <Link href={`/${lang}`} className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-sm bg-slate-900">
-            <div className="h-3.5 w-3.5 rounded-xs bg-white" />
-          </div>
+          <BrandMark className="h-9 w-auto text-brand" />
           <div className="flex flex-col leading-none">
             <span className="text-[15px] font-semibold tracking-tight text-slate-900">Medistan</span>
             <span className="whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500">Dental · Seoul</span>

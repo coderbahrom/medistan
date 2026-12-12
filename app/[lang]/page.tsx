@@ -31,6 +31,7 @@ import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { ConsentSettingsLink } from "@/components/consent-banner";
 import { isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
 import type { Product } from "@/data/products";
+import { BrandMark } from "@/components/brand-mark";
 import { fill } from "@/lib/catalog";
 import { getProducts } from "@/lib/catalogue";
 import { getDictionary, hasLocale } from "./dictionaries";
@@ -649,9 +650,7 @@ function Footer({ lang, t, products }: { lang: string; t: Dictionary; products: 
         <div className="grid grid-cols-2 gap-8 border-t border-slate-200 pt-10 sm:grid-cols-4 lg:grid-cols-5">
           <div className="col-span-2 sm:col-span-4 lg:col-span-2">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-7 w-7 items-center justify-center rounded-sm bg-slate-900">
-                <div className="h-3 w-3 rounded-[2px] bg-white" />
-              </div>
+              <BrandMark className="h-8 w-auto text-brand" />
               <span className="text-sm font-semibold tracking-tight text-slate-900">Medistan</span>
             </div>
             <p className="mt-3 max-w-xs text-xs leading-relaxed text-slate-500">{t.home.footerTagline}</p>
