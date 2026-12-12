@@ -72,6 +72,10 @@ developer.paypal.com.
   Medistan is emailed to compare it and decide.
 - There is no webhook: a held payment is picked up by "Check with PayPal" or
   by marking the order paid, not by itself.
+- Medistan's PayPal account is Korean, and PayPal does not let a buyer in
+  South Korea pay a Korean account: those buyers are refused at PayPal and
+  need the payment instructions instead. To test in the sandbox, use a
+  personal sandbox account made for another country.
 
 An order is a snapshot — product names, sizes, prices and the address are
 copied in when it is placed. Prices come from the database at that moment,
