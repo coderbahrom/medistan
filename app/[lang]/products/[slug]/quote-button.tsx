@@ -56,11 +56,12 @@ export function ProductQuoteButton({
         rel="noopener noreferrer"
         className={cn(
           buttonVariants({ size: "lg" }),
-          "h-12 rounded-full bg-slate-900 px-6 text-[15px] text-white hover:bg-slate-800",
+          // Long labels (German, Russian, French) wrap instead of pushing the page wider than a phone.
+          "h-auto min-h-12 max-w-full py-2.5 text-center whitespace-normal rounded-full bg-slate-900 px-6 text-[15px] text-white hover:bg-slate-800",
           className
         )}
       >
-        <MessageCircle className="me-2 h-4 w-4" />
+        <MessageCircle className="me-2 h-4 w-4 shrink-0" />
         {label}
         {className?.includes("bg-white") && <ArrowRight className="rtl:rotate-180 ms-2 h-4 w-4" />}
       </a>

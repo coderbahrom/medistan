@@ -4,7 +4,7 @@ import { Navbar } from "@/components/navbar";
 import { getNavMenu } from "@/lib/nav-menu";
 import { CategoryView } from "@/components/category-view";
 import { withCounts, type FilterGroup } from "@/lib/product-filters";
-import { fill } from "@/lib/catalog";
+import { fillCount } from "@/lib/catalog";
 import { getProducts } from "@/lib/catalogue";
 import { waMsg } from "@/lib/whatsapp";
 import { getDictionary, hasLocale, locales } from "../../dictionaries";
@@ -155,7 +155,7 @@ export default async function MembranePage({
       <section className="border-b border-slate-200/80 bg-linear-to-b from-slate-50/60 to-white py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-slate-500">
-            — {fill(dict.filters.productCount, { count: products.length })}
+            — {fillCount(lang, dict.filters.productCount, products.length)}
           </div>
           <h1 className="font-serif text-4xl font-normal leading-tight tracking-tight text-slate-900 lg:text-5xl">
             {dict.nav.membranes}

@@ -31,7 +31,12 @@ export const CARRIERS = {
   dhl: { name: "DHL Express", url: (n: string) => `https://www.dhl.com/global-en/home/tracking.html?tracking-id=${n}` },
   fedex: { name: "FedEx", url: (n: string) => `https://www.fedex.com/fedextrack/?trknbr=${n}` },
   ups: { name: "UPS", url: (n: string) => `https://www.ups.com/track?tracknum=${n}` },
-  ems: { name: "EMS (Korea Post)", url: (n: string) => `https://service.epost.go.kr/trace.RetrieveEmsRigiTraceList.comm?POST_CODE=${n}` },
+  // Korea Post's English tracking page; its usual tracking page is Korean only.
+  ems: {
+    name: "EMS (Korea Post)",
+    url: (n: string) =>
+      `https://trace.epost.go.kr/xtts/servlet/kpl.tts.common.svl.SttSVL?ems_gubun=E&POST_CODE=${n}&mgbn=trace&traceselect=2&target_command=kpl.tts.tt.epost.cmd.RetrieveEmsTraceEngCmd&JspURI=/xtts/tt/epost/ems/EmsSearchResultEng.jsp`,
+  },
   other: { name: "Other", url: null },
 } as const;
 export type CarrierCode = keyof typeof CARRIERS;

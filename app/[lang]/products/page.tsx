@@ -9,7 +9,7 @@ import { getNavMenu } from "@/lib/nav-menu";
 import { waMsg } from "@/lib/whatsapp";
 import { isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
 import type { Product } from "@/data/products";
-import { fill } from "@/lib/catalog";
+import { fill, fillCount } from "@/lib/catalog";
 import { getProducts } from "@/lib/catalogue";
 import type { Dictionary } from "../dictionaries";
 import { getDictionary, hasLocale, locales } from "../dictionaries";
@@ -134,7 +134,7 @@ export default async function ProductsPage({
               className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-8 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/60"
             >
               <div className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                {fill(dict.filters.productCount, { count: boneGrafts.length })}
+                {fillCount(lang, dict.filters.productCount, boneGrafts.length)}
               </div>
               <h2 className="font-serif text-3xl font-normal tracking-tight text-slate-900 lg:text-4xl">
                 {t.boneGraftTitle1}
@@ -160,7 +160,7 @@ export default async function ProductsPage({
               className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-8 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/60"
             >
               <div className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                {fill(dict.filters.productCount, { count: membranes.length })}
+                {fillCount(lang, dict.filters.productCount, membranes.length)}
               </div>
               <h2 className="font-serif text-3xl font-normal tracking-tight text-slate-900 lg:text-4xl">
                 {t.barrierTitle1}
@@ -267,10 +267,10 @@ export default async function ProductsPage({
             rel="noopener noreferrer"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "mt-8 inline-flex h-12 rounded-full bg-white px-7 text-[15px] text-slate-900 hover:bg-slate-100"
+              "mt-8 inline-flex h-auto min-h-12 max-w-full py-2.5 text-center whitespace-normal rounded-full bg-white px-5 sm:px-7 text-[15px] text-slate-900 hover:bg-slate-100"
             )}
           >
-            <MessageCircle className="me-2 h-4 w-4" />
+            <MessageCircle className="me-2 h-4 w-4 shrink-0" />
             {tc.chatWhatsApp}
           </a>
         </div>

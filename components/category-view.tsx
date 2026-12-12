@@ -16,7 +16,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
 import { matchProduct, type FilterGroup } from "@/lib/product-filters";
-import { fill } from "@/lib/catalog";
+import { fill, fillCount } from "@/lib/catalog";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 
 // ---------------------------------------------------------------------------
@@ -260,7 +260,7 @@ export function CategoryView({
       {/* Mobile filter trigger */}
       <div className="mb-4 flex items-center justify-between lg:hidden">
         <p className="text-sm text-slate-600">
-          {fill(t.productCount, { count: filtered.length })}
+          {fillCount(lang, t.productCount, filtered.length)}
         </p>
         <button
           type="button"
@@ -312,7 +312,7 @@ export function CategoryView({
                   "w-full rounded-full bg-slate-900 text-white"
                 )}
               >
-                {fill(t.showResults, { count: filtered.length })}
+                {fillCount(lang, t.showResults, filtered.length)}
               </button>
             </div>
           </div>
@@ -493,7 +493,7 @@ export function CategoryView({
           )}
 
           {/* Bottom CTA */}
-          <div className="mt-16 rounded-2xl bg-slate-950 p-8 text-center text-white">
+          <div className="mt-16 rounded-2xl bg-slate-950 px-5 py-8 text-center text-white sm:px-8">
             <h2 className="font-serif text-2xl font-normal">{t.ctaTitle}</h2>
             <p className="mt-2 text-sm text-slate-400">{t.ctaSubtitle}</p>
             <a
@@ -502,10 +502,10 @@ export function CategoryView({
               rel="noopener noreferrer"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "mt-6 inline-flex h-12 rounded-full bg-white px-7 text-[15px] text-slate-900 hover:bg-slate-100"
+                "mt-6 inline-flex h-auto min-h-12 max-w-full py-2.5 text-center whitespace-normal rounded-full bg-white px-5 sm:px-7 text-[15px] text-slate-900 hover:bg-slate-100"
               )}
             >
-              <MessageCircle className="me-2 h-4 w-4" />
+              <MessageCircle className="me-2 h-4 w-4 shrink-0" />
               {t.ctaButton}
             </a>
           </div>
