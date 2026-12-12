@@ -48,9 +48,30 @@ places the order. No payment is taken: the order starts as `pending`.
 An admin then sets the shipping cost and moves the order to `confirmed`. That
 emails the buyer the total and the payment instructions from the admin
 Settings page, and shows both on the buyer's order page until the order is
-marked `paid`. There is no online payment: the money arrives however the
-instructions say, and an admin marks the order paid by hand. After that it is
-`shipped` (with a tracking number) and `delivered`.
+marked `paid`. Without PayPal the money arrives however the instructions
+say, and an admin marks the order paid by hand. After that it is `shipped`
+(with a tracking number) and `delivered`.
+
+### PayPal (optional)
+
+With `PAYPAL_CLIENT_ID` and `PAYPAL_CLIENT_SECRET` set, a confirmed order
+shows the buyer a "Pay with PayPal" button for its total. The buyer approves
+the payment at PayPal and comes back; the money is taken on the server and
+the order is marked `paid` by itself, with an email to the buyer and one to
+Medistan. Any payment instructions stay under the button as another way to
+pay. `PAYPAL_ENV` is `sandbox` (test money, the default) or `live`, and the
+keys must belong to that mode. They come from a REST app at
+developer.paypal.com.
+
+- The amount is always the order's total in the database. If the total
+  changes while the buyer is at PayPal, nothing is taken and they start again.
+- A payment PayPal holds (a review, a slow bank payment) leaves the order
+  awaiting payment: the buyer is told not to pay again, Medistan is emailed,
+  and the admin order page has "Check with PayPal".
+- A payment that does not match the order is never marked paid by itself;
+  Medistan is emailed to compare it and decide.
+- There is no webhook: a held payment is picked up by "Check with PayPal" or
+  by marking the order paid, not by itself.
 
 An order is a snapshot — product names, sizes, prices and the address are
 copied in when it is placed. Prices come from the database at that moment,
@@ -100,7 +121,8 @@ signed-in account).
   that access; nobody can remove their own.
 - **Settings** — the payment instructions a buyer receives when an order is
   confirmed. Empty until someone fills them in; the buyer is then told the
-  details will follow by email.
+  details will follow by email. Also says whether PayPal is on, and in which
+  mode.
 
 There is no admin sign-up. The first admin is made from the command line:
 register the account normally, then promote it. After that, further admins

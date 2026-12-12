@@ -274,6 +274,15 @@ export const orders = pgTable(
     /** Language the buyer ordered in — emails about the order use it. */
     locale: text("locale").notNull().default("en"),
 
+    /** When the order was first marked paid, by PayPal or by an admin. */
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+    /** The PayPal checkout last started for this order, and the total it was started for. */
+    paypalOrderId: text("paypal_order_id"),
+    paypalAmountCents: bigint("paypal_amount_cents", { mode: "number" }),
+    /** PayPal's id for the money taken, and how far it has got: COMPLETED, PENDING or REVIEW. */
+    paypalCaptureId: text("paypal_capture_id"),
+    paypalCaptureStatus: text("paypal_capture_status"),
+
     carrier: text("carrier"),
     trackingNumber: text("tracking_number"),
     shippedAt: timestamp("shipped_at", { withTimezone: true }),

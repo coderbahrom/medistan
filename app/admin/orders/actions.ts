@@ -8,6 +8,8 @@ import { orders } from "@/db/schema";
 import { requireAdmin } from "@/lib/admin";
 import { notifyOrderStatus } from "@/lib/order-emails";
 import { isCarrier, isOrderStatus } from "@/lib/order-shared";
+import { paypalEnabled } from "@/lib/paypal";
+import { settlePaypalPayment } from "@/lib/paypal-payments";
 import { parsePriceToCents } from "@/lib/variants";
 
 export type UpdateOrderState =
@@ -53,7 +55,7 @@ export async function updateOrder(
 
   const db = getDb();
   const [current] = await db
-    .select({ status: orders.status, shippedAt: orders.shippedAt, deliveredAt: orders.deliveredAt })
+    .select({ status: orders.status, paidAt: orders.paidAt, shippedAt: orders.shippedAt, deliveredAt: orders.deliveredAt })
     .from(orders)
     .where(eq(orders.id, orderId));
   if (!current) return fail("Order not found.");
@@ -67,6 +69,7 @@ export async function updateOrder(
       carrier: carrier || null,
       trackingNumber: trackingNumber || null,
       // Stamped the first time the order reaches each stage, and kept after.
+      paidAt: current.paidAt ?? (status === "paid" || status === "shipped" || status === "delivered" ? now : null),
       shippedAt: current.shippedAt ?? (status === "shipped" || status === "delivered" ? now : null),
       deliveredAt: current.deliveredAt ?? (status === "delivered" ? now : null),
     })
@@ -78,4 +81,14 @@ export async function updateOrder(
   revalidatePath("/admin/orders");
   revalidatePath(`/admin/orders/${orderId}`);
   return { status: "saved", at: Date.now() };
+}
+
+/** Asks PayPal where a held payment stands, and marks the order paid if it has completed. */
+export async function checkPaypalPayment(formData: FormData): Promise<void> {
+  await requireAdmin();
+  const orderId = String(formData.get("orderId") ?? "");
+  if (!orderId || !paypalEnabled()) return;
+  await settlePaypalPayment(orderId);
+  revalidatePath("/admin/orders");
+  revalidatePath(`/admin/orders/${orderId}`);
 }
