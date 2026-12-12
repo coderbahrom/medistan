@@ -149,6 +149,9 @@
     h2,
     h3 {
       hyphens: auto;
+      /* Only words too long to stand on a line of their own: a word of
+         ordinary length moves to the next line whole. */
+      hyphenate-limit-chars: 14 5 5;
     }
   }
 
