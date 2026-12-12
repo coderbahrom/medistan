@@ -139,6 +139,4 @@ export function renderEmail(content: EmailContent): { html: string; text: string
 }
 
 /** Public origin of the site, for links in emails. */
-export function siteOrigin(): string {
-  return (process.env.BETTER_AUTH_URL ?? "https://medistan.co.kr").replace(/\/$/, "");
-}
+export { siteOrigin } from "@/lib/hosts";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { setAdminRole } from "@/app/admin/customers/actions";
+import { setAdminRole } from "@/app/admin/(panel)/customers/actions";
 
 /**
  * "Make admin" / "Remove admin" for one account, with a second click to

@@ -1,5 +1,6 @@
-# Caddy obtains and renews the TLS certificate for SITE_DOMAIN automatically.
-{$SITE_DOMAIN} {
+# Caddy obtains and renews the TLS certificates automatically.
+
+(common) {
 	encode zstd gzip
 
 	header {
@@ -9,6 +10,19 @@
 		Referrer-Policy "strict-origin-when-cross-origin"
 		-Server
 	}
+}
 
+# The store.
+{$SITE_DOMAIN} {
+	import common
+	reverse_proxy app:3000
+}
+
+# The admin section, on a host of its own (see lib/hosts.ts). Until
+# ADMIN_DOMAIN is set this is a name nobody can reach from outside.
+{$ADMIN_DOMAIN:admin.localhost} {
+	import common
+	# Never in a search engine, whatever links to it.
+	header X-Robots-Tag "noindex, nofollow"
 	reverse_proxy app:3000
 }

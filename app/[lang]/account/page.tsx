@@ -9,6 +9,7 @@ import { OrderList } from "@/components/store/order-list";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { getSessionUser } from "@/lib/auth";
 import { fill } from "@/lib/catalog";
+import { adminUrl } from "@/lib/hosts";
 import { listCountries } from "@/lib/countries";
 import { getOrdersForUser } from "@/lib/orders";
 import { getClinicProfile } from "@/lib/profile";
@@ -50,9 +51,9 @@ export default async function AccountPage({
             </div>
             <div className="flex items-center gap-3">
               {user.role === "admin" && (
-                <Link href="/admin" className="text-xs font-medium text-slate-900 underline-offset-4 hover:underline">
+                <a href={adminUrl("/admin")} className="text-xs font-medium text-slate-900 underline-offset-4 hover:underline">
                   Admin
-                </Link>
+                </a>
               )}
               <SignOutButton lang={lang} label={t.signOut} />
             </div>

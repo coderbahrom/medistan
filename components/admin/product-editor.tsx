@@ -2,7 +2,7 @@
 
 import { useActionState, useRef, useState, useTransition } from "react";
 import Link from "next/link";
-import { deleteProduct, saveProduct, type SaveProductState } from "@/app/admin/products/actions";
+import { deleteProduct, saveProduct, type SaveProductState } from "@/app/admin/(panel)/products/actions";
 import type { EditorOptions } from "@/lib/admin-products";
 import { specKeysOf } from "@/data/products";
 import {
