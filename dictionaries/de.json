@@ -539,7 +539,9 @@
     "continueWithGoogle": "Weiter mit Google",
     "errGoogle": "Die Anmeldung mit Google wurde nicht abgeschlossen. Bitte versuchen Sie es erneut.",
     "errGoogleExistingAccount": "Für diese E-Mail-Adresse gibt es bereits ein Konto mit Passwort. Melden Sie sich unten mit E-Mail und Passwort an.",
-    "or": "oder"
+    "or": "oder",
+    "privacyNote": "So gehen wir mit Ihren Daten um:",
+    "privacyLink": "Datenschutzerklärung"
   },
   "store": {
     "cart": "Warenkorb",
@@ -651,5 +653,151 @@
     "accept": "Akzeptieren",
     "decline": "Ablehnen",
     "settings": "Cookie-Einstellungen"
+  },
+  "privacy": {
+    "linkLabel": "Datenschutzerklärung",
+    "title": "Datenschutzerklärung",
+    "metaDescription": "Welche personenbezogenen Daten Medistan auf dieser Website erhebt, wozu, und welche Rechte Sie haben.",
+    "updated": "Zuletzt aktualisiert: {date}",
+    "intro": [
+      "Diese Seite erklärt, welche personenbezogenen Daten Medistan erhebt, wenn Sie diese Website nutzen, wozu, und was Sie tun können.",
+      "Wir erheben nur, was wir für den Betrieb des Shops und die Lieferung Ihrer Bestellungen brauchen. Wir verkaufen keine personenbezogenen Daten und zeigen keine Werbung."
+    ],
+    "sections": {
+      "who": {
+        "heading": "Wer wir sind",
+        "paragraphs": [
+          "Medistan ist ein Anbieter von dentalen Knochenersatzmaterialien und Barrieremembranen mit Sitz in Seoul, Republik Korea. Medistan entscheidet, wie die hier beschriebenen personenbezogenen Daten verwendet werden."
+        ]
+      },
+      "account": {
+        "heading": "Wenn Sie ein Konto anlegen",
+        "paragraphs": [
+          "Zum Bestellen brauchen Sie ein Konto. Wir fragen nach:"
+        ],
+        "items": [
+          "Ihrem Namen und Ihrer E-Mail-Adresse",
+          "einem Passwort – wir speichern es nur verschlüsselt (als Hash) und können es nicht lesen",
+          "Name, Land und Telefonnummer Ihrer Praxis",
+          "Ihrer Berufszulassungsnummer, wenn Sie sie angeben möchten",
+          "Ihrer Bestätigung, dass Sie zugelassene zahnmedizinische Fachkraft sind"
+        ],
+        "after": [
+          "Wenn Sie sich mit Google anmelden, teilt Google uns Ihren Namen, Ihre E-Mail-Adresse und Ihr Profilbild mit. Wir sehen Ihr Google-Passwort nicht und erhalten keinen Zugriff auf Ihre E-Mails, Kontakte oder Dateien.",
+          "Bei der Anmeldung speichern wir die IP-Adresse und den Browser der jeweiligen Sitzung, um Konten zu schützen."
+        ]
+      },
+      "orders": {
+        "heading": "Wenn Sie bestellen",
+        "paragraphs": [
+          "Zu jeder Bestellung speichern wir:"
+        ],
+        "items": [
+          "Name des Empfängers, Praxis, Telefonnummer und Lieferadresse",
+          "Produkte, Größen, Mengen und Preise",
+          "Anmerkungen, die Sie zur Bestellung hinzufügen",
+          "Versanddienst und Sendungsnummer, sobald die Bestellung verschickt ist"
+        ],
+        "after": [
+          "Wir nutzen diese Angaben, um Ihre Bestellung vorzubereiten, zu versenden und abzurechnen und um Ihre Fragen dazu zu beantworten.",
+          "Produkte in Ihrem Warenkorb werden mit Ihrem Konto gespeichert, damit der Warenkorb bei Ihrem nächsten Besuch noch da ist."
+        ]
+      },
+      "payments": {
+        "heading": "Zahlung",
+        "paragraphs": [
+          "Wenn Sie mit PayPal zahlen, geben Sie Ihre Zahlungsdaten auf den Seiten von PayPal ein. Wir sehen und speichern Ihre Karten- oder Bankdaten nie. PayPal teilt uns mit, dass die Zahlung erfolgt ist, sowie den Betrag und eine Transaktionsnummer, die wir bei der Bestellung speichern.",
+          "Wenn Sie per Banküberweisung zahlen, sehen wir, was Ihre Bank der Überweisung beifügt, zum Beispiel den Namen des Absenders."
+        ]
+      },
+      "emails": {
+        "heading": "E-Mails von uns",
+        "paragraphs": [
+          "Wir schreiben Ihnen zu Ihrem Konto und Ihren Bestellungen: zum Zurücksetzen des Passworts, wenn Sie es anfordern, und zum Stand Ihrer Bestellungen. Werbe-E-Mails versenden wir nicht."
+        ]
+      },
+      "analytics": {
+        "heading": "Statistik",
+        "paragraphs": [
+          "Wir nutzen Google Analytics, um zu sehen, wie die Website genutzt wird: welche Seiten besucht werden, aus welcher Region Besucher ungefähr kommen und ob die WhatsApp-Schaltflächen genutzt werden. Wer Sie sind, erfahren wir dadurch nicht.",
+          "Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz werden Analyse-Cookies nur gesetzt, wenn Sie im Cookie-Banner zustimmen. Ihre Entscheidung können Sie jederzeit über „{settings}“ unten auf der Startseite ändern. Werbe-Cookies verwenden wir nicht."
+        ]
+      },
+      "browser": {
+        "heading": "Cookies und Browser-Speicher",
+        "paragraphs": [
+          "Neben der Statistik speichert die Website einige Dinge in Ihrem Browser, damit sie funktioniert:"
+        ],
+        "items": {
+          "session": "ein Anmelde-Cookie, das Sie angemeldet hält",
+          "cart": "den Inhalt Ihres Warenkorbs, bevor Sie sich anmelden",
+          "consent": "Ihre Cookie-Entscheidung"
+        },
+        "after": [
+          "Sie sind für den Betrieb der Website nötig und dienen nicht dazu, Sie zu verfolgen."
+        ]
+      },
+      "sharing": {
+        "heading": "An wen wir Daten weitergeben",
+        "paragraphs": [
+          "Wir geben personenbezogene Daten nur an Unternehmen weiter, die uns bei der Erbringung der Leistung helfen, und nur das, was jedes von ihnen braucht:"
+        ],
+        "items": {
+          "payment": "PayPal, um Ihre Zahlung abzuwickeln",
+          "couriers": "den Versanddienst, der Ihre Bestellung zustellt (zum Beispiel DHL, FedEx, UPS oder EMS), und, wenn die Sendung es erfordert, die Zollbehörden: Sie erhalten Name, Adresse und Telefonnummer des Empfängers",
+          "email": "Resend, den Dienst, der unsere E-Mails zustellt",
+          "signin": "Google, wenn Sie sich mit Google anmelden",
+          "analytics": "Google Analytics, für die oben beschriebene Besuchsstatistik",
+          "hosting": "unseren Hosting-Anbieter, der die Server der Website betreibt"
+        },
+        "after": [
+          "Wir verkaufen keine personenbezogenen Daten und geben sie nicht zu Werbezwecken weiter. Wir können Daten offenlegen, wenn das Gesetz es verlangt."
+        ]
+      },
+      "location": {
+        "heading": "Wo Ihre Daten gespeichert sind",
+        "paragraphs": [
+          "Konto- und Bestelldaten werden auf Servern in Deutschland, in der Europäischen Union, gespeichert. Mitarbeitende von Medistan greifen aus der Republik Korea darauf zu, um Bestellungen zu bearbeiten. Einige der oben genannten Unternehmen, etwa PayPal, Google und Resend, verarbeiten Daten in anderen Ländern, auch in den USA."
+        ]
+      },
+      "retention": {
+        "heading": "Wie lange wir Daten aufbewahren",
+        "paragraphs": [
+          "Ihre Kontodaten bewahren wir auf, solange Sie ein Konto haben. Bestellunterlagen bewahren wir so lange auf, wie das Gesetz die Aufbewahrung von Geschäfts- und Steuerunterlagen verlangt. Anmeldesitzungen laufen von selbst ab.",
+          "Sie können uns jederzeit bitten, Ihr Konto zu löschen. Wir löschen es zusammen mit den Daten, die wir nicht aufbewahren müssen."
+        ]
+      },
+      "basis": {
+        "heading": "Auf welcher Grundlage wir Ihre Daten nutzen",
+        "store": "Konto- und Bestelldaten nutzen wir, um den Vertrag mit Ihnen zu erfüllen. Bestellunterlagen bewahren wir auf, weil das Gesetz es verlangt, und Anmeldungen protokollieren wir, weil wir ein berechtigtes Interesse am Schutz der Konten haben.",
+        "analytics": "Analyse-Cookies verwenden wir nur mit Ihrer Einwilligung, wo das Gesetz sie verlangt."
+      },
+      "rights": {
+        "heading": "Ihre Möglichkeiten und Rechte",
+        "paragraphs": [
+          "Sie können von uns eine Kopie der Daten verlangen, die wir über Sie gespeichert haben, deren Berichtigung oder Löschung verlangen oder der Nutzung widersprechen. Schreiben Sie uns an die unten stehende Adresse; wir antworten innerhalb von 30 Tagen.",
+          "Wenn Sie sich im Europäischen Wirtschaftsraum, im Vereinigten Königreich oder in der Schweiz befinden, haben Sie außerdem das Recht, sich bei Ihrer Datenschutzbehörde zu beschweren."
+        ],
+        "account": "Die Angaben zu Ihrer Praxis können Sie jederzeit auf Ihrer Kontoseite einsehen und korrigieren."
+      },
+      "professionals": {
+        "heading": "Für wen diese Website ist",
+        "paragraphs": [
+          "Diese Website richtet sich an zahnmedizinische Fachkräfte und ihre Praxen. Sie ist nicht für Kinder bestimmt, und wir erheben wissentlich keine Daten von Kindern."
+        ]
+      },
+      "changes": {
+        "heading": "Änderungen dieser Erklärung",
+        "paragraphs": [
+          "Wenn wir ändern, wie wir mit personenbezogenen Daten umgehen, aktualisieren wir diese Seite und das Datum oben."
+        ]
+      },
+      "contact": {
+        "heading": "Kontakt",
+        "paragraphs": [
+          "Bei Fragen zu dieser Erklärung oder zu Ihren personenbezogenen Daten schreiben Sie an:"
+        ]
+      }
+    }
   }
 }

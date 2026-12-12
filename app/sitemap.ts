@@ -10,6 +10,7 @@ const STATIC_PATHS: { path: string; priority: number }[] = [
   { path: "/products/bone-graft-material", priority: 0.8 },
   { path: "/products/membrane", priority: 0.8 },
   { path: "/contact", priority: 0.6 },
+  { path: "/privacy", priority: 0.3 },
 ];
 
 /** hreflang map for one path: every locale plus x-default (English). */

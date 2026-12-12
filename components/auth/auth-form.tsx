@@ -30,6 +30,8 @@ export interface AuthFormCopy extends ClinicFieldsCopy, GoogleButtonCopy {
   errPasswordShort: string;
   errInvalidEmail: string;
   forgotPassword: string;
+  privacyNote: string;
+  privacyLink: string;
 }
 
 /** Maps the auth API's error codes onto translated messages. */
@@ -154,6 +156,15 @@ export function AuthForm({
       >
         {busy ? t.working : mode === "register" ? t.createAccount : t.signIn}
       </button>
+
+      {mode === "register" && (
+        <p className="text-center text-xs text-slate-500">
+          {t.privacyNote}{" "}
+          <Link href={`/${lang}/privacy`} className="font-medium text-slate-900 underline-offset-4 hover:underline">
+            {t.privacyLink}
+          </Link>
+        </p>
+      )}
 
       <p className="text-center text-xs text-slate-500">
         {mode === "register" ? t.haveAccount : t.noAccount}{" "}

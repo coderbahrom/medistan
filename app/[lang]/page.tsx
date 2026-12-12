@@ -706,10 +706,13 @@ function Footer({ lang, t, products }: { lang: string; t: Dictionary; products: 
           </div>
         </div>
 
-        {/* Both items stay at the start of the row: its far end sits under the
+        {/* The items stay at the start of the row: its far end sits under the
             floating WhatsApp button. */}
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-100 pt-6">
           <p className="text-xs text-slate-500">{t.home.copyright}</p>
+          <Link href={`/${lang}/privacy`} className="text-xs text-slate-500 underline-offset-4 hover:text-slate-900 hover:underline">
+            {t.privacy.linkLabel}
+          </Link>
           <ConsentSettingsLink label={t.consent.settings} className="text-xs text-slate-500 underline-offset-4 hover:text-slate-900 hover:underline" />
         </div>
       </div>

@@ -114,7 +114,7 @@ export default async function LangLayout({
         {/* Each page receives `lang` via params and loads its own dictionary. */}
         {children}
         <WhatsAppTracking />
-        <ConsentBanner t={dict.consent} />
+        <ConsentBanner t={dict.consent} privacy={{ href: `/${lang}/privacy`, label: dict.privacy.linkLabel }} />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
           strategy="afterInteractive"

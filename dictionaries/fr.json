@@ -539,7 +539,9 @@
     "continueWithGoogle": "Continuer avec Google",
     "errGoogle": "La connexion avec Google n'a pas abouti. Veuillez réessayer.",
     "errGoogleExistingAccount": "Un compte avec mot de passe existe déjà pour cette adresse. Connectez-vous ci-dessous avec votre e-mail et votre mot de passe.",
-    "or": "ou"
+    "or": "ou",
+    "privacyNote": "Comment nous traitons vos informations :",
+    "privacyLink": "Politique de confidentialité"
   },
   "store": {
     "cart": "Panier",
@@ -651,5 +653,151 @@
     "accept": "Accepter",
     "decline": "Refuser",
     "settings": "Paramètres des cookies"
+  },
+  "privacy": {
+    "linkLabel": "Politique de confidentialité",
+    "title": "Politique de confidentialité",
+    "metaDescription": "Quelles informations personnelles Medistan collecte sur ce site, pourquoi, et quels sont vos droits.",
+    "updated": "Dernière mise à jour : {date}",
+    "intro": [
+      "Cette page explique quelles informations personnelles Medistan collecte lorsque vous utilisez ce site, pourquoi, et ce que vous pouvez faire.",
+      "Nous ne collectons que ce qui est nécessaire pour faire fonctionner la boutique et livrer vos commandes. Nous ne vendons pas d'informations personnelles et nous n'affichons aucune publicité."
+    ],
+    "sections": {
+      "who": {
+        "heading": "Qui nous sommes",
+        "paragraphs": [
+          "Medistan est un fournisseur de greffons osseux dentaires et de membranes barrières établi à Séoul, en République de Corée. Medistan décide de la manière dont les informations personnelles décrites ici sont utilisées."
+        ]
+      },
+      "account": {
+        "heading": "Lorsque vous créez un compte",
+        "paragraphs": [
+          "Pour commander, vous avez besoin d'un compte. Nous vous demandons :"
+        ],
+        "items": [
+          "votre nom et votre adresse e-mail",
+          "un mot de passe — nous ne le conservons que sous forme chiffrée (hachée) et ne pouvons pas le lire",
+          "le nom, le pays et le numéro de téléphone de votre cabinet",
+          "votre numéro de licence professionnelle, si vous choisissez de l'indiquer",
+          "votre confirmation que vous êtes un professionnel dentaire autorisé"
+        ],
+        "after": [
+          "Si vous vous connectez avec Google, Google nous communique votre nom, votre adresse e-mail et votre photo de profil. Nous ne voyons pas votre mot de passe Google et nous n'avons pas accès à vos e-mails, contacts ou fichiers.",
+          "Lorsque vous vous connectez, nous enregistrons l'adresse IP et le navigateur utilisés pour cette session, afin de protéger les comptes."
+        ]
+      },
+      "orders": {
+        "heading": "Lorsque vous passez une commande",
+        "paragraphs": [
+          "Pour chaque commande, nous conservons :"
+        ],
+        "items": [
+          "le nom du destinataire, le cabinet, le numéro de téléphone et l'adresse de livraison",
+          "les produits, tailles, quantités et prix",
+          "toute remarque que vous ajoutez à la commande",
+          "le transporteur et le numéro de suivi une fois le colis expédié"
+        ],
+        "after": [
+          "Nous utilisons ces informations pour préparer, expédier et facturer votre commande et pour répondre à vos questions à son sujet.",
+          "Les produits que vous placez dans votre panier sont enregistrés avec votre compte, afin que vous les retrouviez à votre retour."
+        ]
+      },
+      "payments": {
+        "heading": "Paiement",
+        "paragraphs": [
+          "Si vous payez avec PayPal, vous saisissez vos informations de paiement sur les pages de PayPal. Nous ne voyons ni ne conservons jamais vos données de carte ou de compte bancaire. PayPal nous indique que le paiement a été effectué, son montant et une référence de transaction, que nous conservons avec la commande.",
+          "Si vous payez par virement bancaire, nous voyons ce que votre banque joint au virement, par exemple le nom de l'émetteur."
+        ]
+      },
+      "emails": {
+        "heading": "E-mails que nous envoyons",
+        "paragraphs": [
+          "Nous vous écrivons au sujet de votre compte et de vos commandes : une réinitialisation de mot de passe lorsque vous la demandez, et des messages sur l'avancement de vos commandes. Nous n'envoyons pas d'e-mails publicitaires."
+        ]
+      },
+      "analytics": {
+        "heading": "Mesure d'audience",
+        "paragraphs": [
+          "Nous utilisons Google Analytics pour comprendre comment le site est utilisé : quelles pages sont consultées, d'où viennent approximativement les visiteurs et si les boutons WhatsApp sont utilisés. Cela ne nous dit pas qui vous êtes.",
+          "Dans l'Espace économique européen, au Royaume-Uni et en Suisse, les cookies de mesure d'audience ne sont déposés que si vous les acceptez dans le bandeau cookies. Vous pouvez modifier votre choix à tout moment grâce au lien « {settings} » en bas de la page d'accueil. Nous n'utilisons aucun cookie publicitaire."
+        ]
+      },
+      "browser": {
+        "heading": "Cookies et stockage du navigateur",
+        "paragraphs": [
+          "En dehors de la mesure d'audience, le site conserve quelques éléments dans votre navigateur pour pouvoir fonctionner :"
+        ],
+        "items": {
+          "session": "un cookie de connexion, qui vous maintient connecté",
+          "cart": "le contenu de votre panier avant que vous ne vous connectiez",
+          "consent": "votre choix concernant les cookies"
+        },
+        "after": [
+          "Ils sont nécessaires au fonctionnement du site et ne servent pas à vous suivre."
+        ]
+      },
+      "sharing": {
+        "heading": "Avec qui nous partageons vos informations",
+        "paragraphs": [
+          "Nous ne partageons des informations personnelles qu'avec les sociétés qui nous aident à fournir le service, et uniquement ce dont chacune a besoin :"
+        ],
+        "items": {
+          "payment": "PayPal, pour encaisser votre paiement",
+          "couriers": "le transporteur qui livre votre commande (par exemple DHL, FedEx, UPS ou EMS) et, lorsque l'envoi l'exige, les autorités douanières : ils reçoivent le nom, l'adresse et le numéro de téléphone du destinataire",
+          "email": "Resend, le service qui achemine nos e-mails",
+          "signin": "Google, si vous choisissez de vous connecter avec Google",
+          "analytics": "Google Analytics, pour les statistiques de visite décrites ci-dessus",
+          "hosting": "notre hébergeur, qui exploite les serveurs du site"
+        },
+        "after": [
+          "Nous ne vendons pas d'informations personnelles et nous ne les partageons pas à des fins publicitaires. Nous pouvons en communiquer si la loi l'exige."
+        ]
+      },
+      "location": {
+        "heading": "Où vos informations sont conservées",
+        "paragraphs": [
+          "Les informations de compte et de commande sont stockées sur des serveurs situés en Allemagne, dans l'Union européenne. Le personnel de Medistan y accède depuis la République de Corée pour traiter les commandes. Certaines des sociétés citées ci-dessus, comme PayPal, Google et Resend, traitent des informations dans d'autres pays, notamment aux États-Unis."
+        ]
+      },
+      "retention": {
+        "heading": "Combien de temps nous les conservons",
+        "paragraphs": [
+          "Nous conservons les informations de votre compte tant que vous avez un compte. Les commandes sont conservées aussi longtemps que la loi nous impose de garder les documents commerciaux et fiscaux. Les sessions de connexion expirent d'elles-mêmes.",
+          "Vous pouvez nous demander de supprimer votre compte à tout moment. Nous le supprimerons avec les informations que nous ne sommes pas tenus de conserver."
+        ]
+      },
+      "basis": {
+        "heading": "Sur quelle base nous utilisons vos informations",
+        "store": "Nous utilisons les informations de compte et de commande pour exécuter le contrat conclu avec vous. Nous conservons les commandes parce que la loi l'exige, et nous enregistrons les connexions parce que nous avons un intérêt légitime à protéger les comptes.",
+        "analytics": "Nous n'utilisons les cookies de mesure d'audience qu'avec votre consentement lorsque la loi l'exige."
+      },
+      "rights": {
+        "heading": "Vos choix et vos droits",
+        "paragraphs": [
+          "Vous pouvez nous demander une copie des informations que nous détenons à votre sujet, nous demander de les corriger ou de les supprimer, ou vous opposer à l'usage que nous en faisons. Écrivez-nous à l'adresse ci-dessous ; nous répondrons dans un délai de 30 jours.",
+          "Si vous vous trouvez dans l'Espace économique européen, au Royaume-Uni ou en Suisse, vous avez également le droit d'introduire une réclamation auprès de l'autorité de protection des données de votre pays."
+        ],
+        "account": "Vous pouvez consulter et corriger les informations de votre cabinet à tout moment sur la page de votre compte."
+      },
+      "professionals": {
+        "heading": "À qui s'adresse ce site",
+        "paragraphs": [
+          "Ce site s'adresse aux professionnels dentaires et à leurs cabinets. Il n'est pas destiné aux enfants et nous ne collectons pas sciemment d'informations les concernant."
+        ]
+      },
+      "changes": {
+        "heading": "Modifications de cette politique",
+        "paragraphs": [
+          "Si nous modifions notre manière de traiter les informations personnelles, nous mettrons à jour cette page et la date indiquée en haut."
+        ]
+      },
+      "contact": {
+        "heading": "Contact",
+        "paragraphs": [
+          "Pour toute question sur cette politique ou sur vos informations personnelles, écrivez-nous :"
+        ]
+      }
+    }
   }
 }
