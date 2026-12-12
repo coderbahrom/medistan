@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import Link from "next/link";
 import "../globals.css";
 import { AdminNav } from "@/components/admin/admin-nav";
+import { BrandMark } from "@/components/brand-mark";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { requireAdmin } from "@/lib/admin";
 import { countPendingOrders } from "@/lib/orders";
@@ -27,9 +28,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <aside className="border-b border-slate-200 bg-white px-4 py-4 lg:min-h-screen lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-e lg:px-5 lg:py-6">
             <div className="mb-4 flex items-center justify-between lg:mb-8 lg:block">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-7 w-7 items-center justify-center rounded-sm bg-slate-900">
-                  <div className="h-3 w-3 rounded-[2px] bg-white" />
-                </div>
+                <BrandMark className="h-8 w-auto text-brand" />
                 <div className="leading-tight">
                   <div className="text-sm font-semibold tracking-tight">Medistan</div>
                   <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500">Admin</div>
