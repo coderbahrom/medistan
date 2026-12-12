@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { CheckCircle2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, Clock } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { getNavMenu } from "@/lib/nav-menu";
 import { OrderStatusBadge, statusLabel } from "@/components/store/order-status";
+import { PayButton } from "@/components/store/pay-button";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { getSessionUser } from "@/lib/auth";
 import { fill } from "@/lib/catalog";
 import { countryName } from "@/lib/countries";
 import { carrierName, formatOrderNumber, formatUsd, trackingUrl } from "@/lib/order-shared";
 import { getOrder } from "@/lib/orders";
+import { paypalEnabled } from "@/lib/paypal";
+import { isPaymentOutcome } from "@/lib/paypal-payments";
 import { getPaymentInstructions } from "@/lib/settings";
 import { getDictionary, hasLocale } from "../../../dictionaries";
+import { payWithPaypal } from "../actions";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -22,7 +26,7 @@ export default async function OrderPage({
   searchParams,
 }: {
   params: Promise<{ lang: string; id: string }>;
-  searchParams: Promise<{ placed?: string }>;
+  searchParams: Promise<{ placed?: string; payment?: string }>;
 }) {
   const { lang, id } = await params;
   if (!ACCOUNTS_ENABLED || !hasLocale(lang)) notFound();
@@ -36,11 +40,32 @@ export default async function OrderPage({
 
   const dict = await getDictionary(lang);
   const t = dict.orders;
-  const justPlaced = (await searchParams).placed === "1";
+  const query = await searchParams;
+  const justPlaced = query.placed === "1";
   const date = new Intl.DateTimeFormat(lang, { dateStyle: "medium" });
   const track = trackingUrl(order.carrier, order.trackingNumber);
   // Shown from the moment Medistan confirms the order until it is paid.
   const paymentInstructions = order.status === "confirmed" ? await getPaymentInstructions() : null;
+  const total = order.subtotalCents + (order.shippingCents ?? 0);
+  // PayPal has the money but has not released it, or a person has to look at
+  // it: the buyer is told, and not offered a second payment.
+  const paymentHeld = order.status === "confirmed" && order.paypalCaptureId !== null;
+  const canPayOnline = order.status === "confirmed" && order.shippingCents !== null && !paymentHeld && paypalEnabled();
+
+  // What the buyer is told on coming back from PayPal. The order itself decides
+  // where it can: a link saying "paid" shows nothing unless the order is paid.
+  const outcome = isPaymentOutcome(query.payment) ? query.payment : null;
+  const paidNow = outcome === "paid" && order.status === "paid";
+  const paymentProblem =
+    order.status !== "confirmed" || paymentHeld
+      ? null
+      : outcome === "failed"
+        ? t.paymentFailed
+        : outcome === "changed"
+          ? t.paymentChanged
+          : outcome === "unclear"
+            ? t.paymentUnclear
+            : null;
 
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
@@ -61,6 +86,25 @@ export default async function OrderPage({
             </div>
           )}
 
+          {paidNow && (
+            <div role="status" className="mt-6 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-900">
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
+              <p className="text-sm font-medium leading-relaxed">{t.paymentReceived}</p>
+            </div>
+          )}
+          {paymentHeld && (
+            <div role="status" className="mt-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-900">
+              <Clock className="mt-0.5 h-5 w-5 shrink-0" />
+              <p className="text-sm leading-relaxed">{t.paymentProcessing}</p>
+            </div>
+          )}
+          {paymentProblem && (
+            <div role="alert" className="mt-6 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-5 text-red-900">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+              <p className="text-sm leading-relaxed">{paymentProblem}</p>
+            </div>
+          )}
+
           <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
             <div>
               <h1 className="font-serif text-3xl font-normal tracking-tight text-slate-900 lg:text-4xl">
@@ -71,17 +115,28 @@ export default async function OrderPage({
             <OrderStatusBadge status={order.status} label={statusLabel(order.status, t)} />
           </div>
 
-          {paymentInstructions !== null && (
+          {paymentInstructions !== null && !paymentHeld && (
             <div className="mt-6 rounded-2xl border border-violet-200 bg-violet-50/60 p-5">
               <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-violet-800">{t.paymentTitle}</div>
               <div className="mt-2 flex items-baseline justify-between gap-4 text-sm">
                 <span className="text-slate-600">{dict.store.total}</span>
-                <span className="text-base font-semibold text-slate-900">
-                  {formatUsd(order.subtotalCents + (order.shippingCents ?? 0))}
-                </span>
+                <span className="text-base font-semibold text-slate-900">{formatUsd(total)}</span>
               </div>
+              {canPayOnline && (
+                <form action={payWithPaypal} className="mt-4">
+                  <input type="hidden" name="orderId" value={order.id} />
+                  <input type="hidden" name="lang" value={lang} />
+                  <PayButton label={fill(t.payWithPaypal, { total: formatUsd(total) })} busyLabel={t.paying} />
+                  <p className="mt-2 text-xs text-slate-600">{t.paypalRedirect}</p>
+                </form>
+              )}
               {paymentInstructions ? (
                 <>
+                  {canPayOnline && (
+                    <div className="mt-5 border-t border-violet-200 pt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-violet-800">
+                      {t.payOtherWays}
+                    </div>
+                  )}
                   {/* Written by Medistan in English, whatever the page language. */}
                   <p dir="ltr" className="mt-3 whitespace-pre-line text-start text-sm leading-relaxed text-slate-800">
                     {paymentInstructions}
@@ -91,7 +146,7 @@ export default async function OrderPage({
                   </p>
                 </>
               ) : (
-                <p className="mt-3 text-sm leading-relaxed text-slate-700">{t.paymentPending}</p>
+                !canPayOnline && <p className="mt-3 text-sm leading-relaxed text-slate-700">{t.paymentPending}</p>
               )}
             </div>
           )}

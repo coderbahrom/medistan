@@ -7,8 +7,10 @@ import { requireAdmin } from "@/lib/admin";
 import { countryName } from "@/lib/countries";
 import { ADMIN_STATUS_LABEL, formatOrderNumber, formatUsd } from "@/lib/order-shared";
 import { getOrder, getOrderCustomer } from "@/lib/orders";
+import { paypalEnabled } from "@/lib/paypal";
 import { getPaymentInstructions } from "@/lib/settings";
 import { centsToInput } from "@/lib/variants";
+import { checkPaypalPayment } from "../actions";
 
 export const metadata: Metadata = { title: "Order" };
 export const dynamic = "force-dynamic";
@@ -21,7 +23,10 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
   const { order, items } = found;
   const [customer, paymentInstructions] = await Promise.all([getOrderCustomer(order.userId), getPaymentInstructions()]);
   // Until the order is paid, confirming it is what tells the buyer how to pay.
-  const needsInstructions = !paymentInstructions && (order.status === "pending" || order.status === "confirmed");
+  const paypal = paypalEnabled();
+  const needsInstructions =
+    !paypal && !paymentInstructions && (order.status === "pending" || order.status === "confirmed");
+  const stamp = (date: Date) => `${date.toISOString().slice(0, 16).replace("T", " ")} UTC`;
 
   return (
     <>
@@ -30,7 +35,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
         <h1 className="font-serif text-3xl font-normal tracking-tight">{formatOrderNumber(order.number)}</h1>
         <OrderStatusBadge status={order.status} label={ADMIN_STATUS_LABEL[order.status]} />
       </div>
-      <p className="mt-2 text-sm text-slate-600">Placed {order.createdAt.toISOString().slice(0, 16).replace("T", " ")} UTC</p>
+      <p className="mt-2 text-sm text-slate-600">Placed {stamp(order.createdAt)}</p>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
@@ -71,6 +76,42 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
               </div>
             </dl>
           </section>
+
+          {(order.paidAt || order.paypalCaptureId) && (
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 text-sm">
+              <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Payment</h2>
+              {/* Until someone marks the order paid, a payment PayPal holds or one that does not match needs attention. */}
+              {order.paypalCaptureId && order.paypalCaptureStatus !== "COMPLETED" && !order.paidAt ? (
+                <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
+                  {order.paypalCaptureStatus === "PENDING"
+                    ? "The buyer paid by PayPal, but PayPal has not released the money yet. The order stays “Awaiting payment” until it does."
+                    : "PayPal took a payment that does not match this order (a different amount, or the order changed while the buyer was paying). Compare it in PayPal, then mark the order paid or refund the buyer."}
+                  {paypal && (
+                    <form action={checkPaypalPayment} className="mt-3">
+                      <input type="hidden" name="orderId" value={order.id} />
+                      <button
+                        type="submit"
+                        className="rounded-full border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+                      >
+                        Check with PayPal
+                      </button>
+                    </form>
+                  )}
+                </div>
+              ) : (
+                <p className="mt-2 text-slate-700">
+                  {order.paypalCaptureStatus === "COMPLETED" ? "Paid by PayPal" : "Marked paid by an admin"}
+                  {order.paidAt && <span className="text-slate-500"> · {stamp(order.paidAt)}</span>}
+                </p>
+              )}
+              {order.paypalCaptureId && (
+                <p className="mt-2 text-xs text-slate-500">
+                  PayPal transaction <span className="font-mono text-slate-700">{order.paypalCaptureId}</span>
+                  {order.paypalAmountCents !== null && <> · checkout for {formatUsd(order.paypalAmountCents)}</>}
+                </p>
+              )}
+            </section>
+          )}
 
           <section className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div className="rounded-2xl border border-slate-200 bg-white p-5 text-sm">

@@ -8,6 +8,7 @@ import { countryName } from "@/lib/countries";
 import { renderEmail, sendEmail, siteOrigin } from "@/lib/email";
 import { carrierName, formatOrderNumber, formatUsd, trackingUrl } from "@/lib/order-shared";
 import { getOrder } from "@/lib/orders";
+import { paypalEnabled } from "@/lib/paypal";
 import { getPaymentInstructions } from "@/lib/settings";
 
 async function load(orderId: string) {
@@ -97,13 +98,15 @@ export async function notifyOrderStatus(orderId: string): Promise<void> {
 
   if (order.status === "confirmed") {
     const instructions = await getPaymentInstructions();
+    // With PayPal on, the order page is where the buyer pays.
+    const online = paypalEnabled();
     await sendEmail({
       to: buyer.email,
       subject: fill(dict.emails.confirmedSubject, { number }),
       ...renderEmail({
         dir: locale === "ar" ? "rtl" : "ltr",
         greeting: fill(dict.emails.greeting, { name: buyer.name }),
-        paragraphs: [dict.emails.confirmedIntro],
+        paragraphs: [dict.emails.confirmedIntro, ...(online ? [dict.emails.payOnline] : [])],
         rows: [
           ...items.map((item): [string, string] => [
             `${item.productName} · ${item.label} × ${item.quantity}`,
@@ -114,9 +117,15 @@ export async function notifyOrderStatus(orderId: string): Promise<void> {
           [dict.store.total, formatUsd(order.subtotalCents + (order.shippingCents ?? 0))],
         ],
         note: instructions
-          ? { title: t.paymentTitle, verbatim: instructions, body: fill(t.paymentReference, { number }) }
-          : { title: t.paymentTitle, body: t.paymentPending },
-        button: viewOrder,
+          ? {
+              title: online ? t.payOtherWays : t.paymentTitle,
+              verbatim: instructions,
+              body: fill(t.paymentReference, { number }),
+            }
+          : online
+            ? undefined
+            : { title: t.paymentTitle, body: t.paymentPending },
+        button: online ? { ...viewOrder, label: dict.emails.payNow } : viewOrder,
         footer: dict.emails.footer,
       }),
     });
@@ -151,6 +160,48 @@ export async function notifyOrderStatus(orderId: string): Promise<void> {
         ? { label: t.trackShipment, url: track }
         : viewOrder,
       footer: dict.emails.footer,
+    }),
+  });
+}
+
+/**
+ * Tells Medistan what PayPal did with a payment: taken and the order marked
+ * paid, held by PayPal, or taken in a way that needs a person to look.
+ */
+export async function notifyPaypalPayment(orderId: string): Promise<void> {
+  const data = await load(orderId);
+  if (!data) return;
+  const { order, buyer } = data;
+  const number = formatOrderNumber(order.number);
+  const amount = formatUsd(order.paypalAmountCents ?? order.subtotalCents + (order.shippingCents ?? 0));
+
+  const paid = order.status === "paid" && order.paypalCaptureStatus === "COMPLETED";
+  const held = order.paypalCaptureStatus === "PENDING";
+  const subject = paid
+    ? `Payment received for ${number} — ${amount} by PayPal`
+    : held
+      ? `PayPal is holding the payment for ${number}`
+      : `Check the PayPal payment for ${number}`;
+  const explanation = paid
+    ? `${buyer.name} (${buyer.email}) paid ${amount} for order ${number} by PayPal. The order is marked paid and the buyer has been told. It is ready to ship.`
+    : held
+      ? `${buyer.name} (${buyer.email}) paid for order ${number} by PayPal, but PayPal has not released the money yet (a review or a bank payment that takes time). The order stays “Awaiting payment”. When PayPal shows the payment as completed, open the order and use “Check with PayPal”, or mark it paid.`
+      : `PayPal took a payment for order ${number} that the shop could not match to it — the amount differs from the order total, or the order was changed while the buyer was paying. Compare the payment in PayPal with the order, then mark the order paid or refund the buyer.`;
+
+  await sendEmail({
+    to: await orderRecipients(),
+    replyTo: buyer.email,
+    subject,
+    ...renderEmail({
+      dir: "ltr",
+      paragraphs: [explanation],
+      rows: [
+        ["Order", number],
+        ["Amount", amount],
+        ["PayPal transaction", order.paypalCaptureId ?? "—"],
+      ],
+      button: { label: "Open in admin", url: `${siteOrigin()}/admin/orders/${order.id}` },
+      footer: "Medistan admin",
     }),
   });
 }
