@@ -133,6 +133,26 @@
   }
 
   /*
+   * A heading must never be wider than the screen. German and Russian have
+   * words longer than a phone is wide at heading size
+   * ("Knochentransplantatmaterialien"): on phones they are hyphenated in the
+   * page's language, and where no hyphenation is available the word breaks
+   * rather than making the whole page scroll sideways.
+   */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+  @media (max-width: 639px) {
+    h1,
+    h2,
+    h3 {
+      hyphens: auto;
+    }
+  }
+
+  /*
    * Tailwind 4 leaves buttons with the default arrow. Everything that reacts
    * to a click shows the hand instead, here once rather than on each element:
    * buttons, menus and tabs, drop-downs, disclosures, tick boxes and choices

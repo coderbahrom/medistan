@@ -69,3 +69,39 @@ export function fill(
 ): string {
   return template.replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? ""));
 }
+
+const PLURAL_FORM = /^(zero|one|two|few|many|other):/;
+
+/**
+ * Like `fill`, for a phrase whose wording depends on a number ("1 product",
+ * "4 products"). The template lists the forms a language needs, separated by
+ * "|" and named after the Unicode plural categories:
+ *
+ *   "one:{count} product|other:{count} products"
+ *
+ * A template without named forms is used as it is, so a language can also
+ * choose a wording that needs no plural at all ("Products: {count}").
+ */
+export function fillCount(
+  lang: string,
+  template: string,
+  count: number,
+  values: Record<string, string | number> = {}
+): string {
+  const forms = new Map<string, string>();
+  for (const part of template.split("|")) {
+    const match = PLURAL_FORM.exec(part);
+    if (match) forms.set(match[1], part.slice(match[0].length));
+  }
+  let text = template;
+  if (forms.size > 0) {
+    let category = "other";
+    try {
+      category = new Intl.PluralRules(lang).select(count);
+    } catch {
+      // An unknown language tag: fall back to the general form.
+    }
+    text = forms.get(category) ?? forms.get("other") ?? [...forms.values()][0];
+  }
+  return fill(text, { ...values, count });
+}
