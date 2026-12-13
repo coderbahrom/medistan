@@ -51,6 +51,7 @@ export function OrderForm({
         </select>
         <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">
           The buyer is emailed when the status changes. “Confirmed” sends the total with shipping and how to pay.
+          An order can be marked shipped only once it is paid.
         </p>
       </div>
       <div>
