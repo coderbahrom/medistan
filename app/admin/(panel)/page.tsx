@@ -32,7 +32,7 @@ export default async function AdminOverviewPage() {
     getAllOrders(),
     countAccountsWithoutDetails(),
   ]);
-  const latest = recent.slice(0, 6);
+  const latest = recent.rows.slice(0, 6);
 
   // What needs someone's hand today, most urgent first.
   const todo = [

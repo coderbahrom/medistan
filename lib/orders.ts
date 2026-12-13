@@ -93,8 +93,50 @@ export async function createOrderFromCart(
   });
 }
 
+/** One line of an order, as the lists show it. */
+export interface OrderLineSummary {
+  productSlug: string;
+  productName: string;
+  label: string;
+  quantity: number;
+}
+
+/** What was ordered, for many orders at once, keyed by order id. */
+async function getLinesByOrder(orderIds: string[]): Promise<Map<string, OrderLineSummary[]>> {
+  const byOrder = new Map<string, OrderLineSummary[]>();
+  if (orderIds.length === 0) return byOrder;
+  const rows = await getDb()
+    .select({
+      orderId: orderItems.orderId,
+      productSlug: orderItems.productSlug,
+      productName: orderItems.productName,
+      label: orderItems.label,
+      quantity: orderItems.quantity,
+    })
+    .from(orderItems)
+    .where(inArray(orderItems.orderId, orderIds))
+    .orderBy(asc(orderItems.productName), asc(orderItems.label));
+  for (const { orderId, ...line } of rows) {
+    const lines = byOrder.get(orderId);
+    if (lines) lines.push(line);
+    else byOrder.set(orderId, [line]);
+  }
+  return byOrder;
+}
+
+/** A buyer's orders, newest first, each with what was ordered and a photo per line. */
 export async function getOrdersForUser(userId: string) {
-  return getDb().select().from(orders).where(eq(orders.userId, userId)).orderBy(desc(orders.createdAt));
+  const rows = await getDb().select().from(orders).where(eq(orders.userId, userId)).orderBy(desc(orders.createdAt));
+  const [lines, products] = await Promise.all([
+    getLinesByOrder(rows.map((r) => r.id)),
+    // Hidden products too: an order keeps its photo after the product leaves the shelf.
+    getProducts("en", { includeHidden: true }),
+  ]);
+  const image = new Map(products.map((p) => [p.slug, p.image]));
+  return rows.map((row) => ({
+    ...row,
+    lines: (lines.get(row.id) ?? []).map((line) => ({ ...line, image: image.get(line.productSlug) ?? null })),
+  }));
 }
 
 /** One order with its lines. `userId` restricts it to its owner; omit it for admins. */
@@ -113,9 +155,14 @@ export interface OrderFilter {
   status?: OrderStatusValue;
   /** Order number ("MD-1004" or "1004"), clinic, recipient or email. */
   q?: string;
+  /** 1-based page of the list. */
+  page?: number;
 }
 
-/** Orders with who placed them, newest first — for the admin list. */
+/** Orders shown on one page of the admin list. */
+export const ADMIN_ORDERS_PAGE_SIZE = 50;
+
+/** One page of orders with who placed them and what they ordered, newest first — for the admin list. */
 export async function getAllOrders(filter: OrderFilter = {}) {
   const conditions: SQL[] = [];
   if (filter.status) conditions.push(eq(orders.status, filter.status));
@@ -135,23 +182,39 @@ export async function getAllOrders(filter: OrderFilter = {}) {
     if (any) conditions.push(any);
   }
 
-  return getDb()
-    .select({
-      id: orders.id,
-      number: orders.number,
-      status: orders.status,
-      subtotalCents: orders.subtotalCents,
-      shippingCents: orders.shippingCents,
-      clinicName: orders.clinicName,
-      country: orders.country,
-      trackingNumber: orders.trackingNumber,
-      createdAt: orders.createdAt,
-      email: users.email,
-    })
-    .from(orders)
-    .innerJoin(users, eq(users.id, orders.userId))
-    .where(conditions.length ? and(...conditions) : undefined)
-    .orderBy(desc(orders.createdAt));
+  const where = conditions.length ? and(...conditions) : undefined;
+  const db = getDb();
+  const [[{ total }], rows] = await Promise.all([
+    db.select({ total: count() }).from(orders).innerJoin(users, eq(users.id, orders.userId)).where(where),
+    db
+      .select({
+        id: orders.id,
+        number: orders.number,
+        status: orders.status,
+        subtotalCents: orders.subtotalCents,
+        shippingCents: orders.shippingCents,
+        clinicName: orders.clinicName,
+        recipientName: orders.recipientName,
+        phone: orders.phone,
+        country: orders.country,
+        carrier: orders.carrier,
+        trackingNumber: orders.trackingNumber,
+        paidAt: orders.paidAt,
+        paypalCaptureId: orders.paypalCaptureId,
+        paypalCaptureStatus: orders.paypalCaptureStatus,
+        shippedAt: orders.shippedAt,
+        createdAt: orders.createdAt,
+        email: users.email,
+      })
+      .from(orders)
+      .innerJoin(users, eq(users.id, orders.userId))
+      .where(where)
+      .orderBy(desc(orders.createdAt))
+      .limit(ADMIN_ORDERS_PAGE_SIZE)
+      .offset((Math.max(1, Math.floor(filter.page ?? 1)) - 1) * ADMIN_ORDERS_PAGE_SIZE),
+  ]);
+  const lines = await getLinesByOrder(rows.map((r) => r.id));
+  return { total, rows: rows.map((row) => ({ ...row, lines: lines.get(row.id) ?? [] })) };
 }
 
 /** How many orders are in each status. */
