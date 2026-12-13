@@ -60,7 +60,7 @@ export function ProductCard({
         <p className="mt-2 hidden text-xs leading-relaxed text-slate-600 sm:block">{specLine}</p>
 
         <div className="mt-auto pt-4">
-          {sizes && <QuickBuy sizes={sizes} t={t} />}
+          {sizes && <QuickBuy sizes={sizes} lang={lang} t={t} />}
           <div className={cn("flex flex-wrap items-center justify-between gap-2", sizes && "mt-3")}>
             <Link href={href} className="inline-flex items-center gap-1 text-xs font-medium text-slate-700 underline-offset-4 hover:text-slate-900 hover:underline">
               {t.viewDetails}

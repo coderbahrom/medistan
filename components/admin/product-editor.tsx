@@ -364,7 +364,7 @@ function EditorForm({
         <h2 className={heading}>Sizes</h2>
         <p className={hint}>
           Each size is sold separately and gets its price on the{" "}
-          <Link href="/admin/prices" className="font-medium text-slate-700 underline underline-offset-4">Prices page</Link>.
+          <Link href="/admin/prices" className="font-medium text-slate-700 underline underline-offset-4">Prices &amp; stock page</Link>.
           A new size has no price until you set one. Removing a size removes its price too.
         </p>
         <div className="mt-4 space-y-2">

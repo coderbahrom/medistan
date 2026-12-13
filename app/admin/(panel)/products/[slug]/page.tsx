@@ -39,7 +39,7 @@ export default async function EditProductPage({
       {query.created === "1" && (
         <p className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
           Product created. It is hidden until you tick “Visible on the site”. Set its prices on the{" "}
-          <Link href="/admin/prices" className="font-medium underline underline-offset-4">Prices page</Link>.
+          <Link href="/admin/prices" className="font-medium underline underline-offset-4">Prices &amp; stock page</Link>.
         </p>
       )}
       <ProductEditor mode="update" initial={draft} version={version} options={options} />

@@ -566,7 +566,10 @@
     "errCart": "Impossible de mettre à jour le panier. Veuillez réessayer.",
     "shopProducts": "Acheter les produits",
     "viewAllProducts": "Voir tous les produits",
-    "addedShort": "Ajouté"
+    "addedShort": "Ajouté",
+    "outOfStock": "En rupture de stock",
+    "restockBy": "Retour en stock prévu le {date}",
+    "outOfStockNote": "Cette taille est en rupture de stock et ne peut pas être commandée pour le moment."
   },
   "orders": {
     "proceedToCheckout": "Passer la commande",

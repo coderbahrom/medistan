@@ -7,6 +7,7 @@ import { getClinicProfile } from "@/lib/profile";
 import { connection } from "next/server";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { getCatalogueVariantIds, getProducts } from "@/lib/catalogue";
+import { dayHasPassed } from "@/lib/order-shared";
 
 /**
  * Who is asking. Anyone may see prices and fill a cart; an order needs a
@@ -27,37 +28,53 @@ export async function getBuyer(): Promise<Buyer> {
 
 export const MAX_QUANTITY = 999;
 
-/** A size can be bought when it is in the catalogue, on sale, and priced. */
+/** A size can be bought when it is in the catalogue, on sale, priced, and in stock. */
 export async function getPurchasableVariant(variantId: string) {
   if (!(await getCatalogueVariantIds()).has(variantId)) return null;
   const [variant] = await getDb()
     .select()
     .from(productVariants)
     .where(and(eq(productVariants.id, variantId), eq(productVariants.active, true)));
-  return variant && variant.priceUsdCents !== null ? variant : null;
+  return variant && variant.priceUsdCents !== null && !variant.outOfStock ? variant : null;
+}
+
+/**
+ * What a buyer is told about a size's stock. The expected date is only passed
+ * on while the size is out of stock and the day has not gone by: a date that
+ * is behind us is worse than no date.
+ */
+function stockOf(row: { outOfStock: boolean; restockOn: string | null }) {
+  const shown = row.outOfStock && row.restockOn !== null && !dayHasPassed(row.restockOn);
+  return { outOfStock: row.outOfStock, restockOn: shown ? row.restockOn : null };
 }
 
 /** The on-sale sizes of one product, in catalogue order, with their prices. */
-export async function getVariantsForProduct(productSlug: string) {
+export async function getVariantsForProduct(productSlug: string): Promise<PricedSize[]> {
   const inCatalogue = await getCatalogueVariantIds();
   const rows = await getDb()
     .select({
       id: productVariants.id,
       label: productVariants.label,
       priceUsdCents: productVariants.priceUsdCents,
+      outOfStock: productVariants.outOfStock,
+      restockOn: productVariants.restockOn,
     })
     .from(productVariants)
     .where(and(eq(productVariants.productSlug, productSlug), eq(productVariants.active, true)))
     .orderBy(asc(productVariants.sortOrder));
-  return rows.filter((r) => inCatalogue.has(r.id));
+  return rows.filter((r) => inCatalogue.has(r.id)).map((r) => ({ ...r, ...stockOf(r) }));
 }
 
-/** A size as a product card offers it. */
+/** A size as a product card or the product page offers it. */
 export interface PricedSize {
   id: string;
   label: string;
   /** null when the size has no price yet: it is shown, but cannot be bought. */
   priceUsdCents: number | null;
+  /** Marked by an admin: shown with its price, but cannot be bought. */
+  outOfStock: boolean;
+  /** "YYYY-MM-DD" when the stock is expected back, if known and still ahead. */
+  restockOn: string | null;
 }
 
 /**
@@ -75,13 +92,15 @@ export async function getSizesByProduct(): Promise<Record<string, PricedSize[]>>
       productSlug: productVariants.productSlug,
       label: productVariants.label,
       priceUsdCents: productVariants.priceUsdCents,
+      outOfStock: productVariants.outOfStock,
+      restockOn: productVariants.restockOn,
     })
     .from(productVariants)
     .where(eq(productVariants.active, true))
     .orderBy(asc(productVariants.sortOrder));
   const bySlug: Record<string, PricedSize[]> = {};
   for (const { productSlug, ...size } of rows) {
-    if (inCatalogue.has(size.id)) (bySlug[productSlug] ??= []).push(size);
+    if (inCatalogue.has(size.id)) (bySlug[productSlug] ??= []).push({ ...size, ...stockOf(size) });
   }
   return bySlug;
 }
@@ -93,9 +112,12 @@ export interface CartLine {
   image: string;
   label: string;
   quantity: number;
-  /** null when the size has since lost its price or left the shelf. */
+  /** null when the size has since lost its price, left the shelf or gone out of stock. */
   unitPriceCents: number | null;
   lineTotalCents: number | null;
+  /** The reason it cannot be bought is stock: it is still sold, there is just none left. */
+  outOfStock: boolean;
+  restockOn: string | null;
 }
 
 export interface Cart {
@@ -130,6 +152,8 @@ export async function priceCartItems(items: CartItemInput[]): Promise<Cart> {
           label: productVariants.label,
           priceUsdCents: productVariants.priceUsdCents,
           active: productVariants.active,
+          outOfStock: productVariants.outOfStock,
+          restockOn: productVariants.restockOn,
         })
         .from(productVariants)
         .where(inArray(productVariants.id, ids))
@@ -141,8 +165,8 @@ export async function priceCartItems(items: CartItemInput[]): Promise<Cart> {
     const row = byId.get(item.variantId);
     const product = row && products.find((p) => p.slug === row.productSlug);
     if (!row || !product) continue;
-    const available = row.active && row.priceUsdCents !== null && inCatalogue.has(row.id);
-    const unit = available ? row.priceUsdCents : null;
+    const sold = row.active && row.priceUsdCents !== null && inCatalogue.has(row.id);
+    const unit = sold && !row.outOfStock ? row.priceUsdCents : null;
     lines.push({
       variantId: row.id,
       productSlug: row.productSlug,
@@ -152,6 +176,8 @@ export async function priceCartItems(items: CartItemInput[]): Promise<Cart> {
       quantity: item.quantity,
       unitPriceCents: unit,
       lineTotalCents: unit === null ? null : unit * item.quantity,
+      // "Out of stock" is only said of a size that could otherwise be bought.
+      ...(sold ? stockOf(row) : { outOfStock: false, restockOn: null }),
     });
   }
 
