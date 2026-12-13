@@ -514,7 +514,7 @@
     "countryPlaceholder": "Choisir un pays",
     "phone": "Téléphone (avec indicatif)",
     "licenseNumber": "Numéro d'autorisation / d'inscription (facultatif)",
-    "dealerNote": "Distributeur ou revendeur ? Les tarifs sont convenus au cas par cas — contactez-nous sur WhatsApp.",
+    "dealerNote": "Distributeur ou revendeur ? Des prix spéciaux sont convenus au cas par cas — contactez-nous :",
     "errGeneric": "Une erreur s'est produite. Veuillez réessayer.",
     "errInvalidCredentials": "E-mail ou mot de passe incorrect.",
     "errEmailTaken": "Un compte existe déjà avec cet e-mail.",
@@ -651,7 +651,12 @@
     "delayNoteTitle": "Message de Medistan",
     "delayHint": "En rupture de stock — prévu le {date}",
     "delayHintOverdue": "En rupture de stock — nouvelle date à venir",
-    "delayPayLater": "Vous n'avez pas encore à payer. Nous vous écrirons dès que le stock sera arrivé et que la commande pourra être réglée."
+    "delayPayLater": "Vous n'avez pas encore à payer. Nous vous écrirons dès que le stock sera arrivé et que la commande pourra être réglée.",
+    "dealerCheckbox": "Je suis distributeur ou revendeur et je souhaite un prix spécial",
+    "dealerCheckboxHelp": "Passez la commande normalement, puis contactez-nous sur WhatsApp ou par e-mail. Nous appliquons le prix convenu à votre commande avant le paiement.",
+    "dealerTitle": "Commande revendeur — convenons de votre prix",
+    "dealerBody": "Contactez-nous sur WhatsApp ou par e-mail en indiquant ce numéro de commande. Une fois le prix convenu, nous mettons la commande à jour et la confirmons ; vous réglez ensuite ici le total convenu.",
+    "agreedPrice": "Prix convenu"
   },
   "emails": {
     "greeting": "Bonjour {name},",
@@ -680,6 +685,8 @@
     "delayResolvedNext": "Nous vous enverrons le numéro de suivi par e-mail dès son expédition.",
     "delayResolvedPay": "Votre commande est prête à être réglée. Ouvrez-la pour voir le total et payer.",
     "delayResolvedConfirm": "Nous allons maintenant confirmer votre commande et vous envoyer le total, livraison comprise, par e-mail.",
+    "dealerPlaced": "Vous avez passé cette commande en tant que revendeur. Pour convenir de votre prix, répondez à cet e-mail ou écrivez-nous sur WhatsApp ({phone}). Nous confirmerons ensuite la commande avec le total convenu.",
+    "confirmedAgreed": "Les prix ci-dessous sont ceux convenus avec vous.",
     "footer": "Medistan · Séoul, République de Corée"
   },
   "contact": {

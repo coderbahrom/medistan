@@ -78,6 +78,13 @@
       "when": 1797161259128,
       "tag": "0010_size_out_of_stock",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797164053417,
+      "tag": "0011_dealer_orders",
+      "breakpoints": true
     }
   ]
 }

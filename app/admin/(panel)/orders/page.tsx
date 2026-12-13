@@ -220,7 +220,12 @@ export default async function AdminOrdersPage({
                             )}
                           </td>
                           <td className="px-3 py-3">
-                            <div className="font-medium text-slate-900">{r.clinicName}</div>
+                            <div className="font-medium text-slate-900">
+                              {r.clinicName}
+                              {r.dealer && (
+                                <span className="ms-2 rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-semibold text-sky-900">Dealer</span>
+                              )}
+                            </div>
                             <div className="text-slate-600">{r.recipientName} · {countryName(r.country, "en")}</div>
                             <div className="break-all text-slate-500">{r.email}</div>
                             <div className="text-slate-500">{r.phone}</div>

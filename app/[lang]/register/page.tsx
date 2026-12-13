@@ -7,6 +7,7 @@ import { AuthShell } from "@/components/auth/auth-shell";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { listCountries } from "@/lib/countries";
 import { waMsg } from "@/lib/whatsapp";
+import { DealerNote } from "@/components/dealer-note";
 import { getDictionary, hasLocale } from "../dictionaries";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -27,9 +28,7 @@ export default async function RegisterPage({
         title={dict.auth.registerTitle}
         subtitle={dict.auth.registerSubtitle}
         footnote={
-          <a href={waMsg.floating} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
-            {dict.auth.dealerNote}
-          </a>
+          <DealerNote className="justify-center text-start" text={dict.auth.dealerNote} waHref={waMsg.dealer} />
         }
       >
         <AuthForm mode="register" lang={lang} t={dict.auth} countries={listCountries(lang)} />

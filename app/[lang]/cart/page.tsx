@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import { getNavMenu } from "@/lib/nav-menu";
 import { CartView } from "@/components/store/cart-view";
+import { DealerNote } from "@/components/dealer-note";
+import { waMsg } from "@/lib/whatsapp";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { getBuyer, getCart } from "@/lib/store";
 import { getDictionary, hasLocale } from "../dictionaries";
@@ -50,6 +52,7 @@ export default async function CartPage({
             lang={lang}
             t={{ ...dict.store, proceedToCheckout: dict.orders.proceedToCheckout, signIn: dict.auth.signIn }}
           />
+          <DealerNote className="mt-10 border-t border-slate-200 pt-6" text={dict.auth.dealerNote} waHref={waMsg.dealer} />
         </div>
       </section>
     </main>

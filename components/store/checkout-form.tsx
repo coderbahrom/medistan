@@ -22,6 +22,8 @@ export interface CheckoutCopy {
   region: string;
   postalCode: string;
   orderNote: string;
+  dealerCheckbox: string;
+  dealerCheckboxHelp: string;
   placeOrder: string;
   placing: string;
   checkoutNote: string;
@@ -140,6 +142,14 @@ export function CheckoutForm({
           rows={3}
           className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         />
+      </div>
+
+      <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+        <label className="flex cursor-pointer items-start gap-3 text-sm font-medium text-slate-900">
+          <input type="checkbox" name="dealer" className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-slate-900" />
+          {t.dealerCheckbox}
+        </label>
+        <p className="mt-1.5 ps-7 text-xs leading-relaxed text-slate-600">{t.dealerCheckboxHelp}</p>
       </div>
 
       {error && (

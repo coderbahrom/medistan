@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { AlertCircle, CheckCircle2, Clock, Lock, PackageX } from "lucide-react";
+import { AlertCircle, CheckCircle2, Clock, Handshake, Lock, PackageX } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { getNavMenu } from "@/lib/nav-menu";
 import { OrderProgress } from "@/components/store/order-progress";
@@ -9,6 +9,8 @@ import { OrderStatusBadge, statusLabel } from "@/components/store/order-status";
 import { PayButton } from "@/components/store/pay-button";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { getSessionUser } from "@/lib/auth";
+import { CONTACT } from "@/lib/contact";
+import { waMsg } from "@/lib/whatsapp";
 import { fill } from "@/lib/catalog";
 import { countryName } from "@/lib/countries";
 import {
@@ -137,6 +139,35 @@ export default async function OrderPage({
             </div>
           )}
 
+          {order.dealer && order.status === "pending" && (
+            <div className="mt-6 rounded-2xl border border-sky-200 bg-sky-50 p-5 text-sky-950">
+              <div className="flex items-start gap-3">
+                <Handshake className="mt-0.5 h-5 w-5 shrink-0 text-sky-700" aria-hidden />
+                <div className="min-w-0">
+                  <h2 className="text-base font-semibold">{t.dealerTitle}</h2>
+                  <p className="mt-1 text-sm leading-relaxed">{t.dealerBody}</p>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+                    <a
+                      href={waMsg.dealerOrder(formatOrderNumber(order.number))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-10 items-center rounded-full bg-slate-900 px-5 font-semibold text-white hover:bg-slate-800"
+                    >
+                      WhatsApp
+                    </a>
+                    <a
+                      href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(`Order ${formatOrderNumber(order.number)} — dealer price`)}`}
+                      dir="ltr"
+                      className="font-semibold underline underline-offset-4"
+                    >
+                      {CONTACT.email}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           {delayUntil && (
             <div role="status" className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950">
               <div className="flex items-start gap-3">
@@ -238,7 +269,14 @@ export default async function OrderPage({
                       )}
                     </div>
                     <div className="mt-0.5 text-xs text-slate-500">
-                      <bdi>{item.label}</bdi> · {formatUsd(item.unitPriceCents)} × {item.quantity}
+                      <bdi>{item.label}</bdi> ·{" "}
+                      {item.listUnitPriceCents !== null && (
+                        <span className="text-slate-400 line-through">{formatUsd(item.listUnitPriceCents)}</span>
+                      )}{" "}
+                      {formatUsd(item.unitPriceCents)} × {item.quantity}
+                      {item.listUnitPriceCents !== null && (
+                        <span className="ms-2 inline-block whitespace-nowrap rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">{t.agreedPrice}</span>
+                      )}
                     </div>
                   </div>
                   <div className="shrink-0 font-semibold">{formatUsd(item.lineTotalCents)}</div>

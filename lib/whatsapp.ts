@@ -31,6 +31,13 @@ export const waMsg = {
     waUrl(
       `Hello Medistan, I'd like to inquire about ${name} (${category}). Quantity: [fill in]. Clinic/Country: [fill in]. Any specific size/packaging requirements: [fill in].`
     ),
+  dealer: waUrl(
+    "Hello Medistan, I'm a dealer/distributor and would like to discuss special pricing. Company and country: [fill in]. Products and expected volume: [fill in]."
+  ),
+  dealerOrder: (orderNumber: string) =>
+    waUrl(
+      `Hello Medistan, I'm a dealer. I placed order ${orderNumber} and would like to agree the price for it. Company and country: [fill in].`
+    ),
   boneGraftCategory: waUrl(
     "Hello Medistan, I'd like pricing for your Bone Graft Materials. My clinic and country: [fill in]."
   ),
