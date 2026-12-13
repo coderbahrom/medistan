@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { TestBadge } from "@/components/admin/test-badge";
 import { OrderStatusBadge } from "@/components/store/order-status";
 import { requireAdmin } from "@/lib/admin";
 import { getOpenCarts } from "@/lib/admin-stats";
@@ -136,6 +137,7 @@ export default async function AdminOrdersPage({
                       <td className="px-3 py-3">
                         <div className="font-medium text-slate-900">
                           {c.clinicName ?? <span className="font-normal text-slate-400">— no clinic details</span>}
+                          {c.test && <TestBadge className="ms-2" />}
                         </div>
                         <div className="text-slate-500">{c.name} · {c.email}</div>
                         {c.phone && <div className="text-slate-500">{c.phone}</div>}
@@ -225,6 +227,7 @@ export default async function AdminOrdersPage({
                               {r.dealer && (
                                 <span className="ms-2 rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-semibold text-sky-900">Dealer</span>
                               )}
+                              {r.test && <TestBadge className="ms-2" />}
                             </div>
                             <div className="text-slate-600">{r.recipientName} · {countryName(r.country, "en")}</div>
                             <div className="break-all text-slate-500">{r.email}</div>

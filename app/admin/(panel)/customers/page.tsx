@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { RoleControl } from "@/components/admin/role-control";
+import { TestAccountControl } from "@/components/admin/test-account-control";
+import { TestBadge } from "@/components/admin/test-badge";
 import { requireAdmin } from "@/lib/admin";
 import { getCustomers } from "@/lib/admin-stats";
 import { countryName } from "@/lib/countries";
@@ -25,12 +27,16 @@ export default async function AdminCustomersPage() {
         To make someone an admin they first need an account: ask them to register on the site, then use
         “Make admin” in their row.
       </p>
+      <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-500">
+        A <span className="font-semibold text-slate-700">test account</span> is one you order from yourselves to try
+        the shop. Its orders are marked <TestBadge /> and are not counted in the sales figures or as a customer.
+      </p>
 
       <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-        <table className="w-full min-w-[980px] text-start text-xs">
+        <table className="w-full min-w-[1100px] text-start text-xs">
           <thead className="bg-slate-50 text-[10px] uppercase tracking-wider text-slate-500">
             <tr>
-              {["Clinic", "Contact", "Country", "Phone", "Orders", "Registered", "Admin access"].map((h) => (
+              {["Clinic", "Contact", "Country", "Phone", "Orders", "Registered", "Test account", "Admin access"].map((h) => (
                 <th key={h} className="px-4 py-3 text-start font-semibold">{h}</th>
               ))}
             </tr>
@@ -45,6 +51,7 @@ export default async function AdminCustomersPage() {
                       admin
                     </span>
                   )}
+                  {r.test && <TestBadge className="ms-2" />}
                   {r.licenseNumber && <div className="font-normal text-slate-500">Licence {r.licenseNumber}</div>}
                 </td>
                 <td className="px-4 py-3">
@@ -64,6 +71,9 @@ export default async function AdminCustomersPage() {
                   )}
                 </td>
                 <td className="whitespace-nowrap px-4 py-3 text-slate-500">{r.registeredAt.toISOString().slice(0, 10)}</td>
+                <td className="px-4 py-3">
+                  <TestAccountControl userId={r.userId} isTest={r.test} />
+                </td>
                 <td className="w-56 px-4 py-3">
                   <RoleControl userId={r.userId} email={r.email} isAdmin={r.role === "admin"} isSelf={r.userId === admin.id} />
                 </td>

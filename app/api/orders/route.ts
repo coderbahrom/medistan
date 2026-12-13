@@ -6,7 +6,7 @@ import { isSameOrigin, json } from "@/lib/http";
 import { notifyOrderPlaced } from "@/lib/order-emails";
 import { createOrderFromCart } from "@/lib/orders";
 import { getMinimumOrderCents } from "@/lib/settings";
-import { getBuyer } from "@/lib/store";
+import { getBuyer, isTestAccount } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
@@ -63,5 +63,6 @@ export async function POST(request: Request) {
   // After the response: a slow or failing mail provider must not hold up the order.
   after(() => notifyOrderPlaced(order.id));
 
-  return json({ id: order.id, number: order.number }, 201);
+  // `test` keeps the shop's own trial orders out of the analytics events.
+  return json({ id: order.id, number: order.number, test: await isTestAccount(buyer.userId) }, 201);
 }

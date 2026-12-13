@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { DelayForm } from "@/components/admin/delay-form";
 import { OrderForm } from "@/components/admin/order-form";
 import { OrderPricesForm } from "@/components/admin/order-prices-form";
+import { TestBadge } from "@/components/admin/test-badge";
 import { OrderStatusBadge } from "@/components/store/order-status";
 import { requireAdmin } from "@/lib/admin";
 import { countryName } from "@/lib/countries";
@@ -85,6 +86,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
         {order.dealer && (
           <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-semibold text-sky-900">Dealer</span>
         )}
+        {customer?.test && <TestBadge className="px-2.5 text-xs" />}
       </div>
       <p className="mt-2 text-sm text-slate-600">Placed {stamp(order.createdAt)}</p>
 

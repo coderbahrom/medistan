@@ -65,7 +65,9 @@ export default async function AdminOverviewPage() {
   return (
     <>
       <h1 className="font-serif text-3xl font-normal tracking-tight">Overview</h1>
-      <p className="mt-2 text-sm text-slate-600">Where the shop stands right now.</p>
+      <p className="mt-2 text-sm text-slate-600">
+        Where the shop stands right now. Sales, customers and top products leave out your test accounts.
+      </p>
 
       <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Stat

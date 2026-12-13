@@ -9,6 +9,15 @@ import { getCatalogueVariantIds, getProducts } from "@/lib/catalogue";
 /** Statuses that count as a sale: the order was paid for. */
 const SOLD = ["paid", "shipped", "delivered"] as const;
 
+/**
+ * Orders the sales figures are made of: paid for, and not placed from one of
+ * the shop's own test accounts. Use with a join on `users`.
+ */
+const realSale = and(inArray(orders.status, SOLD), eq(users.test, false));
+
+/** Accounts counted as customers: neither an admin nor a test account. */
+const realCustomer = and(ne(users.role, "admin"), eq(users.test, false));
+
 export interface OpenCart {
   userId: string;
   name: string;
@@ -16,6 +25,8 @@ export interface OpenCart {
   clinicName: string | null;
   country: string | null;
   phone: string | null;
+  /** One of the shop's own test accounts. */
+  test: boolean;
   lines: { productName: string; label: string; quantity: number; lineTotalCents: number | null }[];
   units: number;
   /** Lines that can still be bought, at today's prices. */
@@ -38,6 +49,7 @@ export async function getOpenCarts(): Promise<OpenCart[]> {
       userId: users.id,
       name: users.name,
       email: users.email,
+      test: users.test,
       clinicName: dentistProfiles.clinicName,
       country: dentistProfiles.country,
       phone: dentistProfiles.phone,
@@ -68,6 +80,7 @@ export async function getOpenCarts(): Promise<OpenCart[]> {
         clinicName: row.clinicName,
         country: row.country,
         phone: row.phone,
+        test: row.test,
         lines: [],
         units: 0,
         totalCents: 0,
@@ -116,16 +129,21 @@ export async function getOverview(): Promise<Overview> {
   const [byStatus, [sales], [recentSales], [customerCount], [recentCustomers], openCarts, variants, top] =
     await Promise.all([
       db.select({ status: orders.status, n: count() }).from(orders).groupBy(orders.status),
-      db.select({ total: orderTotal, n: count() }).from(orders).where(inArray(orders.status, SOLD)),
+      db
+        .select({ total: orderTotal, n: count() })
+        .from(orders)
+        .innerJoin(users, eq(users.id, orders.userId))
+        .where(realSale),
       db
         .select({ total: orderTotal })
         .from(orders)
-        .where(and(inArray(orders.status, SOLD), gte(orders.createdAt, since))),
-      db.select({ n: count() }).from(users).where(ne(users.role, "admin")),
+        .innerJoin(users, eq(users.id, orders.userId))
+        .where(and(realSale, gte(orders.createdAt, since))),
+      db.select({ n: count() }).from(users).where(realCustomer),
       db
         .select({ n: count() })
         .from(users)
-        .where(and(ne(users.role, "admin"), gte(users.createdAt, since))),
+        .where(and(realCustomer, gte(users.createdAt, since))),
       countOpenCarts(),
       db
         .select({ id: productVariants.id, priceUsdCents: productVariants.priceUsdCents })
@@ -140,7 +158,8 @@ export async function getOverview(): Promise<Overview> {
         })
         .from(orderItems)
         .innerJoin(orders, eq(orders.id, orderItems.orderId))
-        .where(inArray(orders.status, SOLD))
+        .innerJoin(users, eq(users.id, orders.userId))
+        .where(realSale)
         .groupBy(orderItems.productName, orderItems.label)
         .orderBy(desc(sum(orderItems.quantity)))
         .limit(5),
@@ -179,6 +198,7 @@ export async function getCustomers() {
         name: users.name,
         email: users.email,
         role: users.role,
+        test: users.test,
         registeredAt: users.createdAt,
         clinicName: dentistProfiles.clinicName,
         country: dentistProfiles.country,
@@ -217,6 +237,6 @@ export async function countAccountsWithoutDetails(): Promise<number> {
     .select({ n: count() })
     .from(users)
     .leftJoin(dentistProfiles, eq(dentistProfiles.userId, users.id))
-    .where(and(isNull(dentistProfiles.userId), ne(users.role, "admin")));
+    .where(and(isNull(dentistProfiles.userId), realCustomer));
   return row?.n ?? 0;
 }
