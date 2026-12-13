@@ -18,6 +18,15 @@
 	reverse_proxy app:3000
 }
 
+# Other names of the store (www, an earlier test address): every address on
+# them goes to the same address on the store, so there is one site to find,
+# link to and sign in on. Until REDIRECT_DOMAINS is set this is a name nobody
+# can reach from outside.
+{$REDIRECT_DOMAINS:redirect.localhost} {
+	import common
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
 # The admin section, on a host of its own (see lib/hosts.ts). Until
 # ADMIN_DOMAIN is set this is a name nobody can reach from outside.
 {$ADMIN_DOMAIN:admin.localhost} {

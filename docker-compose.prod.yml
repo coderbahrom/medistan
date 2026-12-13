@@ -15,6 +15,8 @@ services:
       SITE_DOMAIN: ${SITE_DOMAIN:?set SITE_DOMAIN}
       # Optional: a host of its own for the admin section.
       ADMIN_DOMAIN: ${ADMIN_DOMAIN:-admin.localhost}
+      # Optional: other names that send visitors to SITE_DOMAIN.
+      REDIRECT_DOMAINS: ${REDIRECT_DOMAINS:-redirect.localhost}
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data

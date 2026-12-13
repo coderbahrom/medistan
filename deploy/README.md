@@ -115,13 +115,25 @@ To restore — this overwrites the current database:
 ## 6. Moving the real domain
 
 1. Check the test address thoroughly: register, add to cart, place an order,
-   update it in the admin section.
-2. Set `SITE_DOMAIN=medistan.co.kr` in `.env.production`.
-3. Change the domain's DNS `A` record to the server's IP address.
-4. Once DNS has moved, run `./deploy/deploy.sh` again. Caddy fetches the
-   certificate for the real domain on start.
-5. Leave the old deployment in place for a few days. Moving the DNS record
+   update it in the admin section, pay.
+2. If buyers sign in with Google, add
+   `https://medistan.co.kr/api/auth/callback/google` to the OAuth client's
+   redirect URIs.
+3. A day ahead, lower the TTL of the domain's DNS records (to 5 minutes, say),
+   so that the move, or moving back, takes effect quickly.
+4. In `.env.production` set `SITE_DOMAIN=medistan.co.kr` and list the other
+   names of the site, the test address included:
+   `REDIRECT_DOMAINS=www.medistan.co.kr, new.medistan.co.kr`.
+5. Point the DNS records of `medistan.co.kr` and `www.medistan.co.kr` at the
+   server (`A` records with its IP address).
+6. Once DNS has moved, run `./deploy/deploy.sh`. Caddy fetches the
+   certificates on start; a name whose DNS has not arrived yet is retried
+   until it has.
+7. Leave the old deployment in place for a few days. Moving the DNS records
    back is the rollback.
+
+Everyone signed in on the test address has to sign in once more on the real
+one: a session belongs to the name it was made on.
 
 ## Everyday commands
 
