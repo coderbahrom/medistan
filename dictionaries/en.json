@@ -650,7 +650,8 @@
     "delayContact": "Contact us",
     "delayNoteTitle": "Message from Medistan",
     "delayHint": "Out of stock — expected by {date}",
-    "delayHintOverdue": "Out of stock — a new date will follow"
+    "delayHintOverdue": "Out of stock — a new date will follow",
+    "delayPayLater": "You do not need to pay yet. We will email you when the stock arrives and the order is ready for payment."
   },
   "emails": {
     "greeting": "Hello {name},",
@@ -677,6 +678,8 @@
     "delayResolvedSubject": "Order {number}: back in stock",
     "delayResolvedIntro": "Good news: the items we were waiting for are back in stock, and your order is moving again.",
     "delayResolvedNext": "We will email you the tracking number as soon as it ships.",
+    "delayResolvedPay": "Your order is ready for payment. Open it to see the total and pay.",
+    "delayResolvedConfirm": "We will now confirm your order and email you the total, including shipping.",
     "footer": "Medistan · Seoul, Republic of Korea"
   },
   "contact": {

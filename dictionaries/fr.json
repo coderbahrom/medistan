@@ -650,7 +650,8 @@
     "delayContact": "Nous contacter",
     "delayNoteTitle": "Message de Medistan",
     "delayHint": "En rupture de stock — prévu le {date}",
-    "delayHintOverdue": "En rupture de stock — nouvelle date à venir"
+    "delayHintOverdue": "En rupture de stock — nouvelle date à venir",
+    "delayPayLater": "Vous n'avez pas encore à payer. Nous vous écrirons dès que le stock sera arrivé et que la commande pourra être réglée."
   },
   "emails": {
     "greeting": "Bonjour {name},",
@@ -677,6 +678,8 @@
     "delayResolvedSubject": "Commande {number} : de nouveau en stock",
     "delayResolvedIntro": "Bonne nouvelle : les articles que nous attendions sont de nouveau en stock et votre commande reprend son cours.",
     "delayResolvedNext": "Nous vous enverrons le numéro de suivi par e-mail dès son expédition.",
+    "delayResolvedPay": "Votre commande est prête à être réglée. Ouvrez-la pour voir le total et payer.",
+    "delayResolvedConfirm": "Nous allons maintenant confirmer votre commande et vous envoyer le total, livraison comprise, par e-mail.",
     "footer": "Medistan · Séoul, République de Corée"
   },
   "contact": {

@@ -189,7 +189,18 @@ export async function notifyOrderDelay(orderId: string, kind: "delayed" | "updat
     await sendEmail({
       to: buyer.email,
       subject: fill(e.delayResolvedSubject, { number }),
-      ...renderEmail({ ...layout, paragraphs: [e.delayResolvedIntro, e.delayResolvedNext] }),
+      ...renderEmail({
+        ...layout,
+        paragraphs: [
+          e.delayResolvedIntro,
+          // What happens next depends on where the order stood while it waited.
+          order.status === "pending"
+            ? e.delayResolvedConfirm
+            : order.status === "confirmed"
+              ? e.delayResolvedPay
+              : e.delayResolvedNext,
+        ],
+      }),
     });
     return;
   }
@@ -202,7 +213,13 @@ export async function notifyOrderDelay(orderId: string, kind: "delayed" | "updat
     subject: fill(kind === "updated" ? e.delayUpdatedSubject : e.delaySubject, { number, date }),
     ...renderEmail({
       ...layout,
-      paragraphs: [kind === "updated" ? e.delayUpdatedIntro : e.delayIntro, fill(e.delayWait, { date }), e.delayCancel],
+      paragraphs: [
+        kind === "updated" ? e.delayUpdatedIntro : e.delayIntro,
+        fill(e.delayWait, { date }),
+        // Confirmed and not yet paid: the earlier email asked for payment, so this one takes that back.
+        ...(order.status === "confirmed" ? [t.delayPayLater] : []),
+        e.delayCancel,
+      ],
       rows: [
         ...items
           .filter((item) => item.outOfStock)
