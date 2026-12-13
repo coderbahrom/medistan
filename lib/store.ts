@@ -4,6 +4,8 @@ import { getDb } from "@/db";
 import { cartItems, productVariants } from "@/db/schema";
 import { getSessionUser } from "@/lib/auth";
 import { getClinicProfile } from "@/lib/profile";
+import { connection } from "next/server";
+import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { getCatalogueVariantIds, getProducts } from "@/lib/catalogue";
 
 /**
@@ -48,6 +50,40 @@ export async function getVariantsForProduct(productSlug: string) {
     .where(and(eq(productVariants.productSlug, productSlug), eq(productVariants.active, true)))
     .orderBy(asc(productVariants.sortOrder));
   return rows.filter((r) => inCatalogue.has(r.id));
+}
+
+/** A size as a product card offers it. */
+export interface PricedSize {
+  id: string;
+  label: string;
+  /** null when the size has no price yet: it is shown, but cannot be bought. */
+  priceUsdCents: number | null;
+}
+
+/**
+ * The on-sale sizes of every product, by product slug, for the product cards.
+ * Empty where the store is off, so the cards fall back to their plain form.
+ */
+export async function getSizesByProduct(): Promise<Record<string, PricedSize[]>> {
+  if (!ACCOUNTS_ENABLED) return {};
+  // Prices change without a deploy: never bake them into a prerendered page.
+  await connection();
+  const inCatalogue = await getCatalogueVariantIds();
+  const rows = await getDb()
+    .select({
+      id: productVariants.id,
+      productSlug: productVariants.productSlug,
+      label: productVariants.label,
+      priceUsdCents: productVariants.priceUsdCents,
+    })
+    .from(productVariants)
+    .where(eq(productVariants.active, true))
+    .orderBy(asc(productVariants.sortOrder));
+  const bySlug: Record<string, PricedSize[]> = {};
+  for (const { productSlug, ...size } of rows) {
+    if (inCatalogue.has(size.id)) (bySlug[productSlug] ??= []).push(size);
+  }
+  return bySlug;
 }
 
 export interface CartLine {

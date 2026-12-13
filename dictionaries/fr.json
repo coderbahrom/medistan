@@ -563,7 +563,10 @@
     "remove": "Retirer",
     "unavailable": "N'est plus disponible",
     "totalNote": "La livraison et les éventuels droits d'importation sont confirmés avec votre commande.",
-    "errCart": "Impossible de mettre à jour le panier. Veuillez réessayer."
+    "errCart": "Impossible de mettre à jour le panier. Veuillez réessayer.",
+    "shopProducts": "Acheter les produits",
+    "viewAllProducts": "Voir tous les produits",
+    "addedShort": "Ajouté"
   },
   "orders": {
     "proceedToCheckout": "Passer la commande",

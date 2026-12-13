@@ -6,6 +6,8 @@ import { CategoryView } from "@/components/category-view";
 import { withCounts, type FilterGroup } from "@/lib/product-filters";
 import { fillCount } from "@/lib/catalog";
 import { getProducts } from "@/lib/catalogue";
+import { getSizesByProduct } from "@/lib/store";
+import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { waMsg } from "@/lib/whatsapp";
 import { getDictionary, hasLocale, locales } from "../../dictionaries";
 import type { Dictionary } from "../../dictionaries";
@@ -104,6 +106,8 @@ export default async function MembranePage({
   const dict = await getDictionary(lang);
 
   const all = await getProducts(lang);
+  // With the store on, each card carries its sizes and prices.
+  const sizes = ACCOUNTS_ENABLED ? await getSizesByProduct() : undefined;
   const products = all.filter((p) => p.category === "membrane");
   const related = relatedSlugs
     .map((s) => all.find((p) => p.slug === s))
@@ -177,6 +181,8 @@ export default async function MembranePage({
             faqItems={dict.faq.membrane}
             t={dict.filters}
             lang={lang}
+            sizes={sizes}
+            buy={dict.store}
           />
         </div>
       </section>
