@@ -8,7 +8,10 @@ import { countryName } from "@/lib/countries";
 import {
   ADMIN_STATUS_LABEL,
   ORDER_STATUSES,
+  canBeDelayed,
   carrierName,
+  dayHasPassed,
+  formatDay,
   formatOrderNumber,
   formatUsd,
   isOrderStatus,
@@ -201,6 +204,7 @@ export default async function AdminOrdersPage({
                       // Money PayPal has taken but not released, or that does not match the order.
                       const paymentHeld = r.paypalCaptureId !== null && r.paypalCaptureStatus !== "COMPLETED" && !r.paidAt;
                       const next = NEXT_STEP[r.status];
+                      const waitingUntil = canBeDelayed(r.status) ? r.delayUntil : null;
                       return (
                         <tr key={r.id} className="align-top hover:bg-slate-50">
                           <td className="px-3 py-3">
@@ -273,7 +277,14 @@ export default async function AdminOrdersPage({
                           </td>
                           <td className="px-3 py-3">
                             <OrderStatusBadge status={r.status} label={ADMIN_STATUS_LABEL[r.status]} />
-                            {next && <div className="mt-1.5 text-[11px] text-slate-500">{next}</div>}
+                            {waitingUntil ? (
+                              <div className={`mt-1.5 text-[11px] font-medium ${dayHasPassed(waitingUntil) ? "text-red-700" : "text-amber-800"}`}>
+                                {dayHasPassed(waitingUntil) ? "Stock date passed — " : "Waiting for stock — "}
+                                {formatDay(waitingUntil, "en-GB")}
+                              </div>
+                            ) : (
+                              next && <div className="mt-1.5 text-[11px] text-slate-500">{next}</div>
+                            )}
                           </td>
                         </tr>
                       );

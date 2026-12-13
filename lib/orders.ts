@@ -99,6 +99,7 @@ export interface OrderLineSummary {
   productName: string;
   label: string;
   quantity: number;
+  outOfStock: boolean;
 }
 
 /** What was ordered, for many orders at once, keyed by order id. */
@@ -112,6 +113,7 @@ async function getLinesByOrder(orderIds: string[]): Promise<Map<string, OrderLin
       productName: orderItems.productName,
       label: orderItems.label,
       quantity: orderItems.quantity,
+      outOfStock: orderItems.outOfStock,
     })
     .from(orderItems)
     .where(inArray(orderItems.orderId, orderIds))
@@ -147,7 +149,11 @@ export async function getOrder(orderId: string, userId?: string) {
     .from(orders)
     .where(userId ? and(eq(orders.id, orderId), eq(orders.userId, userId)) : eq(orders.id, orderId));
   if (!order) return null;
-  const items = await db.select().from(orderItems).where(eq(orderItems.orderId, orderId));
+  const items = await db
+    .select()
+    .from(orderItems)
+    .where(eq(orderItems.orderId, orderId))
+    .orderBy(asc(orderItems.productName), asc(orderItems.label));
   return { order, items };
 }
 
@@ -203,6 +209,7 @@ export async function getAllOrders(filter: OrderFilter = {}) {
         paypalCaptureId: orders.paypalCaptureId,
         paypalCaptureStatus: orders.paypalCaptureStatus,
         shippedAt: orders.shippedAt,
+        delayUntil: orders.delayUntil,
         createdAt: orders.createdAt,
         email: users.email,
       })

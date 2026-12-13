@@ -90,7 +90,7 @@ export interface EmailContent {
    * `verbatim` is text Medistan wrote itself, in English, so it stays
    * left-to-right in an Arabic message; `body` is in the reader's language.
    */
-  note?: { title: string; verbatim?: string; body: string };
+  note?: { title: string; verbatim?: string; body?: string };
   button?: { label: string; url: string };
   footer: string;
 }
@@ -112,7 +112,7 @@ export function renderEmail(content: EmailContent): { html: string; text: string
     : "";
 
   const note = content.note
-    ? `<div style="margin:0 0 24px;padding:16px 18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;text-align:${align}"><div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#64748b;margin-bottom:8px">${escapeHtml(content.note.title)}</div>${content.note.verbatim ? `<div dir="ltr" style="font-size:14px;line-height:1.6;color:#0f172a;white-space:pre-line;text-align:left;margin-bottom:10px">${escapeHtml(content.note.verbatim)}</div>` : ""}<div style="font-size:${content.note.verbatim ? "13px" : "14px"};line-height:1.6;color:${content.note.verbatim ? "#475569" : "#0f172a"};white-space:pre-line">${escapeHtml(content.note.body)}</div></div>`
+    ? `<div style="margin:0 0 24px;padding:16px 18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;text-align:${align}"><div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#64748b;margin-bottom:8px">${escapeHtml(content.note.title)}</div>${content.note.verbatim ? `<div dir="ltr" style="font-size:14px;line-height:1.6;color:#0f172a;white-space:pre-line;text-align:left;margin-bottom:10px">${escapeHtml(content.note.verbatim)}</div>` : ""}${content.note.body ? `<div style="font-size:${content.note.verbatim ? "13px" : "14px"};line-height:1.6;color:${content.note.verbatim ? "#475569" : "#0f172a"};white-space:pre-line">${escapeHtml(content.note.body)}</div>` : ""}</div>`
     : "";
 
   const button = content.button
@@ -126,7 +126,12 @@ export function renderEmail(content: EmailContent): { html: string; text: string
     ...content.paragraphs,
     ...(content.rows ?? []).map(([label, value]) => `${label}: ${value}`),
     ...(content.note
-      ? ["", `${content.note.title}:`, ...(content.note.verbatim ? [content.note.verbatim, ""] : []), content.note.body, ""]
+      ? [
+          "",
+          `${content.note.title}:`,
+          ...(content.note.verbatim ? [content.note.verbatim, ""] : []),
+          ...(content.note.body ? [content.note.body, ""] : []),
+        ]
       : []),
     content.button ? `${content.button.label}: ${content.button.url}` : undefined,
     "",

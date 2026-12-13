@@ -16,6 +16,7 @@ import {
   boolean,
   check,
   customType,
+  date,
   index,
   integer,
   jsonb,
@@ -287,6 +288,15 @@ export const orders = pgTable(
     trackingNumber: text("tracking_number"),
     shippedAt: timestamp("shipped_at", { withTimezone: true }),
     deliveredAt: timestamp("delivered_at", { withTimezone: true }),
+
+    /**
+     * Set while the order waits for stock: the day Medistan expects to have
+     * it ("YYYY-MM-DD"), an optional message to the buyer, and when the buyer
+     * was last told. All NULL again once the stock is in or the order ships.
+     */
+    delayUntil: date("delay_until", { mode: "string" }),
+    delayNote: text("delay_note"),
+    delayNotifiedAt: timestamp("delay_notified_at", { withTimezone: true }),
     ...timestamps,
   },
   (t) => [index("orders_user_id_idx").on(t.userId), index("orders_status_idx").on(t.status)]
@@ -308,6 +318,8 @@ export const orderItems = pgTable(
     unitPriceCents: integer("unit_price_cents").notNull(),
     quantity: integer("quantity").notNull(),
     lineTotalCents: bigint("line_total_cents", { mode: "number" }).notNull(),
+    /** The line the order is waiting for, while orders.delayUntil is set. */
+    outOfStock: boolean("out_of_stock").notNull().default(false),
   },
   (t) => [
     index("order_items_order_id_idx").on(t.orderId),

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { AlertCircle, CheckCircle2, Clock, Lock } from "lucide-react";
+import { AlertCircle, CheckCircle2, Clock, Lock, PackageX } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { getNavMenu } from "@/lib/nav-menu";
 import { OrderProgress } from "@/components/store/order-progress";
@@ -11,7 +11,15 @@ import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { getSessionUser } from "@/lib/auth";
 import { fill } from "@/lib/catalog";
 import { countryName } from "@/lib/countries";
-import { carrierName, formatOrderNumber, formatUsd, trackingUrl } from "@/lib/order-shared";
+import {
+  canBeDelayed,
+  carrierName,
+  dayHasPassed,
+  formatDay,
+  formatOrderNumber,
+  formatUsd,
+  trackingUrl,
+} from "@/lib/order-shared";
 import { getOrder } from "@/lib/orders";
 import { paypalEnabled } from "@/lib/paypal";
 import { isPaymentOutcome } from "@/lib/paypal-payments";
@@ -48,6 +56,9 @@ export default async function OrderPage({
   // Shown from the moment Medistan confirms the order until it is paid.
   const paymentInstructions = order.status === "confirmed" ? await getPaymentInstructions() : null;
   const total = order.subtotalCents + (order.shippingCents ?? 0);
+  // Waiting for stock: said at the top, and on the lines it is about.
+  const delayUntil = canBeDelayed(order.status) ? order.delayUntil : null;
+  const delayOverdue = delayUntil !== null && dayHasPassed(delayUntil);
   // PayPal has the money but has not released it, or a person has to look at
   // it: the buyer is told, and not offered a second payment.
   const paymentHeld = order.status === "confirmed" && order.paypalCaptureId !== null;
@@ -122,6 +133,33 @@ export default async function OrderPage({
             </div>
           )}
 
+          {delayUntil && (
+            <div role="status" className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950">
+              <div className="flex items-start gap-3">
+                <PackageX className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden />
+                <div className="min-w-0">
+                  <h2 className="text-base font-semibold">
+                    {delayOverdue ? t.delayTitleOverdue : fill(t.delayTitle, { date: formatDay(delayUntil, lang) })}
+                  </h2>
+                  <p className="mt-1 text-sm leading-relaxed">
+                    {delayOverdue ? fill(t.delayBodyOverdue, { date: formatDay(delayUntil, lang) }) : t.delayBody}
+                  </p>
+                  {order.delayNote && (
+                    <div className="mt-3 rounded-xl border border-amber-200 bg-white/70 p-3">
+                      <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-800">{t.delayNoteTitle}</div>
+                      {/* Written by Medistan in English, whatever the page language. */}
+                      <p dir="ltr" className="mt-1 whitespace-pre-line text-start text-sm leading-relaxed text-slate-800">{order.delayNote}</p>
+                    </div>
+                  )}
+                  <p className="mt-3 text-sm leading-relaxed">
+                    {t.delayCancel}{" "}
+                    <Link href={`/${lang}/contact`} className="font-semibold underline underline-offset-4">{t.delayContact}</Link>
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
           {paymentInstructions !== null && !paymentHeld && (
             <div className="mt-6 rounded-2xl border border-violet-200 bg-violet-50/60 p-5">
               <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-violet-800">{t.paymentTitle}</div>
@@ -186,7 +224,12 @@ export default async function OrderPage({
               {items.map((item) => (
                 <li key={item.id} className="flex items-start justify-between gap-4 p-5 text-sm">
                   <div className="min-w-0">
-                    <div className="font-semibold text-slate-900"><bdi>{item.productName}</bdi></div>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold text-slate-900">
+                      <bdi>{item.productName}</bdi>
+                      {delayUntil && item.outOfStock && (
+                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900">{t.outOfStock}</span>
+                      )}
+                    </div>
                     <div className="mt-0.5 text-xs text-slate-500">
                       <bdi>{item.label}</bdi> · {formatUsd(item.unitPriceCents)} × {item.quantity}
                     </div>

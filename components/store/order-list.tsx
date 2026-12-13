@@ -4,7 +4,16 @@ import { ArrowRight } from "lucide-react";
 import { OrderProgress, type OrderProgressCopy } from "@/components/store/order-progress";
 import { OrderStatusBadge, statusLabel } from "@/components/store/order-status";
 import { fill, fillCount } from "@/lib/catalog";
-import { carrierName, formatOrderNumber, formatUsd, trackingUrl, type OrderStatusValue } from "@/lib/order-shared";
+import {
+  canBeDelayed,
+  carrierName,
+  dayHasPassed,
+  formatDay,
+  formatOrderNumber,
+  formatUsd,
+  trackingUrl,
+  type OrderStatusValue,
+} from "@/lib/order-shared";
 
 export interface OrderListItem {
   id: string;
@@ -16,6 +25,8 @@ export interface OrderListItem {
   trackingNumber: string | null;
   shippedAt: Date | null;
   deliveredAt: Date | null;
+  /** The day stock is expected ("YYYY-MM-DD") while the order waits for it. */
+  delayUntil: string | null;
   createdAt: Date;
   lines: { productSlug: string; productName: string; label: string; quantity: number; image: string | null }[];
 }
@@ -36,6 +47,9 @@ type Copy = Parameters<typeof statusLabel>[1] &
     deliveredOn: string;
     plusShipping: string;
     trackShipment: string;
+    delayBadge: string;
+    delayHint: string;
+    delayHintOverdue: string;
   };
 
 /** Lines and photos shown before the rest is folded into "+N more". */
@@ -56,9 +70,14 @@ export function OrderList({ orders, lang, t }: { orders: OrderListItem[]; lang: 
         const photos = [...new Map(o.lines.filter((l) => l.image).map((l) => [l.productSlug, l.image as string])).values()];
         const track = trackingUrl(o.carrier, o.trackingNumber);
 
-        // What happens next, in one line.
-        const hint =
-          o.status === "pending"
+        const delayUntil = canBeDelayed(o.status) ? o.delayUntil : null;
+
+        // What happens next, in one line. Waiting for stock comes before the rest.
+        const hint = delayUntil
+          ? dayHasPassed(delayUntil)
+            ? t.delayHintOverdue
+            : fill(t.delayHint, { date: formatDay(delayUntil, lang) })
+          : o.status === "pending"
             ? t.hintPending
             : o.status === "confirmed"
               ? t.hintConfirmed
@@ -79,7 +98,12 @@ export function OrderList({ orders, lang, t }: { orders: OrderListItem[]; lang: 
                 </Link>
                 <div className="mt-0.5 text-xs text-slate-500">{fill(t.placedOn, { date: date.format(o.createdAt) })}</div>
               </div>
-              <OrderStatusBadge status={o.status} label={statusLabel(o.status, t)} />
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                {delayUntil && (
+                  <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-900">{t.delayBadge}</span>
+                )}
+                <OrderStatusBadge status={o.status} label={statusLabel(o.status, t)} />
+              </div>
             </div>
 
             {o.status !== "cancelled" && (
@@ -125,7 +149,7 @@ export function OrderList({ orders, lang, t }: { orders: OrderListItem[]; lang: 
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-b-2xl border-t border-slate-100 bg-slate-50/60 px-5 py-3 text-xs">
-              <div className="min-w-0 text-slate-600">
+              <div className={delayUntil ? "min-w-0 font-medium text-amber-800" : "min-w-0 text-slate-600"}>
                 {hint}
                 {o.status === "shipped" && o.trackingNumber && (
                   <span className="block whitespace-nowrap sm:ms-2 sm:inline">

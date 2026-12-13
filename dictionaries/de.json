@@ -635,7 +635,19 @@
     "hintCancelled": "Diese Bestellung wurde storniert.",
     "shippedOn": "Versandt am {date}",
     "deliveredOn": "Zugestellt am {date}",
-    "plusShipping": "+ Versand"
+    "plusShipping": "+ Versand",
+    "outOfStock": "Nicht auf Lager",
+    "expectedBy": "Voraussichtlich bis",
+    "delayBadge": "Verzögert",
+    "delayTitle": "Diese Bestellung verzögert sich — voraussichtlich bis zum {date}",
+    "delayTitleOverdue": "Diese Bestellung verzögert sich weiterhin",
+    "delayBody": "Die unten mit „Nicht auf Lager“ markierten Artikel sind vorübergehend nicht verfügbar. Wir versenden Ihre vollständige Bestellung, sobald sie eintreffen — Sie müssen nichts weiter tun.",
+    "delayBodyOverdue": "Der erwartete Termin ({date}) ist verstrichen. Wir klären dies mit unserem Lager und senden Ihnen in Kürze einen neuen Termin per E-Mail.",
+    "delayCancel": "Sie möchten nicht warten? Wir stornieren die Bestellung und erstatten den vollen Betrag, falls Sie bereits bezahlt haben.",
+    "delayContact": "Kontakt aufnehmen",
+    "delayNoteTitle": "Nachricht von Medistan",
+    "delayHint": "Nicht auf Lager — voraussichtlich bis zum {date}",
+    "delayHintOverdue": "Nicht auf Lager — neuer Termin folgt"
   },
   "emails": {
     "greeting": "Guten Tag {name},",
@@ -653,6 +665,15 @@
     "resetIntro": "Wir haben eine Anfrage zum Zurücksetzen des Passworts für Ihr Medistan-Konto erhalten. Der folgende Link ist eine Stunde gültig.",
     "resetButton": "Neues Passwort wählen",
     "resetIgnore": "Falls Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren — Ihr Passwort bleibt unverändert.",
+    "delaySubject": "Bestellung {number} verzögert sich — voraussichtlich bis zum {date}",
+    "delayUpdatedSubject": "Bestellung {number}: neuer voraussichtlicher Termin — {date}",
+    "delayIntro": "Es tut uns leid: Ein Teil Ihrer Bestellung ist vorübergehend nicht auf Lager und wird daher später als geplant versendet.",
+    "delayUpdatedIntro": "Der voraussichtliche Termin für Ihre Bestellung hat sich geändert. Wir bitten um Entschuldigung für die Wartezeit.",
+    "delayWait": "Wir erwarten die Ware bis zum {date} und versenden Ihre vollständige Bestellung, sobald sie eintrifft. Sie müssen nichts weiter tun.",
+    "delayCancel": "Wenn Sie nicht warten möchten, antworten Sie einfach auf diese E-Mail: Wir stornieren die Bestellung und erstatten den vollen Betrag, falls Sie bereits bezahlt haben.",
+    "delayResolvedSubject": "Bestellung {number}: wieder auf Lager",
+    "delayResolvedIntro": "Gute Nachrichten: Die Artikel, auf die wir gewartet haben, sind wieder auf Lager, und Ihre Bestellung wird weiterbearbeitet.",
+    "delayResolvedNext": "Sobald sie versendet wird, erhalten Sie die Sendungsnummer per E-Mail.",
     "footer": "Medistan · Seoul, Republik Korea"
   },
   "contact": {

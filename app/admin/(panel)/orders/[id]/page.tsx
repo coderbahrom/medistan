@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DelayForm } from "@/components/admin/delay-form";
 import { OrderForm } from "@/components/admin/order-form";
 import { OrderStatusBadge } from "@/components/store/order-status";
 import { requireAdmin } from "@/lib/admin";
 import { countryName } from "@/lib/countries";
-import { ADMIN_STATUS_LABEL, formatOrderNumber, formatUsd } from "@/lib/order-shared";
+import {
+  ADMIN_STATUS_LABEL,
+  canBeDelayed,
+  dayFromNow,
+  dayHasPassed,
+  formatDay,
+  formatOrderNumber,
+  formatUsd,
+} from "@/lib/order-shared";
 import { getOrder, getOrderCustomer } from "@/lib/orders";
 import { paypalEnabled } from "@/lib/paypal";
 import { getPaymentInstructions } from "@/lib/settings";
@@ -13,6 +22,9 @@ import { centsToInput } from "@/lib/variants";
 import { checkPaypalPayment } from "../actions";
 
 export const metadata: Metadata = { title: "Order" };
+
+/** The buyer's language, as the admin reads it. */
+const LANGUAGE: Record<string, string> = { en: "English", ar: "Arabic", fr: "French", de: "German", ru: "Russian" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminOrderPage({ params }: { params: Promise<{ id: string }> }) {
@@ -27,6 +39,8 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
   const needsInstructions =
     !paypal && !paymentInstructions && (order.status === "pending" || order.status === "confirmed");
   const stamp = (date: Date) => `${date.toISOString().slice(0, 16).replace("T", " ")} UTC`;
+  const delayUntil = canBeDelayed(order.status) ? order.delayUntil : null;
+  const delayOverdue = delayUntil !== null && dayHasPassed(delayUntil);
 
   return (
     <>
@@ -36,6 +50,23 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
         <OrderStatusBadge status={order.status} label={ADMIN_STATUS_LABEL[order.status]} />
       </div>
       <p className="mt-2 text-sm text-slate-600">Placed {stamp(order.createdAt)}</p>
+
+      {delayUntil && (
+        <div
+          className={`mt-5 rounded-2xl border p-4 text-sm leading-relaxed ${
+            delayOverdue ? "border-red-200 bg-red-50 text-red-900" : "border-amber-200 bg-amber-50 text-amber-950"
+          }`}
+        >
+          <span className="font-semibold">
+            {delayOverdue ? "Stock was expected by " : "Waiting for stock — expected by "}
+            {formatDay(delayUntil, "en-GB")}.
+          </span>{" "}
+          {delayOverdue
+            ? "That date has passed and the buyer still sees the order as delayed. Send a new date, or remove the notice if the stock is in."
+            : "The buyer sees this on the order."}
+          {order.delayNotifiedAt && <span className="opacity-75"> Buyer last emailed {stamp(order.delayNotifiedAt)}.</span>}
+        </div>
+      )}
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
@@ -56,6 +87,11 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
                     <td className="px-5 py-3">
                       <div className="font-medium text-slate-900">{item.productName}</div>
                       <div className="text-xs text-slate-500">{item.label}</div>
+                      {delayUntil && item.outOfStock && (
+                        <span className="mt-1 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900">
+                          Out of stock
+                        </span>
+                      )}
                     </td>
                     <td className="px-5 py-3 text-xs text-slate-500">{item.sku ?? "—"}</td>
                     <td className="px-5 py-3 text-end">{formatUsd(item.unitPriceCents)}</td>
@@ -143,22 +179,48 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
           </section>
         </div>
 
-        <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-5">
-          <h2 className="mb-4 text-sm font-semibold">Update order</h2>
-          {needsInstructions && (
-            <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
-              No payment instructions are set. A confirmed order tells the buyer only that payment details will follow by
-              email.{" "}
-              <Link href="/admin/settings" className="font-semibold underline underline-offset-2">Add them in Settings</Link>
-            </p>
+        <aside className="h-fit space-y-6">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <h2 className="mb-4 text-sm font-semibold">Update order</h2>
+            {needsInstructions && (
+              <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
+                No payment instructions are set. A confirmed order tells the buyer only that payment details will follow by
+                email.{" "}
+                <Link href="/admin/settings" className="font-semibold underline underline-offset-2">Add them in Settings</Link>
+              </p>
+            )}
+            <OrderForm
+              orderId={order.id}
+              status={order.status}
+              shipping={centsToInput(order.shippingCents)}
+              carrier={order.carrier ?? ""}
+              trackingNumber={order.trackingNumber ?? ""}
+            />
+          </div>
+
+          {canBeDelayed(order.status) && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <h2 className="text-sm font-semibold">Out of stock?</h2>
+              <p className="mb-4 mt-1 text-[11px] leading-relaxed text-slate-500">
+                Tell the buyer the order has to wait, and until when. They are emailed and see it on their order; the
+                status above stays as it is.
+              </p>
+              <DelayForm
+                orderId={order.id}
+                items={items.map((item) => ({
+                  id: item.id,
+                  name: item.productName,
+                  label: item.label,
+                  quantity: item.quantity,
+                  outOfStock: item.outOfStock,
+                }))}
+                delayUntil={order.delayUntil}
+                delayNote={order.delayNote}
+                tomorrow={dayFromNow(1)}
+                language={LANGUAGE[order.locale] ?? "English"}
+              />
+            </div>
           )}
-          <OrderForm
-            orderId={order.id}
-            status={order.status}
-            shipping={centsToInput(order.shippingCents)}
-            carrier={order.carrier ?? ""}
-            trackingNumber={order.trackingNumber ?? ""}
-          />
         </aside>
       </div>
     </>
