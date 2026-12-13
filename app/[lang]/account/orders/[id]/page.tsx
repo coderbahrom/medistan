@@ -53,16 +53,20 @@ export default async function OrderPage({
   const justPlaced = query.placed === "1";
   const date = new Intl.DateTimeFormat(lang, { dateStyle: "medium" });
   const track = trackingUrl(order.carrier, order.trackingNumber);
-  // Shown from the moment Medistan confirms the order until it is paid.
-  const paymentInstructions = order.status === "confirmed" ? await getPaymentInstructions() : null;
-  const total = order.subtotalCents + (order.shippingCents ?? 0);
   // Waiting for stock: said at the top, and on the lines it is about.
   const delayUntil = canBeDelayed(order.status) ? order.delayUntil : null;
   const delayOverdue = delayUntil !== null && dayHasPassed(delayUntil);
+  // An order that is waiting for stock does not ask for money yet.
+  const paymentOnHold = order.status === "confirmed" && delayUntil !== null;
+  // Shown from the moment Medistan confirms the order until it is paid.
+  const paymentInstructions =
+    order.status === "confirmed" && !paymentOnHold ? await getPaymentInstructions() : null;
+  const total = order.subtotalCents + (order.shippingCents ?? 0);
   // PayPal has the money but has not released it, or a person has to look at
   // it: the buyer is told, and not offered a second payment.
   const paymentHeld = order.status === "confirmed" && order.paypalCaptureId !== null;
-  const canPayOnline = order.status === "confirmed" && order.shippingCents !== null && !paymentHeld && paypalEnabled();
+  const canPayOnline =
+    order.status === "confirmed" && order.shippingCents !== null && !paymentHeld && !paymentOnHold && paypalEnabled();
 
   // What the buyer is told on coming back from PayPal. The order itself decides
   // where it can: a link saying "paid" shows nothing unless the order is paid.
@@ -151,6 +155,9 @@ export default async function OrderPage({
                       <p dir="ltr" className="mt-1 whitespace-pre-line text-start text-sm leading-relaxed text-slate-800">{order.delayNote}</p>
                     </div>
                   )}
+                  {paymentOnHold && !paymentHeld && (
+                    <p className="mt-3 text-sm font-semibold leading-relaxed">{t.delayPayLater}</p>
+                  )}
                   <p className="mt-3 text-sm leading-relaxed">
                     {t.delayCancel}{" "}
                     <Link href={`/${lang}/contact`} className="font-semibold underline underline-offset-4">{t.delayContact}</Link>
@@ -160,7 +167,7 @@ export default async function OrderPage({
             </div>
           )}
 
-          {paymentInstructions !== null && !paymentHeld && (
+          {paymentInstructions !== null && !paymentHeld && !paymentOnHold && (
             <div className="mt-6 rounded-2xl border border-violet-200 bg-violet-50/60 p-5">
               <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-violet-800">{t.paymentTitle}</div>
               <div className="mt-2 flex items-baseline justify-between gap-4 text-sm">

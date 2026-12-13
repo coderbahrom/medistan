@@ -55,10 +55,23 @@ export async function updateOrder(
 
   const db = getDb();
   const [current] = await db
-    .select({ status: orders.status, paidAt: orders.paidAt, shippedAt: orders.shippedAt, deliveredAt: orders.deliveredAt })
+    .select({
+      status: orders.status,
+      paidAt: orders.paidAt,
+      shippedAt: orders.shippedAt,
+      deliveredAt: orders.deliveredAt,
+      delayUntil: orders.delayUntil,
+    })
     .from(orders)
     .where(eq(orders.id, orderId));
   if (!current) return fail("Order not found.");
+  // Confirming asks the buyer to pay. An order that is waiting for stock does
+  // not ask for money: the stock comes first.
+  if (status === "confirmed" && current.status !== "confirmed" && current.delayUntil !== null) {
+    return fail(
+      "This order is waiting for stock, so the buyer cannot be asked to pay yet. When the stock is in, press “Stock is in” below, then confirm."
+    );
+  }
 
   const now = new Date();
   // An order that has left, or will not, is no longer waiting for stock.

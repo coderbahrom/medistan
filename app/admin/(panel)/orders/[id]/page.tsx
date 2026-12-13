@@ -64,7 +64,11 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
           {delayOverdue
             ? "That date has passed and the buyer still sees the order as delayed. Send a new date, or remove the notice if the stock is in."
             : "The buyer sees this on the order."}
-          {order.delayNotifiedAt && <span className="opacity-75"> Buyer last emailed {stamp(order.delayNotifiedAt)}.</span>}
+          {order.status !== "paid" && " Payment is on hold: the buyer is not asked to pay until the stock is in."}
+          {order.delayNotifiedAt && <span className="opacity-75"> Buyer last emailed {stamp(order.delayNotifiedAt)}.</span>}{" "}
+          <a href="#stock" className="font-semibold whitespace-nowrap underline underline-offset-4">
+            Stock arrived, or a new date? ↓
+          </a>
         </div>
       )}
 
@@ -199,11 +203,13 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
           </div>
 
           {canBeDelayed(order.status) && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h2 className="text-sm font-semibold">Out of stock?</h2>
+            <div id="stock" className="scroll-mt-6 rounded-2xl border border-slate-200 bg-white p-5">
+              <h2 className="text-sm font-semibold">{delayUntil ? "Waiting for stock" : "Out of stock?"}</h2>
               <p className="mb-4 mt-1 text-[11px] leading-relaxed text-slate-500">
-                Tell the buyer the order has to wait, and until when. They are emailed and see it on their order; the
-                status above stays as it is.
+                {delayUntil
+                  ? "When the stock arrives — early or late — press “Stock is in” at the bottom. To move the date, change it and send it again."
+                  : "Tell the buyer the order has to wait, and until when. They are emailed and see it on their order; the status above stays as it is."}{" "}
+                While an order waits, the buyer is not asked to pay and it cannot be confirmed.
               </p>
               <DelayForm
                 orderId={order.id}

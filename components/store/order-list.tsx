@@ -163,7 +163,7 @@ export function OrderList({ orders, lang, t }: { orders: OrderListItem[]; lang: 
                     {t.trackShipment}
                   </a>
                 )}
-                {o.status === "confirmed" ? (
+                {o.status === "confirmed" && !delayUntil ? (
                   <Link href={href} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-slate-900 px-4 font-semibold text-white hover:bg-slate-800">
                     {t.payNow}
                     <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />

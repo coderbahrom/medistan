@@ -40,6 +40,8 @@ export async function payWithPaypal(formData: FormData): Promise<void> {
   }
 
   if (order.status !== "confirmed" || order.shippingCents === null) redirect(`${page}?payment=failed`);
+  // Waiting for stock: the page does not offer payment, and neither does this.
+  if (order.delayUntil !== null) redirect(page);
   const totalCents = order.subtotalCents + order.shippingCents;
 
   let approveUrl: string;

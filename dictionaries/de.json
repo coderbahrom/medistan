@@ -650,7 +650,8 @@
     "delayContact": "Kontakt aufnehmen",
     "delayNoteTitle": "Nachricht von Medistan",
     "delayHint": "Nicht auf Lager — voraussichtlich bis zum {date}",
-    "delayHintOverdue": "Nicht auf Lager — neuer Termin folgt"
+    "delayHintOverdue": "Nicht auf Lager — neuer Termin folgt",
+    "delayPayLater": "Sie müssen noch nicht bezahlen. Wir benachrichtigen Sie per E-Mail, sobald die Ware eingetroffen ist und die Bestellung bezahlt werden kann."
   },
   "emails": {
     "greeting": "Guten Tag {name},",
@@ -677,6 +678,8 @@
     "delayResolvedSubject": "Bestellung {number}: wieder auf Lager",
     "delayResolvedIntro": "Gute Nachrichten: Die Artikel, auf die wir gewartet haben, sind wieder auf Lager, und Ihre Bestellung wird weiterbearbeitet.",
     "delayResolvedNext": "Sobald sie versendet wird, erhalten Sie die Sendungsnummer per E-Mail.",
+    "delayResolvedPay": "Ihre Bestellung kann jetzt bezahlt werden. Öffnen Sie die Bestellung, um den Gesamtbetrag zu sehen und zu bezahlen.",
+    "delayResolvedConfirm": "Wir bestätigen Ihre Bestellung nun und senden Ihnen den Gesamtbetrag einschließlich Versand per E-Mail.",
     "footer": "Medistan · Seoul, Republik Korea"
   },
   "contact": {
