@@ -225,6 +225,8 @@ export async function getAllOrders(filter: OrderFilter = {}) {
         dealer: orders.dealer,
         createdAt: orders.createdAt,
         email: users.email,
+        /** Placed from one of the shop's own test accounts. */
+        test: users.test,
       })
       .from(orders)
       .innerJoin(users, eq(users.id, orders.userId))
@@ -253,7 +255,7 @@ export async function countPendingOrders(): Promise<number> {
 /** Contact details of the account behind an order, for the admin page. */
 export async function getOrderCustomer(userId: string) {
   const [row] = await getDb()
-    .select({ name: users.name, email: users.email, licenseNumber: dentistProfiles.licenseNumber })
+    .select({ name: users.name, email: users.email, test: users.test, licenseNumber: dentistProfiles.licenseNumber })
     .from(users)
     .leftJoin(dentistProfiles, eq(dentistProfiles.userId, users.id))
     .where(eq(users.id, userId));

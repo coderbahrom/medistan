@@ -17,7 +17,7 @@ async function load(orderId: string) {
   const found = await getOrder(orderId);
   if (!found) return null;
   const [buyer] = await getDb()
-    .select({ name: users.name, email: users.email })
+    .select({ name: users.name, email: users.email, test: users.test })
     .from(users)
     .where(eq(users.id, found.order.userId));
   if (!buyer) return null;
@@ -72,11 +72,12 @@ export async function notifyOrderPlaced(orderId: string): Promise<void> {
     to: await orderRecipients(),
     // Replying to the notice writes straight to the buyer.
     replyTo: buyer.email,
-    subject: `New ${order.dealer ? "dealer " : ""}order ${number} — ${order.clinicName}, ${countryName(order.country, "en")}`,
+    subject: `${buyer.test ? "[TEST] " : ""}New ${order.dealer ? "dealer " : ""}order ${number} — ${order.clinicName}, ${countryName(order.country, "en")}`,
     ...renderEmail({
       dir: "ltr",
       paragraphs: [
         `${buyer.name} (${buyer.email}) placed order ${number}.`,
+        ...(buyer.test ? ["This is a test order: it was placed from one of your own test accounts."] : []),
         `Deliver to: ${order.recipientName}, ${order.clinicName}, ${order.addressLine1}, ${order.city}, ${countryName(order.country, "en")}. Phone ${order.phone}.`,
         ...(order.dealer
           ? [

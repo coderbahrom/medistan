@@ -1,7 +1,7 @@
 import "server-only";
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { getDb } from "@/db";
-import { cartItems, productVariants } from "@/db/schema";
+import { cartItems, productVariants, users } from "@/db/schema";
 import { getSessionUser } from "@/lib/auth";
 import { getClinicProfile } from "@/lib/profile";
 import { connection } from "next/server";
@@ -24,6 +24,12 @@ export async function getBuyer(): Promise<Buyer> {
   if (!user) return { state: "signed-out" };
   const profile = await getClinicProfile(user.id);
   return profile ? { state: "ok", userId: user.id } : { state: "no-profile", userId: user.id };
+}
+
+/** One of the shop's own accounts for trying things out; its orders are not real sales. */
+export async function isTestAccount(userId: string): Promise<boolean> {
+  const [row] = await getDb().select({ test: users.test }).from(users).where(eq(users.id, userId));
+  return row?.test === true;
 }
 
 export const MAX_QUANTITY = 999;

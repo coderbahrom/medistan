@@ -138,6 +138,12 @@ export const users = pgTable("users", {
    * after that an admin can grant or remove it under /admin/customers.
    */
   role: text("role").notNull().default("dentist"),
+  /**
+   * An account the shop's own people order from to try things out. Its orders
+   * are marked TEST in the admin section and left out of the sales figures.
+   * Set under /admin/customers.
+   */
+  test: boolean("test").notNull().default(false),
   ...timestamps,
 });
 
