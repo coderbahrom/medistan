@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { orderItems, orders } from "@/db/schema";
 import { requireAdmin } from "@/lib/admin";
@@ -218,4 +218,89 @@ export async function clearOrderDelay(formData: FormData): Promise<void> {
   if (tell) after(() => notifyOrderDelay(orderId, "resolved"));
   revalidatePath("/admin/orders");
   revalidatePath(`/admin/orders/${orderId}`);
+}
+
+export type PricesState =
+  | { status: "idle" }
+  | { status: "saved"; at: number; changed: boolean }
+  /** `values` is what was typed, by line id, so the form can show it again. */
+  | { status: "error"; message: string; values: Record<string, string> };
+
+/**
+ * Sets the agreed unit price of each line of an order, for a dealer or anyone
+ * else a price was agreed with. The form names its inputs `price:<itemId>`.
+ * Only a new order can be repriced: once it is confirmed the buyer has been
+ * sent a total, and a payment may have been started for it.
+ */
+export async function setOrderPrices(_previous: PricesState, formData: FormData): Promise<PricesState> {
+  await requireAdmin();
+
+  const orderId = String(formData.get("orderId") ?? "");
+  const db = getDb();
+  const [order] = await db.select({ status: orders.status }).from(orders).where(eq(orders.id, orderId));
+  const items = order
+    ? await db
+        .select({
+          id: orderItems.id,
+          quantity: orderItems.quantity,
+          unitPriceCents: orderItems.unitPriceCents,
+          listUnitPriceCents: orderItems.listUnitPriceCents,
+        })
+        .from(orderItems)
+        .where(eq(orderItems.orderId, orderId))
+    : [];
+
+  const values: Record<string, string> = {};
+  for (const item of items) values[item.id] = String(formData.get(`price:${item.id}`) ?? "").trim();
+  const fail = (message: string): PricesState => ({ status: "error", message, values });
+
+  if (!order) return fail("Order not found.");
+  if (order.status !== "pending") {
+    return fail("Prices can only be changed while the order is new. Set the status back to “New”, save, then change them.");
+  }
+
+  const lines: { id: string; unit: number; total: number; list: number | null; changed: boolean }[] = [];
+  for (const item of items) {
+    const cents = parsePriceToCents(values[item.id]);
+    if (cents === undefined || cents === null) {
+      return fail("Every line needs a price, such as 28 or 28.50.");
+    }
+    // What the shop asked when the order was placed: kept while the line differs from it.
+    const list = item.listUnitPriceCents ?? item.unitPriceCents;
+    if (cents > list * 10) return fail("One of the prices is more than ten times the shop price. Check it.");
+    lines.push({
+      id: item.id,
+      unit: cents,
+      total: cents * item.quantity,
+      list: cents === list ? null : list,
+      changed: cents !== item.unitPriceCents,
+    });
+  }
+  const subtotal = lines.reduce((sum, line) => sum + line.total, 0);
+  if (subtotal <= 0) return fail("The order cannot come to nothing. Cancel it instead.");
+
+  const changed = lines.some((line) => line.changed);
+  if (changed) {
+    const saved = await db.transaction(async (tx) => {
+      // First, and guarded: the order may have been confirmed in the meantime.
+      const updated = await tx
+        .update(orders)
+        .set({ subtotalCents: subtotal })
+        .where(and(eq(orders.id, orderId), eq(orders.status, "pending")))
+        .returning({ id: orders.id });
+      if (updated.length === 0) return false;
+      for (const line of lines) {
+        await tx
+          .update(orderItems)
+          .set({ unitPriceCents: line.unit, lineTotalCents: line.total, listUnitPriceCents: line.list })
+          .where(and(eq(orderItems.id, line.id), eq(orderItems.orderId, orderId)));
+      }
+      return true;
+    });
+    if (!saved) return fail("The order was changed in the meantime. Reload the page and try again.");
+  }
+
+  revalidatePath("/admin/orders");
+  revalidatePath(`/admin/orders/${orderId}`);
+  return { status: "saved", at: Date.now(), changed };
 }

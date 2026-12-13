@@ -514,7 +514,7 @@
     "countryPlaceholder": "Land auswählen",
     "phone": "Telefon (mit Ländervorwahl)",
     "licenseNumber": "Zulassungs- / Registrierungsnummer (optional)",
-    "dealerNote": "Händler oder Distributor? Preise werden individuell vereinbart — schreiben Sie uns per WhatsApp.",
+    "dealerNote": "Händler oder Distributor? Sonderpreise werden individuell vereinbart — kontaktieren Sie uns:",
     "errGeneric": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     "errInvalidCredentials": "E-Mail oder Passwort ist falsch.",
     "errEmailTaken": "Mit dieser E-Mail existiert bereits ein Konto.",
@@ -651,7 +651,12 @@
     "delayNoteTitle": "Nachricht von Medistan",
     "delayHint": "Nicht auf Lager — voraussichtlich bis zum {date}",
     "delayHintOverdue": "Nicht auf Lager — neuer Termin folgt",
-    "delayPayLater": "Sie müssen noch nicht bezahlen. Wir benachrichtigen Sie per E-Mail, sobald die Ware eingetroffen ist und die Bestellung bezahlt werden kann."
+    "delayPayLater": "Sie müssen noch nicht bezahlen. Wir benachrichtigen Sie per E-Mail, sobald die Ware eingetroffen ist und die Bestellung bezahlt werden kann.",
+    "dealerCheckbox": "Ich bin Händler oder Distributor und möchte einen Sonderpreis",
+    "dealerCheckboxHelp": "Bestellen Sie wie gewohnt und kontaktieren Sie uns dann per WhatsApp oder E-Mail. Wir tragen den vereinbarten Preis in Ihre Bestellung ein, bevor Sie bezahlen.",
+    "dealerTitle": "Händlerbestellung — vereinbaren wir Ihren Preis",
+    "dealerBody": "Kontaktieren Sie uns per WhatsApp oder E-Mail und nennen Sie diese Bestellnummer. Sobald der Preis vereinbart ist, aktualisieren und bestätigen wir die Bestellung; anschließend bezahlen Sie hier den vereinbarten Gesamtbetrag.",
+    "agreedPrice": "Vereinbarter Preis"
   },
   "emails": {
     "greeting": "Guten Tag {name},",
@@ -680,6 +685,8 @@
     "delayResolvedNext": "Sobald sie versendet wird, erhalten Sie die Sendungsnummer per E-Mail.",
     "delayResolvedPay": "Ihre Bestellung kann jetzt bezahlt werden. Öffnen Sie die Bestellung, um den Gesamtbetrag zu sehen und zu bezahlen.",
     "delayResolvedConfirm": "Wir bestätigen Ihre Bestellung nun und senden Ihnen den Gesamtbetrag einschließlich Versand per E-Mail.",
+    "dealerPlaced": "Sie haben diese Bestellung als Händler aufgegeben. Um Ihren Preis zu vereinbaren, antworten Sie auf diese E-Mail oder schreiben Sie uns per WhatsApp ({phone}). Anschließend bestätigen wir die Bestellung mit dem vereinbarten Gesamtbetrag.",
+    "confirmedAgreed": "Die unten genannten Preise sind die mit Ihnen vereinbarten.",
     "footer": "Medistan · Seoul, Republik Korea"
   },
   "contact": {

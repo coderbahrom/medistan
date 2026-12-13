@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DelayForm } from "@/components/admin/delay-form";
 import { OrderForm } from "@/components/admin/order-form";
+import { OrderPricesForm } from "@/components/admin/order-prices-form";
 import { OrderStatusBadge } from "@/components/store/order-status";
 import { requireAdmin } from "@/lib/admin";
 import { countryName } from "@/lib/countries";
@@ -42,14 +43,59 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
   const delayUntil = canBeDelayed(order.status) ? order.delayUntil : null;
   const delayOverdue = delayUntil !== null && dayHasPassed(delayUntil);
 
+  // Set before confirming, so for a new dealer order it comes first in the side column.
+  const pricesFirst = order.dealer && order.status === "pending";
+  const pricesCard = (order.status === "pending" || order.status === "confirmed") && (
+    <div id="prices" className="scroll-mt-6 rounded-2xl border border-slate-200 bg-white p-5">
+      <h2 className="text-sm font-semibold">Agreed prices</h2>
+      {order.status === "pending" ? (
+        <>
+          <p className="mb-4 mt-1 text-[11px] leading-relaxed text-slate-500">
+            For a dealer, or anyone you agreed a price with: set the price of each unit here, then confirm the
+            order. The buyer is sent the new total and pays that. Nothing is emailed when you save.
+          </p>
+          <OrderPricesForm
+            orderId={order.id}
+            lines={items.map((item) => ({
+              id: item.id,
+              name: item.productName,
+              label: item.label,
+              quantity: item.quantity,
+              price: centsToInput(item.unitPriceCents),
+              list: formatUsd(item.listUnitPriceCents ?? item.unitPriceCents),
+              agreed: item.listUnitPriceCents !== null,
+            }))}
+          />
+        </>
+      ) : (
+        <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
+          This order is confirmed: the buyer has been sent the total. To change a price, set the status back to
+          “New” above and save, change the prices here, then confirm again — the buyer is sent the new total.
+        </p>
+      )}
+    </div>
+  );
+
   return (
     <>
       <Link href="/admin/orders" className="text-xs font-medium text-slate-500 hover:text-slate-900">← All orders</Link>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <h1 className="font-serif text-3xl font-normal tracking-tight">{formatOrderNumber(order.number)}</h1>
         <OrderStatusBadge status={order.status} label={ADMIN_STATUS_LABEL[order.status]} />
+        {order.dealer && (
+          <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-semibold text-sky-900">Dealer</span>
+        )}
       </div>
       <p className="mt-2 text-sm text-slate-600">Placed {stamp(order.createdAt)}</p>
+
+      {order.dealer && order.status === "pending" && (
+        <div className="mt-5 rounded-2xl border border-sky-200 bg-sky-50 p-4 text-sm leading-relaxed text-sky-950">
+          <span className="font-semibold">Placed as a dealer — wants a special price.</span> They were asked to contact
+          you on WhatsApp or by email. Once the price is agreed, set it under “Agreed prices”, then confirm the order:
+          the buyer is sent that total and pays it.{" "}
+          <a href="#prices" className="font-semibold whitespace-nowrap underline underline-offset-4">Agreed prices ↓</a>
+        </div>
+      )}
 
       {delayUntil && (
         <div
@@ -98,7 +144,15 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
                       )}
                     </td>
                     <td className="px-5 py-3 text-xs text-slate-500">{item.sku ?? "—"}</td>
-                    <td className="px-5 py-3 text-end">{formatUsd(item.unitPriceCents)}</td>
+                    <td className="px-5 py-3 text-end">
+                      {item.listUnitPriceCents !== null && (
+                        <div className="text-xs text-slate-400 line-through">{formatUsd(item.listUnitPriceCents)}</div>
+                      )}
+                      {formatUsd(item.unitPriceCents)}
+                      {item.listUnitPriceCents !== null && (
+                        <div className="text-[11px] font-semibold text-emerald-700">agreed</div>
+                      )}
+                    </td>
                     <td className="px-5 py-3 text-end">{item.quantity}</td>
                     <td className="px-5 py-3 text-end font-medium">{formatUsd(item.lineTotalCents)}</td>
                   </tr>
@@ -184,6 +238,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
         </div>
 
         <aside className="h-fit space-y-6">
+          {pricesFirst && pricesCard}
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <h2 className="mb-4 text-sm font-semibold">Update order</h2>
             {needsInstructions && (
@@ -201,6 +256,8 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
               trackingNumber={order.trackingNumber ?? ""}
             />
           </div>
+
+          {!pricesFirst && pricesCard}
 
           {canBeDelayed(order.status) && (
             <div id="stock" className="scroll-mt-6 rounded-2xl border border-slate-200 bg-white p-5">

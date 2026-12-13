@@ -6,6 +6,7 @@ import { users } from "@/db/schema";
 import { fill } from "@/lib/catalog";
 import { countryName } from "@/lib/countries";
 import { renderEmail, sendEmail, siteOrigin } from "@/lib/email";
+import { CONTACT } from "@/lib/contact";
 import { adminUrl } from "@/lib/hosts";
 import { carrierName, formatDay, formatOrderNumber, formatUsd, trackingUrl } from "@/lib/order-shared";
 import { getOrder } from "@/lib/orders";
@@ -53,7 +54,10 @@ export async function notifyOrderPlaced(orderId: string): Promise<void> {
     ...renderEmail({
       dir: locale === "ar" ? "rtl" : "ltr",
       greeting: fill(dict.emails.greeting, { name: buyer.name }),
-      paragraphs: [dict.emails.orderPlacedIntro],
+      paragraphs: [
+        dict.emails.orderPlacedIntro,
+        ...(order.dealer ? [fill(dict.emails.dealerPlaced, { phone: CONTACT.phone })] : []),
+      ],
       rows: [
         ...lines,
         [dict.store.subtotal, formatUsd(order.subtotalCents)],
@@ -68,12 +72,17 @@ export async function notifyOrderPlaced(orderId: string): Promise<void> {
     to: await orderRecipients(),
     // Replying to the notice writes straight to the buyer.
     replyTo: buyer.email,
-    subject: `New order ${number} — ${order.clinicName}, ${countryName(order.country, "en")}`,
+    subject: `New ${order.dealer ? "dealer " : ""}order ${number} — ${order.clinicName}, ${countryName(order.country, "en")}`,
     ...renderEmail({
       dir: "ltr",
       paragraphs: [
         `${buyer.name} (${buyer.email}) placed order ${number}.`,
         `Deliver to: ${order.recipientName}, ${order.clinicName}, ${order.addressLine1}, ${order.city}, ${countryName(order.country, "en")}. Phone ${order.phone}.`,
+        ...(order.dealer
+          ? [
+              "Placed as a dealer: they want a special price and were asked to contact you. Once it is agreed, set it under “Agreed prices” on the order, then confirm.",
+            ]
+          : []),
         ...(order.note ? [`Note from buyer: ${order.note}`] : []),
       ],
       rows: [...lines, ["Subtotal", formatUsd(order.subtotalCents)]],
@@ -107,7 +116,11 @@ export async function notifyOrderStatus(orderId: string): Promise<void> {
       ...renderEmail({
         dir: locale === "ar" ? "rtl" : "ltr",
         greeting: fill(dict.emails.greeting, { name: buyer.name }),
-        paragraphs: [dict.emails.confirmedIntro, ...(online ? [dict.emails.payOnline] : [])],
+        paragraphs: [
+          dict.emails.confirmedIntro,
+          ...(items.some((item) => item.listUnitPriceCents !== null) ? [dict.emails.confirmedAgreed] : []),
+          ...(online ? [dict.emails.payOnline] : []),
+        ],
         rows: [
           ...items.map((item): [string, string] => [
             `${item.productName} · ${item.label} × ${item.quantity}`,

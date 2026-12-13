@@ -514,7 +514,7 @@
     "countryPlaceholder": "Select a country",
     "phone": "Phone (with country code)",
     "licenseNumber": "Licence / registration number (optional)",
-    "dealerNote": "Distributor or dealer? Pricing is agreed individually — contact us on WhatsApp.",
+    "dealerNote": "Dealer or distributor? Special prices are agreed individually — contact us:",
     "errGeneric": "Something went wrong. Please try again.",
     "errInvalidCredentials": "Wrong email or password.",
     "errEmailTaken": "An account with this email already exists.",
@@ -651,7 +651,12 @@
     "delayNoteTitle": "Message from Medistan",
     "delayHint": "Out of stock — expected by {date}",
     "delayHintOverdue": "Out of stock — a new date will follow",
-    "delayPayLater": "You do not need to pay yet. We will email you when the stock arrives and the order is ready for payment."
+    "delayPayLater": "You do not need to pay yet. We will email you when the stock arrives and the order is ready for payment.",
+    "dealerCheckbox": "I am a dealer or distributor and would like a special price",
+    "dealerCheckboxHelp": "Place the order as usual, then contact us on WhatsApp or by email. We set the agreed price on your order before you pay.",
+    "dealerTitle": "Dealer order — let us agree your price",
+    "dealerBody": "Contact us on WhatsApp or by email and mention this order number. Once the price is agreed, we update the order and confirm it; you then pay the agreed total here.",
+    "agreedPrice": "Agreed price"
   },
   "emails": {
     "greeting": "Hello {name},",
@@ -680,6 +685,8 @@
     "delayResolvedNext": "We will email you the tracking number as soon as it ships.",
     "delayResolvedPay": "Your order is ready for payment. Open it to see the total and pay.",
     "delayResolvedConfirm": "We will now confirm your order and email you the total, including shipping.",
+    "dealerPlaced": "You placed this order as a dealer. To agree your price, reply to this email or write to us on WhatsApp ({phone}). We will then confirm the order with the agreed total.",
+    "confirmedAgreed": "The prices below are the ones agreed with you.",
     "footer": "Medistan · Seoul, Republic of Korea"
   },
   "contact": {

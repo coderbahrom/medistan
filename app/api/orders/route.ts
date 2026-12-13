@@ -37,19 +37,24 @@ export async function POST(request: Request) {
   }
 
   const locale = field(form, "locale", 5);
-  const order = await createOrderFromCart(buyer.userId, {
-    locale: locale && hasLocale(locale) ? locale : "en",
-    recipientName,
-    clinicName,
-    phone,
-    country,
-    addressLine1,
-    addressLine2: field(form, "addressLine2", 200),
-    city,
-    region: field(form, "region", 100),
-    postalCode,
-    note: field(form, "note", 1000),
-  });
+  const order = await createOrderFromCart(
+    buyer.userId,
+    {
+      locale: locale && hasLocale(locale) ? locale : "en",
+      recipientName,
+      clinicName,
+      phone,
+      country,
+      addressLine1,
+      addressLine2: field(form, "addressLine2", 200),
+      city,
+      region: field(form, "region", 100),
+      postalCode,
+      note: field(form, "note", 1000),
+    },
+    // A dealer orders like anyone else and says so; the price is agreed afterwards.
+    { dealer: form.get("dealer") === "on" }
+  );
   if (!order) return json({ error: "empty-cart" }, 409);
 
   // After the response: a slow or failing mail provider must not hold up the order.

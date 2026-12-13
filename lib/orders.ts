@@ -31,7 +31,8 @@ export interface ShippingAddress {
  */
 export async function createOrderFromCart(
   userId: string,
-  address: ShippingAddress
+  address: ShippingAddress,
+  options: { dealer?: boolean } = {}
 ): Promise<{ id: string; number: number } | null> {
   const [inCatalogue, products] = await Promise.all([getCatalogueVariantIds(), getProducts("en")]);
 
@@ -85,6 +86,7 @@ export async function createOrderFromCart(
         id,
         userId,
         subtotalCents: lines.reduce((sum, l) => sum + l.lineTotalCents, 0),
+        dealer: options.dealer === true,
         ...address,
       })
       .returning({ id: orders.id, number: orders.number });
@@ -217,6 +219,7 @@ export async function getAllOrders(filter: OrderFilter = {}) {
         paypalCaptureStatus: orders.paypalCaptureStatus,
         shippedAt: orders.shippedAt,
         delayUntil: orders.delayUntil,
+        dealer: orders.dealer,
         createdAt: orders.createdAt,
         email: users.email,
       })

@@ -6,6 +6,7 @@ import { AuthForm } from "@/components/auth/auth-form";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { waMsg } from "@/lib/whatsapp";
+import { DealerNote } from "@/components/dealer-note";
 import { getDictionary, hasLocale } from "../dictionaries";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -26,9 +27,7 @@ export default async function LoginPage({
         title={dict.auth.loginTitle}
         subtitle={dict.auth.loginSubtitle}
         footnote={
-          <a href={waMsg.floating} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
-            {dict.auth.dealerNote}
-          </a>
+          <DealerNote className="justify-center text-start" text={dict.auth.dealerNote} waHref={waMsg.dealer} />
         }
       >
         <AuthForm mode="login" lang={lang} t={dict.auth} />

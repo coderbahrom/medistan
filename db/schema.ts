@@ -304,6 +304,11 @@ export const orders = pgTable(
     delayUntil: date("delay_until", { mode: "string" }),
     delayNote: text("delay_note"),
     delayNotifiedAt: timestamp("delay_notified_at", { withTimezone: true }),
+    /**
+     * The buyer said at checkout that they are a dealer and want a special
+     * price. It is agreed outside the site and set on the lines by an admin.
+     */
+    dealer: boolean("dealer").notNull().default(false),
     ...timestamps,
   },
   (t) => [index("orders_user_id_idx").on(t.userId), index("orders_status_idx").on(t.status)]
@@ -323,6 +328,11 @@ export const orderItems = pgTable(
     label: text("label").notNull(),
     sku: text("sku"),
     unitPriceCents: integer("unit_price_cents").notNull(),
+    /**
+     * The shop's price when the order was placed, kept once an admin has set a
+     * different, agreed price on the line. NULL means the line is at the shop's price.
+     */
+    listUnitPriceCents: integer("list_unit_price_cents"),
     quantity: integer("quantity").notNull(),
     lineTotalCents: bigint("line_total_cents", { mode: "number" }).notNull(),
     /** The line the order is waiting for, while orders.delayUntil is set. */
