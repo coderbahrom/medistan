@@ -607,6 +607,7 @@
     "paymentPending": "We will email you the payment details shortly.",
     "paymentReference": "Please quote order {number} with your payment.",
     "payWithPaypal": "Pay {total} with PayPal",
+    "payAmount": "Pay {total}",
     "paying": "Opening PayPal…",
     "paypalRedirect": "You will be taken to PayPal to pay, then brought back to this page.",
     "payOtherWays": "Other ways to pay",
