@@ -80,6 +80,17 @@ export async function updateOrder(
     );
   }
 
+  // Goods leave only after the money has arrived. Marking the order paid is a
+  // step of its own, whether PayPal did it or an admin who saw a bank transfer.
+  const paid = current.status === "paid" || current.status === "shipped" || current.status === "delivered";
+  if ((status === "shipped" || status === "delivered") && !paid) {
+    return fail(
+      current.status === "cancelled"
+        ? `This order is cancelled, so it cannot be marked ${status}. If it is going ahead after all and has been paid, set the status to “Paid” and save first.`
+        : `Only a paid order can be marked ${status}. When the payment has arrived, set the status to “Paid” and save, then mark it ${status}.`
+    );
+  }
+
   const now = new Date();
   // A cancelled order is no longer waiting for stock. (One that is waiting
   // cannot be shipped, so shipped and delivered find nothing to clear.)
