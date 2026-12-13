@@ -607,6 +607,7 @@
     "paymentPending": "Die Zahlungsinformationen senden wir Ihnen in Kürze per E-Mail.",
     "paymentReference": "Bitte geben Sie bei der Zahlung die Bestellnummer {number} an.",
     "payWithPaypal": "{total} mit PayPal bezahlen",
+    "payAmount": "{total} bezahlen",
     "paying": "PayPal wird geöffnet…",
     "paypalRedirect": "Sie werden zur Zahlung zu PayPal weitergeleitet und kehren danach auf diese Seite zurück.",
     "payOtherWays": "Weitere Zahlungsmöglichkeiten",

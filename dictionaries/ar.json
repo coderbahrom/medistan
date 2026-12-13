@@ -607,6 +607,7 @@
     "paymentPending": "سنرسل لك تفاصيل الدفع عبر البريد الإلكتروني قريبًا.",
     "paymentReference": "يرجى ذكر رقم الطلب {number} عند الدفع.",
     "payWithPaypal": "ادفع {total} عبر PayPal",
+    "payAmount": "ادفع {total}",
     "paying": "جارٍ فتح PayPal…",
     "paypalRedirect": "ستنتقل إلى PayPal لإتمام الدفع ثم تعود إلى هذه الصفحة.",
     "payOtherWays": "طرق دفع أخرى",

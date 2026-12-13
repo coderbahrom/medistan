@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { AlertCircle, CheckCircle2, Clock } from "lucide-react";
+import { AlertCircle, CheckCircle2, Clock, Lock } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { getNavMenu } from "@/lib/nav-menu";
 import { OrderProgress } from "@/components/store/order-progress";
@@ -133,8 +133,16 @@ export default async function OrderPage({
                 <form action={payWithPaypal} className="mt-4">
                   <input type="hidden" name="orderId" value={order.id} />
                   <input type="hidden" name="lang" value={lang} />
-                  <PayButton label={fill(t.payWithPaypal, { total: formatUsd(total) })} busyLabel={t.paying} />
-                  <p className="mt-2 text-xs text-slate-600">{t.paypalRedirect}</p>
+                  <PayButton
+                    label={fill(t.payWithPaypal, { total: formatUsd(total) })}
+                    // Isolated, so that in Arabic the "$" stays in front of the figure.
+                    short={fill(t.payAmount, { total: `\u2066${formatUsd(total)}\u2069` })}
+                    busyLabel={t.paying}
+                  />
+                  <p className="mt-3 flex items-start gap-1.5 text-xs text-slate-600">
+                    <Lock className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
+                    {t.paypalRedirect}
+                  </p>
                 </form>
               )}
               {paymentInstructions ? (

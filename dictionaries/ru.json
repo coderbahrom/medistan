@@ -607,6 +607,7 @@
     "paymentPending": "Реквизиты для оплаты мы пришлём по эл. почте в ближайшее время.",
     "paymentReference": "При оплате укажите номер заказа {number}.",
     "payWithPaypal": "Оплатить {total} через PayPal",
+    "payAmount": "Оплатить {total}",
     "paying": "Открываем PayPal…",
     "paypalRedirect": "Вы перейдёте на PayPal для оплаты, а затем вернётесь на эту страницу.",
     "payOtherWays": "Другие способы оплаты",
