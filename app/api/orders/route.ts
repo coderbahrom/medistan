@@ -5,6 +5,7 @@ import { isCountryCode } from "@/lib/countries";
 import { isSameOrigin, json } from "@/lib/http";
 import { notifyOrderPlaced } from "@/lib/order-emails";
 import { createOrderFromCart } from "@/lib/orders";
+import { getMinimumOrderCents } from "@/lib/settings";
 import { getBuyer } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -37,6 +38,7 @@ export async function POST(request: Request) {
   }
 
   const locale = field(form, "locale", 5);
+  const minimumCents = await getMinimumOrderCents();
   const order = await createOrderFromCart(
     buyer.userId,
     {
@@ -53,9 +55,10 @@ export async function POST(request: Request) {
       note: field(form, "note", 1000),
     },
     // A dealer orders like anyone else and says so; the price is agreed afterwards.
-    { dealer: form.get("dealer") === "on" }
+    { dealer: form.get("dealer") === "on", minimumCents }
   );
-  if (!order) return json({ error: "empty-cart" }, 409);
+  if (order === "empty") return json({ error: "empty-cart" }, 409);
+  if (order === "below-minimum") return json({ error: "below-minimum", minimumCents }, 409);
 
   // After the response: a slow or failing mail provider must not hold up the order.
   after(() => notifyOrderPlaced(order.id));

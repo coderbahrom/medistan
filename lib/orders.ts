@@ -32,8 +32,8 @@ export interface ShippingAddress {
 export async function createOrderFromCart(
   userId: string,
   address: ShippingAddress,
-  options: { dealer?: boolean } = {}
-): Promise<{ id: string; number: number } | null> {
+  options: { dealer?: boolean; minimumCents?: number } = {}
+): Promise<{ id: string; number: number } | "empty" | "below-minimum"> {
   const [inCatalogue, products] = await Promise.all([getCatalogueVariantIds(), getProducts("en")]);
 
   return getDb().transaction(async (tx) => {
@@ -77,7 +77,10 @@ export async function createOrderFromCart(
         },
       ];
     });
-    if (lines.length === 0) return null;
+    if (lines.length === 0) return "empty";
+    const subtotalCents = lines.reduce((sum, l) => sum + l.lineTotalCents, 0);
+    // Checked here, on what is really ordered: the cart page may be stale.
+    if (subtotalCents < (options.minimumCents ?? 0)) return "below-minimum";
 
     const id = randomUUID();
     const [order] = await tx
@@ -85,7 +88,7 @@ export async function createOrderFromCart(
       .values({
         id,
         userId,
-        subtotalCents: lines.reduce((sum, l) => sum + l.lineTotalCents, 0),
+        subtotalCents,
         dealer: options.dealer === true,
         ...address,
       })

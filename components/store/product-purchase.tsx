@@ -22,6 +22,8 @@ export interface PurchaseCopy {
   /** "Expected back by {date}" */
   restockBy: string;
   outOfStockNote: string;
+  /** "Minimum order: {amount}" */
+  minimumOrder: string;
 }
 
 interface Variant {
@@ -38,7 +40,7 @@ type Viewer = "signed-out" | "no-profile" | "ok";
 
 type Load =
   | { state: "loading" }
-  | { state: "ok"; viewer: Viewer; variants: Variant[] }
+  | { state: "ok"; viewer: Viewer; variants: Variant[]; minimumOrderCents: number }
   | { state: "error" };
 
 const MAX_QUANTITY = 999;
@@ -66,9 +68,9 @@ export function ProductPurchase({
     let cancelled = false;
     fetch(`/api/store/variants?product=${encodeURIComponent(productSlug)}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((data: { viewer: Viewer; variants: Variant[] }) => {
+      .then((data: { viewer: Viewer; variants: Variant[]; minimumOrderCents?: number }) => {
         if (cancelled) return;
-        setLoad({ state: "ok", viewer: data.viewer, variants: data.variants });
+        setLoad({ state: "ok", viewer: data.viewer, variants: data.variants, minimumOrderCents: data.minimumOrderCents ?? 0 });
         // Preselect the first size that can actually be bought.
         setSelected((data.variants.find(buyable) ?? data.variants[0])?.id ?? null);
       })
@@ -186,6 +188,12 @@ export function ProductPurchase({
             <p className="mt-0.5 text-amber-900">{t.outOfStockNote}</p>
           </div>
         </div>
+      )}
+
+      {load.minimumOrderCents > 0 && load.variants.some((v) => v.priceUsdCents !== null) && (
+        <p className="mt-3 text-[11px] text-slate-500">
+          {fill(t.minimumOrder, { amount: formatUsd(load.minimumOrderCents) })}
+        </p>
       )}
 
       {status === "added" && (

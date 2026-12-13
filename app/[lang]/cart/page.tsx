@@ -7,6 +7,7 @@ import { CartView } from "@/components/store/cart-view";
 import { DealerNote } from "@/components/dealer-note";
 import { waMsg } from "@/lib/whatsapp";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
+import { getMinimumOrderCents } from "@/lib/settings";
 import { getBuyer, getCart } from "@/lib/store";
 import { getDictionary, hasLocale } from "../dictionaries";
 
@@ -25,7 +26,10 @@ export default async function CartPage({
   // lives in their browser, so there is nothing to load for them here.
   const buyer = await getBuyer();
   const dict = await getDictionary(lang);
-  const cart = buyer.state === "ok" ? await getCart(buyer.userId) : null;
+  const [cart, minimumCents] = await Promise.all([
+    buyer.state === "ok" ? getCart(buyer.userId) : null,
+    getMinimumOrderCents(),
+  ]);
 
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
@@ -49,6 +53,7 @@ export default async function CartPage({
           <CartView
             initial={cart}
             viewer={buyer.state}
+            minimumCents={minimumCents}
             lang={lang}
             t={{ ...dict.store, proceedToCheckout: dict.orders.proceedToCheckout, signIn: dict.auth.signIn }}
           />

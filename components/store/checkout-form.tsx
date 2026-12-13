@@ -3,11 +3,12 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { track } from "@/lib/analytics";
+import { fill } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { fieldInput, fieldLabel } from "@/components/auth/clinic-fields";
-import { announceCartChanged } from "./cart-events";
+import { announceCartChanged, formatUsd } from "./cart-events";
 
 export interface CheckoutCopy {
   shippingAddress: string;
@@ -29,6 +30,8 @@ export interface CheckoutCopy {
   checkoutNote: string;
   errAddress: string;
   errEmptyCart: string;
+  /** "The minimum order is {amount}…" */
+  errMinimum: string;
   errOrder: string;
 }
 
@@ -60,7 +63,7 @@ export function CheckoutForm({
     setBusy(true);
     try {
       const response = await fetch("/api/orders", { method: "POST", body: new FormData(event.currentTarget) });
-      const data = (await response.json()) as { id?: string; number?: number; error?: string };
+      const data = (await response.json()) as { id?: string; number?: number; error?: string; minimumCents?: number };
       if (response.ok && data.id) {
         // Not "purchase": no money has changed hands when an order is placed.
         track("order_placed", { order_number: data.number });
@@ -68,7 +71,15 @@ export function CheckoutForm({
         router.push(`/${lang}/account/orders/${data.id}?placed=1`);
         return;
       }
-      setError(data.error === "address" ? t.errAddress : data.error === "empty-cart" ? t.errEmptyCart : t.errOrder);
+      setError(
+        data.error === "address"
+          ? t.errAddress
+          : data.error === "empty-cart"
+            ? t.errEmptyCart
+            : data.error === "below-minimum" && typeof data.minimumCents === "number"
+              ? fill(t.errMinimum, { amount: formatUsd(data.minimumCents) })
+              : t.errOrder
+      );
     } catch {
       setError(t.errOrder);
     }

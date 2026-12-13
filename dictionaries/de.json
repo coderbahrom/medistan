@@ -569,7 +569,9 @@
     "addedShort": "Hinzugefügt",
     "outOfStock": "Nicht auf Lager",
     "restockBy": "Voraussichtlich ab {date} wieder verfügbar",
-    "outOfStockNote": "Diese Größe ist derzeit nicht auf Lager und kann im Moment nicht bestellt werden."
+    "outOfStockNote": "Diese Größe ist derzeit nicht auf Lager und kann im Moment nicht bestellt werden.",
+    "minimumOrder": "Mindestbestellwert: {amount}",
+    "minimumOrderShort": "Der Mindestbestellwert beträgt {amount}. Legen Sie noch Artikel im Wert von {more} in den Warenkorb, um zu bestellen."
   },
   "orders": {
     "proceedToCheckout": "Zur Bestellung",
@@ -656,7 +658,8 @@
     "dealerCheckboxHelp": "Bestellen Sie wie gewohnt und kontaktieren Sie uns dann per WhatsApp oder E-Mail. Wir tragen den vereinbarten Preis in Ihre Bestellung ein, bevor Sie bezahlen.",
     "dealerTitle": "Händlerbestellung — vereinbaren wir Ihren Preis",
     "dealerBody": "Kontaktieren Sie uns per WhatsApp oder E-Mail und nennen Sie diese Bestellnummer. Sobald der Preis vereinbart ist, aktualisieren und bestätigen wir die Bestellung; anschließend bezahlen Sie hier den vereinbarten Gesamtbetrag.",
-    "agreedPrice": "Vereinbarter Preis"
+    "agreedPrice": "Vereinbarter Preis",
+    "errMinimum": "Der Mindestbestellwert beträgt {amount}. Bitte legen Sie weitere Artikel in den Warenkorb."
   },
   "emails": {
     "greeting": "Guten Tag {name},",
