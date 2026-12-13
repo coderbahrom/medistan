@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, MessageCircle, ShieldCheck, Globe2, Award, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
@@ -11,6 +10,9 @@ import { isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
 import type { Product } from "@/data/products";
 import { fill, fillCount } from "@/lib/catalog";
 import { getProducts } from "@/lib/catalogue";
+import { getSizesByProduct } from "@/lib/store";
+import { ACCOUNTS_ENABLED } from "@/lib/accounts";
+import { ProductCard } from "@/components/store/product-card";
 import type { Dictionary } from "../dictionaries";
 import { getDictionary, hasLocale, locales } from "../dictionaries";
 import { notFound } from "next/navigation";
@@ -68,12 +70,13 @@ export default async function ProductsPage({
   const t = dict.products;
   const tc = dict.common;
 
-  const products = await getProducts(lang);
+  const [products, sizes] = await Promise.all([getProducts(lang), getSizesByProduct()]);
   const chosen = featuredSlugs
     .map((s) => products.find((p) => p.slug === s))
     .filter((p): p is Product => p !== undefined);
-  // The hand-picked four first; the rest of the catalogue fills any gap.
-  const featured = [...chosen, ...products.filter((p) => !chosen.includes(p))].slice(0, featuredSlugs.length);
+  // The whole catalogue, the hand-picked four first.
+  const listed = [...chosen, ...products.filter((p) => !chosen.includes(p))];
+  const cardCopy = { ...dict.store, ...tc };
 
   const boneGrafts = products.filter((p) => p.category === "bone-graft");
   const membranes = products.filter((p) => p.category === "membrane");
@@ -109,7 +112,7 @@ export default async function ProductsPage({
       <Navbar lang={lang} t={dict.nav} menu={await getNavMenu(lang)} />
 
       {/* Hero */}
-      <section className="border-b border-slate-200/80 bg-linear-to-b from-slate-50/60 to-white py-16 lg:py-24">
+      <section className="border-b border-slate-200/80 bg-linear-to-b from-slate-50/60 to-white py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-slate-500">
             {t.dentalMaterials}
@@ -122,6 +125,30 @@ export default async function ProductsPage({
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 lg:text-lg">
             {t.heroDescription}
           </p>
+        </div>
+      </section>
+
+      {/* Every product, ready to buy */}
+      <section className="border-b border-slate-200/80 bg-slate-50/50 py-12 lg:py-16">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <h2 className="mb-8 font-serif text-3xl font-normal tracking-tight text-slate-900 lg:text-4xl">
+            {dict.home.allProducts}
+            <span className="ms-3 align-middle font-sans text-sm font-normal text-slate-500">
+              {fillCount(lang, dict.filters.productCount, products.length)}
+            </span>
+          </h2>
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {listed.map((p) => (
+              <ProductCard
+                key={p.id}
+                product={p}
+                lang={lang}
+                specLine={getSpecLine(p, dict.filters)}
+                sizes={ACCOUNTS_ENABLED ? (sizes[p.slug] ?? []) : undefined}
+                t={cardCopy}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -180,39 +207,6 @@ export default async function ProductsPage({
                 <ArrowRight className="rtl:rotate-180 h-4 w-4" />
               </div>
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured */}
-      <section className="border-b border-slate-200/80 bg-slate-50/50 py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="mb-10">
-            <div className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-slate-500">{t.featured}</div>
-            <h2 className="font-serif text-3xl font-normal tracking-tight text-slate-900 lg:text-4xl">{t.mostRequested}</h2>
-          </div>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.map((p) => (
-              <Link
-                key={p.id}
-                href={`/${lang}/products/${p.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-200/60"
-              >
-                <div className="relative aspect-square overflow-hidden bg-linear-to-b from-slate-50 to-white">
-                  <Image src={p.image} alt={`${p.name} — ${p.subcategory}`} fill className="object-contain p-6" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="text-[10px] font-semibold uppercase tracking-widest text-slate-500">
-                    {p.category === "bone-graft" ? tc.boneGraft : tc.membrane}
-                  </div>
-                  <div className="mt-1 text-base font-semibold text-slate-900"><bdi>{p.name}</bdi></div>
-                  <div className="mt-0.5 text-xs text-slate-500">{getSpecLine(p, dict.filters)}</div>
-                  <div className="mt-auto pt-4 flex items-center gap-1 text-xs font-medium text-slate-900 group-hover:underline">
-                    {tc.viewDetails2} <ArrowRight className="rtl:rotate-180 h-3 w-3" />
-                  </div>
-                </div>
-              </Link>
-            ))}
           </div>
         </div>
       </section>

@@ -3,11 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Minus, Plus, ShoppingCart } from "lucide-react";
-import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
-import { announceCartChanged, formatUsd } from "./cart-events";
-import { addGuestLine } from "./guest-cart";
+import { addToCart } from "./add-to-cart";
+import { formatUsd } from "./cart-events";
 
 export interface PurchaseCopy {
   size: string;
@@ -83,33 +82,11 @@ export function ProductPurchase({
 
   const viewer = load.viewer;
 
-  async function addToCart() {
-    if (!current || !canBuy) return;
+  async function add() {
+    if (!current || current.priceUsdCents === null) return;
     setStatus("busy");
     try {
-      // 401/403: the session ended since the page loaded — fall back to the browser cart.
-      const response =
-        viewer === "ok"
-          ? await fetch("/api/cart", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ variantId: current.id, quantity, mode: "add" }),
-            })
-          : null;
-      if (response?.ok) {
-        const cart = (await response.json()) as { count: number };
-        announceCartChanged(cart.count);
-      } else if (!response || response.status === 401 || response.status === 403) {
-        addGuestLine(current.id, quantity);
-      } else {
-        throw new Error();
-      }
-      track("add_to_cart", {
-        currency: "USD",
-        value: ((current.priceUsdCents ?? 0) * quantity) / 100,
-        item_id: current.id,
-        quantity,
-      });
+      await addToCart({ variantId: current.id, quantity, priceUsdCents: current.priceUsdCents }, viewer === "ok");
       setStatus("added");
     } catch {
       setStatus("error");
@@ -171,7 +148,7 @@ export function ProductPurchase({
           </div>
           <button
             type="button"
-            onClick={addToCart}
+            onClick={add}
             disabled={status === "busy"}
             className={cn(buttonVariants({ size: "lg" }), "h-11 rounded-full bg-slate-900 px-6 text-sm text-white hover:bg-slate-800 disabled:opacity-60")}
           >

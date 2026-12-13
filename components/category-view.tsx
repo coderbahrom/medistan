@@ -18,6 +18,7 @@ import { isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
 import { matchProduct, type FilterGroup } from "@/lib/product-filters";
 import { fill, fillCount } from "@/lib/catalog";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
+import { QuickBuy, type QuickBuyCopy, type QuickBuySize } from "@/components/store/quick-buy";
 
 // ---------------------------------------------------------------------------
 // Props — everything crossing the server boundary is plain data
@@ -88,6 +89,9 @@ interface CategoryViewProps {
   faqItems: { q: string; a: string }[];
   t: CategoryViewCopy;
   lang?: string;
+  /** Sizes with prices by product slug, where the store is on: the cards then sell. */
+  sizes?: Record<string, QuickBuySize[]>;
+  buy?: QuickBuyCopy;
 }
 
 // ---------------------------------------------------------------------------
@@ -195,6 +199,8 @@ export function CategoryView({
   faqItems,
   t,
   lang = "en",
+  sizes,
+  buy,
 }: CategoryViewProps) {
   const search = useSyncExternalStore(subscribeToUrl, readSearch, noSearch);
   const searchParams = useMemo(() => new URLSearchParams(search), [search]);
@@ -389,10 +395,16 @@ export function CategoryView({
                     <p className="mb-2 flex-1 text-sm leading-relaxed text-slate-600 line-clamp-3">
                       {p.tagline}
                     </p>
-                    {getSizeSummary(p, t) && (
-                      <p className="mb-3 text-[11px] font-medium text-slate-500">
-                        {getSizeSummary(p, t)}
-                      </p>
+                    {sizes && buy ? (
+                      <div className="mb-3 border-t border-slate-100 pt-3">
+                        <QuickBuy sizes={sizes[p.slug] ?? []} t={buy} />
+                      </div>
+                    ) : (
+                      getSizeSummary(p, t) && (
+                        <p className="mb-3 text-[11px] font-medium text-slate-500">
+                          {getSizeSummary(p, t)}
+                        </p>
+                      )
                     )}
                     <div className="flex items-center gap-2">
                       <Link

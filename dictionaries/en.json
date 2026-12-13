@@ -563,7 +563,10 @@
     "remove": "Remove",
     "unavailable": "No longer available",
     "totalNote": "Shipping and any import duties are confirmed with your order.",
-    "errCart": "Could not update the cart. Please try again."
+    "errCart": "Could not update the cart. Please try again.",
+    "shopProducts": "Shop products",
+    "viewAllProducts": "View all products",
+    "addedShort": "Added"
   },
   "orders": {
     "proceedToCheckout": "Proceed to checkout",

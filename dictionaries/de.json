@@ -563,7 +563,10 @@
     "remove": "Entfernen",
     "unavailable": "Nicht mehr verfügbar",
     "totalNote": "Versand und etwaige Einfuhrabgaben werden mit Ihrer Bestellung bestätigt.",
-    "errCart": "Der Warenkorb konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut."
+    "errCart": "Der Warenkorb konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
+    "shopProducts": "Produkte kaufen",
+    "viewAllProducts": "Alle Produkte ansehen",
+    "addedShort": "Hinzugefügt"
   },
   "orders": {
     "proceedToCheckout": "Zur Bestellung",
