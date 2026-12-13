@@ -72,9 +72,17 @@ export async function updateOrder(
       "This order is waiting for stock, so the buyer cannot be asked to pay yet. When the stock is in, press “Stock is in” below, then confirm."
     );
   }
+  // Nor can it leave: what is not there cannot be shipped. Saying the stock is
+  // in is a step of its own, so the buyer hears of it before the parcel does.
+  if ((status === "shipped" || status === "delivered") && current.delayUntil !== null) {
+    return fail(
+      `This order is waiting for stock, so it cannot be marked ${status}. When the stock is in, press “Stock is in” below, then save this again.`
+    );
+  }
 
   const now = new Date();
-  // An order that has left, or will not, is no longer waiting for stock.
+  // A cancelled order is no longer waiting for stock. (One that is waiting
+  // cannot be shipped, so shipped and delivered find nothing to clear.)
   const waitIsOver = !canBeDelayed(status);
   await db.transaction(async (tx) => {
     await tx
