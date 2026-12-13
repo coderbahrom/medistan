@@ -71,6 +71,13 @@
       "when": 1797160045216,
       "tag": "0009_order_stock_delay",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797161259128,
+      "tag": "0010_size_out_of_stock",
+      "breakpoints": true
     }
   ]
 }

@@ -566,7 +566,10 @@
     "errCart": "Der Warenkorb konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
     "shopProducts": "Produkte kaufen",
     "viewAllProducts": "Alle Produkte ansehen",
-    "addedShort": "Hinzugefügt"
+    "addedShort": "Hinzugefügt",
+    "outOfStock": "Nicht auf Lager",
+    "restockBy": "Voraussichtlich ab {date} wieder verfügbar",
+    "outOfStockNote": "Diese Größe ist derzeit nicht auf Lager und kann im Moment nicht bestellt werden."
   },
   "orders": {
     "proceedToCheckout": "Zur Bestellung",

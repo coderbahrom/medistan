@@ -92,6 +92,13 @@ export const productVariants = pgTable(
      */
     priceUsdCents: integer("price_usd_cents"),
     active: boolean("active").notNull().default(true),
+    /**
+     * Set by an admin when there is none left. The size stays on the site with
+     * its price, marked "Out of stock", and cannot be added to a cart.
+     */
+    outOfStock: boolean("out_of_stock").notNull().default(false),
+    /** When the stock is expected back, if known. Shown to buyers until the day has passed. */
+    restockOn: date("restock_on", { mode: "string" }),
     sortOrder: integer("sort_order").notNull().default(0),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()

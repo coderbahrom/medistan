@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
+import { fill } from "@/lib/catalog";
+import { formatDay } from "@/lib/order-shared";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { announceCartChanged, formatUsd } from "./cart-events";
@@ -25,6 +27,9 @@ export interface CartCopy {
   total: string;
   remove: string;
   unavailable: string;
+  outOfStock: string;
+  /** "Expected back by {date}" */
+  restockBy: string;
   totalNote: string;
   errCart: string;
   proceedToCheckout: string;
@@ -43,6 +48,8 @@ export interface CartLineView {
   quantity: number;
   unitPriceCents: number | null;
   lineTotalCents: number | null;
+  outOfStock: boolean;
+  restockOn: string | null;
 }
 
 export interface CartData {
@@ -174,7 +181,12 @@ export function CartView({
                   {available ? (
                     <>{t.unitPrice}: {formatUsd(line.unitPriceCents!)}</>
                   ) : (
-                    <span className="font-medium text-amber-700">{t.unavailable}</span>
+                    <span className="font-medium text-amber-700">
+                      {line.outOfStock ? t.outOfStock : t.unavailable}
+                      {line.outOfStock && line.restockOn && (
+                        <> — {fill(t.restockBy, { date: formatDay(line.restockOn, lang) })}</>
+                      )}
+                    </span>
                   )}
                 </div>
               </div>

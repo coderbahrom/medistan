@@ -45,6 +45,7 @@ export async function createOrderFromCart(
         sku: productVariants.sku,
         priceUsdCents: productVariants.priceUsdCents,
         active: productVariants.active,
+        outOfStock: productVariants.outOfStock,
       })
       .from(cartItems)
       .innerJoin(productVariants, eq(productVariants.id, cartItems.variantId))
@@ -53,7 +54,13 @@ export async function createOrderFromCart(
 
     const lines = rows.flatMap((row) => {
       const product = products.find((p) => p.slug === row.productSlug);
-      if (!product || !row.active || row.priceUsdCents === null || !inCatalogue.has(row.variantId)) {
+      if (
+        !product ||
+        !row.active ||
+        row.priceUsdCents === null ||
+        row.outOfStock ||
+        !inCatalogue.has(row.variantId)
+      ) {
         return [];
       }
       return [

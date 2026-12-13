@@ -566,7 +566,10 @@
     "errCart": "تعذّر تحديث السلة. يرجى المحاولة مرة أخرى.",
     "shopProducts": "تسوّق المنتجات",
     "viewAllProducts": "عرض جميع المنتجات",
-    "addedShort": "تمت الإضافة"
+    "addedShort": "تمت الإضافة",
+    "outOfStock": "غير متوفر حاليًا",
+    "restockBy": "متوقع توفره بحلول {date}",
+    "outOfStockNote": "هذا المقاس غير متوفر حاليًا ولا يمكن طلبه في الوقت الحالي."
   },
   "orders": {
     "proceedToCheckout": "متابعة الطلب",

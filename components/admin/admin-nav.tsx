@@ -9,7 +9,7 @@ const LINKS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/orders", label: "Orders", icon: Package },
   { href: "/admin/products", label: "Products", icon: Boxes },
-  { href: "/admin/prices", label: "Prices", icon: Tag },
+  { href: "/admin/prices", label: "Prices & stock", icon: Tag },
   { href: "/admin/customers", label: "Customers", icon: Users },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];

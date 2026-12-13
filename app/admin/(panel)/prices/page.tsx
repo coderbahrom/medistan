@@ -6,9 +6,10 @@ import { productVariants } from "@/db/schema";
 import { PriceForm, type PriceRow } from "@/components/admin/price-form";
 import { requireAdmin } from "@/lib/admin";
 import { getProducts } from "@/lib/catalogue";
+import { dayFromNow } from "@/lib/order-shared";
 import { centsToInput } from "@/lib/variants";
 
-export const metadata: Metadata = { title: "Prices" };
+export const metadata: Metadata = { title: "Prices and stock" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminPricesPage() {
@@ -23,16 +24,23 @@ export default async function AdminPricesPage() {
   const byId = new Map(variants.map((v) => [v.id, v]));
 
   const priced = variants.filter((v) => v.priceUsdCents !== null).length;
+  const out = variants.filter((v) => v.outOfStock).length;
+  const today = dayFromNow();
   // A size with no row means the catalogue has not been copied into the database yet.
   const missing = ids.filter((id) => !byId.has(id));
 
   return (
     <>
-      <h1 className="font-serif text-3xl font-normal tracking-tight">Prices</h1>
+      <h1 className="font-serif text-3xl font-normal tracking-tight">Prices and stock</h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
         Dentist prices in US dollars, per size. {priced} of {variants.length} sizes have a price.
         A size with no price is shown as “price on request” and cannot be ordered; a size that is
         not on sale is hidden from buyers.
+      </p>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
+        Tick “Out of stock” when there is none left: buyers still see the size and its price,
+        marked “Out of stock”, and cannot add it to a cart until you untick it. The date is
+        optional. {out === 0 ? "Nothing is marked out of stock." : `${out} size${out === 1 ? " is" : "s are"} marked out of stock now.`}
       </p>
 
       {missing.length > 0 && (
@@ -53,6 +61,8 @@ export default async function AdminPricesPage() {
               sku: v.sku,
               price: centsToInput(v.priceUsdCents),
               active: v.active,
+              outOfStock: v.outOfStock,
+              restockOn: v.restockOn ?? "",
             }));
           if (rows.length === 0) return null;
 
@@ -65,6 +75,11 @@ export default async function AdminPricesPage() {
                 <div className="min-w-0">
                   <h2 className="text-base font-semibold tracking-tight">
                     {product.name}
+                    {rows.some((r) => r.outOfStock) && (
+                      <span className="ms-2 rounded-full bg-amber-100 px-2 py-0.5 align-middle text-[9px] font-semibold uppercase tracking-wider text-amber-800">
+                        {rows.every((r) => r.outOfStock) ? "out of stock" : "partly out of stock"}
+                      </span>
+                    )}
                     {product.published === false && (
                       <span className="ms-2 rounded-full bg-slate-200 px-2 py-0.5 align-middle text-[9px] font-semibold uppercase tracking-wider text-slate-600">
                         hidden
@@ -74,7 +89,7 @@ export default async function AdminPricesPage() {
                   <p className="text-xs text-slate-500">{product.subcategory}</p>
                 </div>
               </div>
-              <PriceForm productSlug={product.slug} productName={product.name} rows={rows} />
+              <PriceForm productSlug={product.slug} productName={product.name} rows={rows} today={today} />
             </section>
           );
         })}

@@ -566,7 +566,10 @@
     "errCart": "Could not update the cart. Please try again.",
     "shopProducts": "Shop products",
     "viewAllProducts": "View all products",
-    "addedShort": "Added"
+    "addedShort": "Added",
+    "outOfStock": "Out of stock",
+    "restockBy": "Expected back by {date}",
+    "outOfStockNote": "This size is out of stock and cannot be ordered right now."
   },
   "orders": {
     "proceedToCheckout": "Proceed to checkout",

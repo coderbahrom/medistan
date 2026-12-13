@@ -397,7 +397,7 @@ export function CategoryView({
                     </p>
                     {sizes && buy ? (
                       <div className="mb-3 border-t border-slate-100 pt-3">
-                        <QuickBuy sizes={sizes[p.slug] ?? []} t={buy} />
+                        <QuickBuy sizes={sizes[p.slug] ?? []} lang={lang} t={buy} />
                       </div>
                     ) : (
                       getSizeSummary(p, t) && (
