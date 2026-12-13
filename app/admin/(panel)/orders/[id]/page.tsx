@@ -209,7 +209,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
                 {delayUntil
                   ? "When the stock arrives — early or late — press “Stock is in” at the bottom. To move the date, change it and send it again."
                   : "Tell the buyer the order has to wait, and until when. They are emailed and see it on their order; the status above stays as it is."}{" "}
-                While an order waits, the buyer is not asked to pay and it cannot be confirmed.
+                While an order waits, the buyer is not asked to pay, and it cannot be confirmed or shipped.
               </p>
               <DelayForm
                 orderId={order.id}
