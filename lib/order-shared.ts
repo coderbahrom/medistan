@@ -59,3 +59,33 @@ export function trackingUrl(carrier: string | null, trackingNumber: string | nul
 export function formatUsd(cents: number): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(cents / 100);
 }
+
+/** Stages in which an order can still be waiting for stock. */
+export function canBeDelayed(status: OrderStatusValue): boolean {
+  return status === "pending" || status === "confirmed" || status === "paid";
+}
+
+/** How long until the stock is expected: the choices an admin is offered. */
+export const DELAY_PRESETS = [
+  { days: 7, label: "1 week" },
+  { days: 14, label: "2 weeks" },
+  { days: 21, label: "3 weeks" },
+  { days: 30, label: "1 month" },
+  { days: 45, label: "6 weeks" },
+  { days: 60, label: "2 months" },
+] as const;
+
+/** Today, or a day `offset` days from now, as "YYYY-MM-DD" (UTC). */
+export function dayFromNow(offset = 0): string {
+  return new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
+}
+
+/** A stored day ("YYYY-MM-DD") written out in a language, e.g. "5 January 2027". */
+export function formatDay(day: string, lang: string): string {
+  return new Intl.DateTimeFormat(lang, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${day}T00:00:00Z`));
+}
+
+/** True once the day stock was expected on is behind us. */
+export function dayHasPassed(day: string): boolean {
+  return day < dayFromNow();
+}

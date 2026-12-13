@@ -635,7 +635,19 @@
     "hintCancelled": "This order was cancelled.",
     "shippedOn": "Shipped on {date}",
     "deliveredOn": "Delivered on {date}",
-    "plusShipping": "+ shipping"
+    "plusShipping": "+ shipping",
+    "outOfStock": "Out of stock",
+    "expectedBy": "Expected by",
+    "delayBadge": "Delayed",
+    "delayTitle": "This order is delayed — expected by {date}",
+    "delayTitleOverdue": "This order is still delayed",
+    "delayBody": "The items marked “Out of stock” below are temporarily unavailable. We will ship your complete order as soon as they arrive — there is nothing you need to do.",
+    "delayBodyOverdue": "The date we expected ({date}) has passed. We are checking with our warehouse and will email you a new date shortly.",
+    "delayCancel": "Prefer not to wait? We will cancel the order, with a full refund if you have already paid.",
+    "delayContact": "Contact us",
+    "delayNoteTitle": "Message from Medistan",
+    "delayHint": "Out of stock — expected by {date}",
+    "delayHintOverdue": "Out of stock — a new date will follow"
   },
   "emails": {
     "greeting": "Hello {name},",
@@ -653,6 +665,15 @@
     "resetIntro": "We received a request to reset the password for your Medistan account. The link below is valid for one hour.",
     "resetButton": "Choose a new password",
     "resetIgnore": "If you did not ask for this, you can ignore this email — your password stays the same.",
+    "delaySubject": "Order {number} is delayed — expected by {date}",
+    "delayUpdatedSubject": "Order {number}: new expected date — {date}",
+    "delayIntro": "We are sorry: part of your order is temporarily out of stock, so it will ship later than planned.",
+    "delayUpdatedIntro": "The expected date for your order has changed. We are sorry for the wait.",
+    "delayWait": "We expect the stock by {date} and will ship your complete order as soon as it arrives. There is nothing you need to do.",
+    "delayCancel": "If you would rather not wait, reply to this email and we will cancel the order, with a full refund if you have already paid.",
+    "delayResolvedSubject": "Order {number}: back in stock",
+    "delayResolvedIntro": "Good news: the items we were waiting for are back in stock, and your order is moving again.",
+    "delayResolvedNext": "We will email you the tracking number as soon as it ships.",
     "footer": "Medistan · Seoul, Republic of Korea"
   },
   "contact": {

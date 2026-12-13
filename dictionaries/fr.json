@@ -635,7 +635,19 @@
     "hintCancelled": "Cette commande a été annulée.",
     "shippedOn": "Expédiée le {date}",
     "deliveredOn": "Livrée le {date}",
-    "plusShipping": "+ livraison"
+    "plusShipping": "+ livraison",
+    "outOfStock": "En rupture de stock",
+    "expectedBy": "Disponibilité prévue le",
+    "delayBadge": "Retardée",
+    "delayTitle": "Cette commande est retardée — disponibilité prévue le {date}",
+    "delayTitleOverdue": "Cette commande est toujours retardée",
+    "delayBody": "Les articles marqués « En rupture de stock » ci-dessous sont temporairement indisponibles. Nous expédierons votre commande complète dès leur arrivée — vous n'avez rien à faire.",
+    "delayBodyOverdue": "La date prévue ({date}) est dépassée. Nous vérifions auprès de notre entrepôt et vous enverrons très prochainement une nouvelle date par e-mail.",
+    "delayCancel": "Vous préférez ne pas attendre ? Nous annulerons la commande, avec un remboursement intégral si vous avez déjà payé.",
+    "delayContact": "Nous contacter",
+    "delayNoteTitle": "Message de Medistan",
+    "delayHint": "En rupture de stock — prévu le {date}",
+    "delayHintOverdue": "En rupture de stock — nouvelle date à venir"
   },
   "emails": {
     "greeting": "Bonjour {name},",
@@ -653,6 +665,15 @@
     "resetIntro": "Nous avons reçu une demande de réinitialisation du mot de passe de votre compte Medistan. Le lien ci-dessous est valable une heure.",
     "resetButton": "Choisir un nouveau mot de passe",
     "resetIgnore": "Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail — votre mot de passe reste inchangé.",
+    "delaySubject": "Commande {number} retardée — disponibilité prévue le {date}",
+    "delayUpdatedSubject": "Commande {number} : nouvelle date prévue — {date}",
+    "delayIntro": "Nous sommes désolés : une partie de votre commande est temporairement en rupture de stock et sera donc expédiée plus tard que prévu.",
+    "delayUpdatedIntro": "La date prévue pour votre commande a changé. Nous vous prions de nous excuser pour cette attente.",
+    "delayWait": "Nous attendons le stock pour le {date} et expédierons votre commande complète dès son arrivée. Vous n'avez rien à faire.",
+    "delayCancel": "Si vous préférez ne pas attendre, répondez à cet e-mail : nous annulerons la commande, avec un remboursement intégral si vous avez déjà payé.",
+    "delayResolvedSubject": "Commande {number} : de nouveau en stock",
+    "delayResolvedIntro": "Bonne nouvelle : les articles que nous attendions sont de nouveau en stock et votre commande reprend son cours.",
+    "delayResolvedNext": "Nous vous enverrons le numéro de suivi par e-mail dès son expédition.",
     "footer": "Medistan · Séoul, République de Corée"
   },
   "contact": {

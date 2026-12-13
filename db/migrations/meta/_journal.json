@@ -64,6 +64,13 @@
       "when": 1797060222288,
       "tag": "0008_paypal_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797160045216,
+      "tag": "0009_order_stock_delay",
+      "breakpoints": true
     }
   ]
 }

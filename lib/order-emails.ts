@@ -7,7 +7,7 @@ import { fill } from "@/lib/catalog";
 import { countryName } from "@/lib/countries";
 import { renderEmail, sendEmail, siteOrigin } from "@/lib/email";
 import { adminUrl } from "@/lib/hosts";
-import { carrierName, formatOrderNumber, formatUsd, trackingUrl } from "@/lib/order-shared";
+import { carrierName, formatDay, formatOrderNumber, formatUsd, trackingUrl } from "@/lib/order-shared";
 import { getOrder } from "@/lib/orders";
 import { paypalEnabled } from "@/lib/paypal";
 import { getPaymentInstructions } from "@/lib/settings";
@@ -161,6 +161,55 @@ export async function notifyOrderStatus(orderId: string): Promise<void> {
         ? { label: t.trackShipment, url: track }
         : viewOrder,
       footer: dict.emails.footer,
+    }),
+  });
+}
+
+/**
+ * Tells the buyer their order is waiting for stock ("delayed"), that the
+ * expected date moved ("updated"), or that the stock is in ("resolved").
+ * Replying to the message reaches Medistan, which is how a buyer who would
+ * rather not wait asks to cancel.
+ */
+export async function notifyOrderDelay(orderId: string, kind: "delayed" | "updated" | "resolved"): Promise<void> {
+  const data = await load(orderId);
+  if (!data) return;
+  const { order, items, buyer, locale, dict } = data;
+  const t = dict.orders;
+  const e = dict.emails;
+  const number = formatOrderNumber(order.number);
+  const layout = {
+    dir: locale === "ar" ? ("rtl" as const) : ("ltr" as const),
+    greeting: fill(e.greeting, { name: buyer.name }),
+    button: { label: e.viewOrder, url: `${siteOrigin()}/${locale}/account/orders/${order.id}` },
+    footer: e.footer,
+  };
+
+  if (kind === "resolved") {
+    await sendEmail({
+      to: buyer.email,
+      subject: fill(e.delayResolvedSubject, { number }),
+      ...renderEmail({ ...layout, paragraphs: [e.delayResolvedIntro, e.delayResolvedNext] }),
+    });
+    return;
+  }
+
+  // The notice may have been removed again before this ran.
+  if (!order.delayUntil) return;
+  const date = formatDay(order.delayUntil, locale);
+  await sendEmail({
+    to: buyer.email,
+    subject: fill(kind === "updated" ? e.delayUpdatedSubject : e.delaySubject, { number, date }),
+    ...renderEmail({
+      ...layout,
+      paragraphs: [kind === "updated" ? e.delayUpdatedIntro : e.delayIntro, fill(e.delayWait, { date }), e.delayCancel],
+      rows: [
+        ...items
+          .filter((item) => item.outOfStock)
+          .map((item): [string, string] => [`${item.productName} · ${item.label} × ${item.quantity}`, t.outOfStock]),
+        [t.expectedBy, date],
+      ],
+      note: order.delayNote ? { title: t.delayNoteTitle, verbatim: order.delayNote } : undefined,
     }),
   });
 }
