@@ -8,6 +8,7 @@ import { getSessionUser } from "@/lib/auth";
 import { listCountries } from "@/lib/countries";
 import { formatUsd } from "@/lib/order-shared";
 import { getClinicProfile } from "@/lib/profile";
+import { getMinimumOrderCents } from "@/lib/settings";
 import { getCart } from "@/lib/store";
 import { getDictionary, hasLocale } from "../dictionaries";
 
@@ -31,6 +32,8 @@ export default async function CheckoutPage({
   const lines = cart.lines.filter((l) => l.lineTotalCents !== null);
   // Nothing that can be ordered — the cart page explains why.
   if (lines.length === 0) redirect(`/${lang}/cart`);
+  // Too small to send — the cart page says how much is missing.
+  if (cart.totalCents < (await getMinimumOrderCents())) redirect(`/${lang}/cart`);
 
   const dict = await getDictionary(lang);
   const t = dict.orders;

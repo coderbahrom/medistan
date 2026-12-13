@@ -569,7 +569,9 @@
     "addedShort": "Ajouté",
     "outOfStock": "En rupture de stock",
     "restockBy": "Retour en stock prévu le {date}",
-    "outOfStockNote": "Cette taille est en rupture de stock et ne peut pas être commandée pour le moment."
+    "outOfStockNote": "Cette taille est en rupture de stock et ne peut pas être commandée pour le moment.",
+    "minimumOrder": "Commande minimale : {amount}",
+    "minimumOrderShort": "La commande minimale est de {amount}. Ajoutez encore {more} pour passer commande."
   },
   "orders": {
     "proceedToCheckout": "Passer la commande",
@@ -656,7 +658,8 @@
     "dealerCheckboxHelp": "Passez la commande normalement, puis contactez-nous sur WhatsApp ou par e-mail. Nous appliquons le prix convenu à votre commande avant le paiement.",
     "dealerTitle": "Commande revendeur — convenons de votre prix",
     "dealerBody": "Contactez-nous sur WhatsApp ou par e-mail en indiquant ce numéro de commande. Une fois le prix convenu, nous mettons la commande à jour et la confirmons ; vous réglez ensuite ici le total convenu.",
-    "agreedPrice": "Prix convenu"
+    "agreedPrice": "Prix convenu",
+    "errMinimum": "La commande minimale est de {amount}. Veuillez ajouter d'autres articles à votre panier."
   },
   "emails": {
     "greeting": "Bonjour {name},",

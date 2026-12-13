@@ -31,6 +31,8 @@ export interface CartCopy {
   /** "Expected back by {date}" */
   restockBy: string;
   totalNote: string;
+  /** "The minimum order is {amount}. Add {more} more to place your order." */
+  minimumOrderShort: string;
   errCart: string;
   proceedToCheckout: string;
   signInToOrder: string;
@@ -68,11 +70,14 @@ const MAX_QUANTITY = 999;
 export function CartView({
   initial,
   viewer,
+  minimumCents,
   lang,
   t,
 }: {
   initial: CartData | null;
   viewer: "signed-out" | "no-profile" | "ok";
+  /** The smallest order the shop takes, by the cart total; 0 for none. */
+  minimumCents: number;
   lang: string;
   t: CartCopy;
 }) {
@@ -162,6 +167,9 @@ export function CartView({
     );
   }
 
+  // Counted on what can be ordered: a line without a price or out of stock adds nothing.
+  const tooSmall = cart.count > 0 && cart.totalCents < minimumCents;
+
   return (
     <div className={cn("mt-8", busy && "opacity-70")} aria-busy={busy}>
       <ul className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white">
@@ -224,7 +232,29 @@ export function CartView({
           <span className="font-serif text-3xl tracking-tight text-slate-900">{formatUsd(cart.totalCents)}</span>
         </div>
         <p className="max-w-sm text-end text-[11px] text-slate-500">{t.totalNote}</p>
-        {cart.count > 0 && inAccount && (
+        {tooSmall && (
+          <div role="status" className="mt-4 w-full max-w-sm rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-start text-sm leading-relaxed text-amber-950">
+            {fill(t.minimumOrderShort, {
+              amount: formatUsd(minimumCents),
+              more: formatUsd(minimumCents - cart.totalCents),
+            })}
+            <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-amber-200" aria-hidden>
+              <div className="h-full rounded-full bg-amber-600" style={{ width: `${Math.round((cart.totalCents / minimumCents) * 100)}%` }} />
+            </div>
+            <Link href={`/${lang}/products`} className="mt-2.5 inline-block text-xs font-semibold underline underline-offset-4">
+              {t.browseProducts}
+            </Link>
+          </div>
+        )}
+        {tooSmall && (
+          <span
+            aria-disabled="true"
+            className={cn(buttonVariants({ size: "lg" }), "mt-4 h-12 cursor-not-allowed rounded-full bg-slate-900 px-8 text-[15px] text-white opacity-40 hover:bg-slate-900")}
+          >
+            {t.proceedToCheckout}
+          </span>
+        )}
+        {!tooSmall && cart.count > 0 && inAccount && (
           <Link
             href={`/${lang}/checkout`}
             className={cn(buttonVariants({ size: "lg" }), "mt-4 h-12 rounded-full bg-slate-900 px-8 text-[15px] text-white hover:bg-slate-800")}
@@ -232,7 +262,7 @@ export function CartView({
             {t.proceedToCheckout}
           </Link>
         )}
-        {cart.count > 0 && viewer === "signed-out" && (
+        {!tooSmall && cart.count > 0 && viewer === "signed-out" && (
           <>
             <Link
               href={`/${lang}/register`}
@@ -249,7 +279,7 @@ export function CartView({
             </p>
           </>
         )}
-        {cart.count > 0 && viewer === "no-profile" && (
+        {!tooSmall && cart.count > 0 && viewer === "no-profile" && (
           <>
             <Link
               href={`/${lang}/account`}

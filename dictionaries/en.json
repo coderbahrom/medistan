@@ -569,7 +569,9 @@
     "addedShort": "Added",
     "outOfStock": "Out of stock",
     "restockBy": "Expected back by {date}",
-    "outOfStockNote": "This size is out of stock and cannot be ordered right now."
+    "outOfStockNote": "This size is out of stock and cannot be ordered right now.",
+    "minimumOrder": "Minimum order: {amount}",
+    "minimumOrderShort": "The minimum order is {amount}. Add {more} more to place your order."
   },
   "orders": {
     "proceedToCheckout": "Proceed to checkout",
@@ -656,7 +658,8 @@
     "dealerCheckboxHelp": "Place the order as usual, then contact us on WhatsApp or by email. We set the agreed price on your order before you pay.",
     "dealerTitle": "Dealer order — let us agree your price",
     "dealerBody": "Contact us on WhatsApp or by email and mention this order number. Once the price is agreed, we update the order and confirm it; you then pay the agreed total here.",
-    "agreedPrice": "Agreed price"
+    "agreedPrice": "Agreed price",
+    "errMinimum": "The minimum order is {amount}. Please add more items to your cart."
   },
   "emails": {
     "greeting": "Hello {name},",
