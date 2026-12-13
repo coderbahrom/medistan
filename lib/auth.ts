@@ -107,6 +107,9 @@ export function getAuth(): Auth {
 
 /** The signed-in user for the current request, or null. */
 export async function getSessionUser() {
-  const session = await getAuth().api.getSession({ headers: await headers() });
+  // Read the request first: that is what tells `next build` this page cannot
+  // be made ahead of time, before anything here asks for the database.
+  const requestHeaders = await headers();
+  const session = await getAuth().api.getSession({ headers: requestHeaders });
   return session?.user ?? null;
 }

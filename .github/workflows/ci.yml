@@ -40,5 +40,7 @@ jobs:
           npm run db:migrate
           npm run db:seed
           npm run db:seed
+      # As the server image is built: with no database to reach. A page that
+      # asks for one while being built breaks the deploy, not just this step.
       - name: Build
-        run: npm run build
+        run: env -u DATABASE_URL npm run build

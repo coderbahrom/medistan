@@ -11,7 +11,8 @@ import { adminHost, isAdminHost } from "@/lib/hosts";
  */
 export async function requireAdminHost() {
   if (!ACCOUNTS_ENABLED) notFound();
-  if (adminHost() && !isAdminHost((await headers()).get("host"))) notFound();
+  const host = (await headers()).get("host");
+  if (adminHost() && !isAdminHost(host)) notFound();
 }
 
 /**
