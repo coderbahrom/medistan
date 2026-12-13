@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { AlertCircle, CheckCircle2, Clock } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { getNavMenu } from "@/lib/nav-menu";
+import { OrderProgress } from "@/components/store/order-progress";
 import { OrderStatusBadge, statusLabel } from "@/components/store/order-status";
 import { PayButton } from "@/components/store/pay-button";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
@@ -114,6 +115,12 @@ export default async function OrderPage({
             </div>
             <OrderStatusBadge status={order.status} label={statusLabel(order.status, t)} />
           </div>
+
+          {order.status !== "cancelled" && (
+            <div className="mt-6 rounded-2xl border border-slate-200 bg-white px-1 py-5 sm:px-5">
+              <OrderProgress status={order.status} t={t} />
+            </div>
+          )}
 
           {paymentInstructions !== null && !paymentHeld && (
             <div className="mt-6 rounded-2xl border border-violet-200 bg-violet-50/60 p-5">
