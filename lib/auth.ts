@@ -88,6 +88,8 @@ function createAuth() {
       additionalFields: {
         // `input: false` — a sign-up request can never set its own role.
         role: { type: "string", defaultValue: "dentist", input: false },
+        // Read in the browser to keep the shop's own trial accounts out of Analytics.
+        test: { type: "boolean", defaultValue: false, input: false },
       },
     },
     telemetry: { enabled: false },

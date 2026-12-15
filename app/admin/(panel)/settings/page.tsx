@@ -68,6 +68,15 @@ export default async function AdminSettingsPage() {
           </p>
         )}
       </section>
+
+      <section className="mt-6 max-w-2xl rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 className="text-sm font-semibold text-slate-900">Your own visits</h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          Google Analytics leaves out any browser that has opened this admin section, or that signed in to the shop as
+          an admin or with a test account. Open the admin section once on each phone and computer you use, and your own
+          clicks stop counting as visitors there.
+        </p>
+      </section>
     </>
   );
 }

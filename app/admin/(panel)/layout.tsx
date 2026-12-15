@@ -2,7 +2,8 @@ import { AdminNav } from "@/components/admin/admin-nav";
 import { BrandMark } from "@/components/brand-mark";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { requireAdmin } from "@/lib/admin";
-import { siteOrigin } from "@/lib/hosts";
+import { OwnBrowserMark } from "@/components/own-visits";
+import { sharedCookieDomain, siteOrigin } from "@/lib/hosts";
 import { countPendingOrders } from "@/lib/orders";
 
 // Everything behind the sign-in: the sidebar and the pages. The sign-in page
@@ -13,6 +14,7 @@ export default async function AdminPanelLayout({ children }: { children: React.R
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col lg:flex-row">
+      <OwnBrowserMark cookieDomain={sharedCookieDomain()} />
       <aside className="border-b border-slate-200 bg-white px-4 py-4 lg:min-h-screen lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-e lg:px-5 lg:py-6">
         <div className="mb-4 flex items-center justify-between lg:mb-8 lg:block">
           <div className="flex items-center gap-2.5">

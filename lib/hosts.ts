@@ -42,3 +42,14 @@ export function isAdminHost(host: string | null | undefined): boolean {
 export function adminUrl(path: string): string {
   return `${adminOrigin() ?? siteOrigin()}${path}`;
 }
+
+/**
+ * The domain a cookie must name to be read on both the store and the admin
+ * host, or null when one host serves both (or the two share no parent).
+ */
+export function sharedCookieDomain(): string | null {
+  const admin = adminHost()?.split(":")[0];
+  if (!admin) return null;
+  const store = new URL(siteOrigin()).hostname;
+  return admin.endsWith(`.${store}`) ? store : null;
+}
