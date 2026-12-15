@@ -6,6 +6,9 @@ import { getDictionary, hasLocale, locales } from "./dictionaries";
 import { notFound } from "next/navigation";
 import { WhatsAppTracking } from "@/components/whatsapp-tracking";
 import { ConsentBanner } from "@/components/consent-banner";
+import { OwnVisitsWatch } from "@/components/own-visits";
+import { ACCOUNTS_ENABLED } from "@/lib/accounts";
+import { GA_ID, OWN_VISITS_COOKIE } from "@/lib/analytics";
 import { CONSENT_KEY, CONSENT_REQUIRED_REGIONS } from "@/lib/consent";
 import {
   SITE_URL,
@@ -14,8 +17,6 @@ import {
   localeUrl,
   ogAlternateLocales,
 } from "@/lib/seo";
-
-const GA_ID = "G-X6C3F0TZ91";
 
 const sans = Inter({
   subsets: ["latin"],
@@ -114,6 +115,7 @@ export default async function LangLayout({
         {/* Each page receives `lang` via params and loads its own dictionary. */}
         {children}
         <WhatsAppTracking />
+        {ACCOUNTS_ENABLED && <OwnVisitsWatch />}
         <ConsentBanner t={dict.consent} privacy={{ href: `/${lang}/privacy`, label: dict.privacy.linkLabel }} />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
@@ -138,6 +140,10 @@ export default async function LangLayout({
                 gtag('consent', 'update', { analytics_storage: choice });
               }
             } catch (e) {}
+            // The shop's own people are not visitors: see lib/analytics.ts.
+            if (('; ' + document.cookie + ';').indexOf('; ${OWN_VISITS_COOKIE}=1;') !== -1) {
+              window['ga-disable-${GA_ID}'] = true;
+            }
             gtag('js', new Date());
             gtag('config', '${GA_ID}');
           `}
