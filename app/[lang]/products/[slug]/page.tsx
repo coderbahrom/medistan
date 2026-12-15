@@ -16,7 +16,8 @@ import { ProductPurchase } from "@/components/store/product-purchase";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { indicationLabel, indicationDetail, fill } from "@/lib/catalog";
 import { getProducts, relatedOf } from "@/lib/catalogue";
-import { alternatesFor, localeUrl, OG_LOCALE, ogAlternateLocales } from "@/lib/seo";
+import { alternatesFor, localeUrl, OG_LOCALE, ogAlternateLocales, SITE_URL } from "@/lib/seo";
+import { getVariantsForProduct, type PricedSize } from "@/lib/store";
 
 // Where the catalogue is managed in the admin section these pages are rendered
 // per request (see lib/catalogue.ts) and this list is only a hint; a product
@@ -30,6 +31,24 @@ export function generateStaticParams() {
 /** The share-preview picture: the JPEG made for the original photo, else the photo itself. */
 function previewImage(product: Product): string {
   return product.image === `/products/${product.slug}.webp` ? `/og/${product.slug}.jpg` : product.image;
+}
+
+/**
+ * What the shop asks for a product, in the form search engines read: one
+ * price, or the range across its sizes. Null when nothing is priced, so a
+ * page never claims an offer the shop does not make.
+ */
+function offersOf(sizes: PricedSize[], url: string) {
+  const priced = sizes.filter((s): s is PricedSize & { priceUsdCents: number } => s.priceUsdCents !== null);
+  if (priced.length === 0) return null;
+  const amounts = priced.map((s) => s.priceUsdCents);
+  const usd = (cents: number) => (cents / 100).toFixed(2);
+  const availability = priced.some((s) => !s.outOfStock) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock";
+  const low = Math.min(...amounts);
+  const high = Math.max(...amounts);
+  return low === high
+    ? { "@type": "Offer", price: usd(low), priceCurrency: "USD", availability, url }
+    : { "@type": "AggregateOffer", lowPrice: usd(low), highPrice: usd(high), offerCount: priced.length, priceCurrency: "USD", availability, url };
 }
 
 export async function generateMetadata({
@@ -188,6 +207,25 @@ export default async function ProductDetailPage({
       : {}),
   };
 
+  // Prices are public (the buy box shows them to everyone), so search engines
+  // may show them too. Only where the shop is on; a page still renders if the
+  // prices cannot be read.
+  const pageUrl = localeUrl(lang, `/products/${product.slug}`);
+  const offers = ACCOUNTS_ENABLED
+    ? offersOf(await getVariantsForProduct(product.slug).catch(() => []), pageUrl)
+    : null;
+  const productJsonLd = offers && {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    image: new URL(previewImage(product), SITE_URL).href,
+    url: pageUrl,
+    category: categoryLabel,
+    brand: { "@type": "Brand", name: "Medistan" },
+    offers,
+  };
+
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -202,6 +240,9 @@ export default async function ProductDetailPage({
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalDeviceJsonLd).replace(/</g, "\\u003c") }} />
+      {productJsonLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c") }} />
+      )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }} />
       <Navbar lang={lang} t={dict.nav} menu={await getNavMenu(lang)} />
 
