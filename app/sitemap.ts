@@ -22,17 +22,18 @@ function languagesFor(path: string): Record<string, string> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
   const products = await getProducts("en");
   const PATHS = [
     ...STATIC_PATHS,
     ...products.map((product) => ({ path: `/products/${product.slug}`, priority: 0.7 })),
   ];
 
+  // No lastModified: the only date at hand is "now", which changed on every
+  // deploy whether or not the page did. A date that is always fresh teaches
+  // search engines to ignore it; none at all is better.
   return locales.flatMap((lang) =>
     PATHS.map(({ path, priority }) => ({
       url: localeUrl(lang, path),
-      lastModified: now,
       changeFrequency: "monthly" as const,
       // Non-English locales rank one notch below the English original.
       priority: lang === "en" ? priority : Math.round((priority - 0.1) * 10) / 10,
