@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   ShieldCheck,
   Globe2,
-  Headphones,
   BadgeDollarSign,
   MessageCircle,
   Check,
@@ -15,7 +14,7 @@ import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/navbar";
 import { getNavMenu } from "@/lib/nav-menu";
 import { waMsg } from "@/lib/whatsapp";
-import { CONTACT } from "@/lib/contact";
+import { ADDRESS_LINES, CONTACT } from "@/lib/contact";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { ConsentSettingsLink } from "@/components/consent-banner";
 import { isBoneGraftSpecs, isMembraneSpecs } from "@/data/products";
@@ -64,8 +63,11 @@ const orgJsonLd = {
     "Seoul-based supplier of Korean-made dental regenerative materials — bone graft allografts, bovine xenografts, collagen membranes, and pericardium membranes for oral surgeons and periodontists worldwide.",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Seoul",
-    addressCountry: "KR",
+    streetAddress: CONTACT.address.street,
+    addressLocality: CONTACT.address.district,
+    addressRegion: CONTACT.address.city,
+    postalCode: CONTACT.address.postalCode,
+    addressCountry: CONTACT.address.countryCode,
   },
   foundingDate: "2024",
   sameAs: ["https://medistan.co.kr"],
@@ -309,7 +311,6 @@ function TrustFeatures({ lang, t }: { lang: string; t: Dictionary }) {
   const features = [
     { icon: ShieldCheck, title: t.trustFeatures.certifiedQualityTitle, copy: t.trustFeatures.certifiedQualityCopy },
     { icon: Globe2, title: t.trustFeatures.globalLogisticsTitle, copy: t.trustFeatures.globalLogisticsCopy },
-    { icon: Headphones, title: t.trustFeatures.clinicalSupportTitle, copy: t.trustFeatures.clinicalSupportCopy },
     { icon: BadgeDollarSign, title: t.trustFeatures.b2bPricingTitle, copy: t.trustFeatures.b2bPricingCopy },
   ];
   return (
@@ -340,7 +341,7 @@ function TrustFeatures({ lang, t }: { lang: string; t: Dictionary }) {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 md:grid-cols-3">
           {features.map((f) => (
             <div
               key={f.title}
@@ -565,6 +566,11 @@ function Footer({ lang, t, products }: { lang: string; t: Dictionary; products: 
             <div className="mt-4 space-y-1 text-xs text-slate-600">
               <a href={`mailto:${CONTACT.email}`} dir="ltr" className="block w-fit hover:text-slate-900">{CONTACT.email}</a>
               <a href={CONTACT.phoneHref} dir="ltr" className="block w-fit hover:text-slate-900">{CONTACT.phone}</a>
+              <address dir="ltr" className="w-fit not-italic">
+                {ADDRESS_LINES.map((line) => (
+                  <span key={line} className="block">{line}</span>
+                ))}
+              </address>
               <Link href={`/${lang}/contact`} className="block w-fit font-medium text-slate-900 underline-offset-4 hover:underline">
                 {t.contact.title}
               </Link>
