@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { buttonVariants } from "@/components/ui/button";
-import { CONTACT } from "@/lib/contact";
+import { ADDRESS_LINES, CONTACT } from "@/lib/contact";
 import { getNavMenu } from "@/lib/nav-menu";
 import { alternatesFor, localeUrl, OG_LOCALE, ogAlternateLocales } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -119,7 +119,11 @@ export default async function ContactPage({
               <div className={icon}><MapPin className="h-5 w-5" strokeWidth={1.75} /></div>
               <div>
                 <div className={label}>{t.locationTitle}</div>
-                <p className="mt-1 text-base font-medium text-slate-900">{t.location}</p>
+                <address dir="ltr" className="mt-1 text-base font-medium not-italic text-slate-900">
+                  {ADDRESS_LINES.map((line) => (
+                    <span key={line} className="block">{line}</span>
+                  ))}
+                </address>
               </div>
             </div>
           </div>

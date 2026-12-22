@@ -51,8 +51,6 @@
     "certifiedQualityCopy": "Certifié K-FDA. Chaque lot est traçable jusqu'à son origine, testé selon les normes ISO 13485.",
     "globalLogisticsTitle": "Logistique mondiale",
     "globalLogisticsCopy": "Partenariats DHL & FedEx Express. Livraison internationale. Délai moyen de la porte à la clinique : 4 à 7 jours.",
-    "clinicalSupportTitle": "Support clinique 24h/7j",
-    "clinicalSupportCopy": "Accès direct à notre équipe clinique basée à Séoul. Chat en direct, e-mail et consultations vidéo planifiées.",
     "b2bPricingTitle": "Tarification B2B directe",
     "b2bPricingCopy": "Les prix sont affichés sur les pages produits. Revendeurs et distributeurs bénéficient d'un prix convenu individuellement — il suffit de demander."
   },
@@ -680,7 +678,6 @@
     "emailTitle": "E-mail",
     "phoneTitle": "Téléphone",
     "locationTitle": "Adresse",
-    "location": "Séoul, République de Corée",
     "dealersTitle": "Distributeurs et revendeurs",
     "dealersBody": "Les tarifs de gros sont convenus au cas par cas. Indiquez-nous votre pays et les produits qui vous intéressent.",
     "replyLanguage": "Nous répondons en anglais."

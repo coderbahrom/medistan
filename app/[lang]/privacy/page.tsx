@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import { ACCOUNTS_ENABLED } from "@/lib/accounts";
 import { fill } from "@/lib/catalog";
-import { CONTACT } from "@/lib/contact";
+import { ADDRESS_LINES, CONTACT } from "@/lib/contact";
 import { getNavMenu } from "@/lib/nav-menu";
 import { alternatesFor, localeUrl, OG_LOCALE, ogAlternateLocales } from "@/lib/seo";
 import { getDictionary, hasLocale, locales } from "../dictionaries";
@@ -173,7 +173,9 @@ export default async function PrivacyPage({
             ))}
             <address className="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 text-[15px] not-italic leading-relaxed text-slate-700">
               <span className="block font-medium text-slate-900">Medistan</span>
-              <span className="block">{dict.contact.location}</span>
+              {ADDRESS_LINES.map((line) => (
+                <span key={line} dir="ltr" className="block">{line}</span>
+              ))}
               <a
                 href={`mailto:${CONTACT.email}`}
                 dir="ltr"
