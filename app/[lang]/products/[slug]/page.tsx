@@ -46,9 +46,11 @@ function offersOf(sizes: PricedSize[], url: string) {
   const availability = priced.some((s) => !s.outOfStock) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock";
   const low = Math.min(...amounts);
   const high = Math.max(...amounts);
+  // Medistan sells these products; it does not make them.
+  const seller = { "@type": "Organization", name: "Medistan", url: SITE_URL };
   return low === high
-    ? { "@type": "Offer", price: usd(low), priceCurrency: "USD", availability, url }
-    : { "@type": "AggregateOffer", lowPrice: usd(low), highPrice: usd(high), offerCount: priced.length, priceCurrency: "USD", availability, url };
+    ? { "@type": "Offer", price: usd(low), priceCurrency: "USD", availability, url, seller }
+    : { "@type": "AggregateOffer", lowPrice: usd(low), highPrice: usd(high), offerCount: priced.length, priceCurrency: "USD", availability, url, seller };
 }
 
 export async function generateMetadata({
@@ -198,7 +200,6 @@ export default async function ProductDetailPage({
     "@type": "MedicalDevice",
     name: product.name,
     description: product.description,
-    manufacturer: { "@type": "Organization", name: "Medistan", url: "https://medistan.co.kr" },
     medicalSpecialty: ["Surgery", "Dentistry"],
     intendedUse: indications.map((key) => indicationLabel(key, dict.indications)).join(", "),
     material: product.specs.material,
@@ -222,7 +223,6 @@ export default async function ProductDetailPage({
     image: new URL(previewImage(product), SITE_URL).href,
     url: pageUrl,
     category: categoryLabel,
-    brand: { "@type": "Brand", name: "Medistan" },
     offers,
   };
 

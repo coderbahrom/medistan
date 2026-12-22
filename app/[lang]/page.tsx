@@ -7,7 +7,6 @@ import {
   Headphones,
   BadgeDollarSign,
   MessageCircle,
-  Quote,
   Check,
 } from "lucide-react";
 
@@ -62,14 +61,13 @@ const orgJsonLd = {
   url: "https://medistan.co.kr",
   logo: "https://medistan.co.kr/logo.svg",
   description:
-    "Korean manufacturer of dental regenerative materials — bone graft allografts, bovine xenografts, collagen membranes, and pericardium membranes for oral surgeons and periodontists worldwide.",
+    "Seoul-based supplier of Korean-made dental regenerative materials — bone graft allografts, bovine xenografts, collagen membranes, and pericardium membranes for oral surgeons and periodontists worldwide.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Seoul",
     addressCountry: "KR",
   },
   foundingDate: "2024",
-  numberOfEmployees: { "@type": "QuantitativeValue", value: "200" },
   sameAs: ["https://medistan.co.kr"],
   email: CONTACT.email,
   telephone: CONTACT.phone,
@@ -106,7 +104,6 @@ export default async function HomePage({
       <FeaturedProducts lang={lang} t={dict} products={products} sizes={sizes} />
       <StatsStrip t={dict} productCount={products.length} />
       <TrustFeatures lang={lang} t={dict} />
-      <Testimonials t={dict} />
       <About t={dict} />
       <FinalCta t={dict} />
       <Footer lang={lang} t={dict} products={products} />
@@ -189,15 +186,6 @@ function Hero({ lang, t }: { lang: string; t: Dictionary }) {
                 {t.common.requestAQuote}
               </a>
             )}
-          </div>
-
-          <div className="mt-8 hidden flex-wrap items-center gap-x-8 gap-y-3 text-xs uppercase tracking-[0.16em] text-slate-500 sm:flex">
-            <span>{t.home.trustedBy}</span>
-            <span className="font-medium text-slate-700">Smile Clinic Group</span>
-            <span className="text-slate-300">·</span>
-            <span className="font-medium text-slate-700">Dental Pro Chile</span>
-            <span className="text-slate-300">·</span>
-            <span className="font-medium text-slate-700">ImplantWerk DE</span>
           </div>
         </div>
 
@@ -438,55 +426,6 @@ function FeaturedProducts({
             {t.store.viewAllProducts}
             <ArrowUpRight className="rtl:-scale-x-100 h-3.5 w-3.5" />
           </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Testimonials({ t }: { t: Dictionary }) {
-  const testimonials = [
-    { quote: t.testimonials.t1Quote, name: t.testimonials.t1Name, role: t.testimonials.t1Role, location: t.testimonials.t1Location },
-    { quote: t.testimonials.t2Quote, name: t.testimonials.t2Name, role: t.testimonials.t2Role, location: t.testimonials.t2Location },
-    { quote: t.testimonials.t3Quote, name: t.testimonials.t3Name, role: t.testimonials.t3Role, location: t.testimonials.t3Location },
-  ];
-  return (
-    <section className="border-b border-slate-200/80 bg-white py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="mb-16 max-w-2xl">
-          <div className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-slate-500">
-            {t.home.fromTheField}
-          </div>
-          <h2 className="font-serif text-4xl font-normal leading-tight tracking-tight text-slate-900 lg:text-5xl">
-            {t.home.whatPractitioners}
-            <br />
-            <span className="italic text-slate-500">{t.home.afterTwelveMonths}</span>
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {testimonials.map((testimonial, i) => (
-            <figure
-              key={testimonial.name}
-              className={`flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-8 ${
-                i === 1 ? "md:translate-y-6" : ""
-              }`}
-            >
-              <Quote className="h-6 w-6 text-slate-300" strokeWidth={1.5} aria-hidden />
-              <blockquote className="mt-6 font-serif text-lg leading-relaxed text-slate-800">
-                &ldquo;{testimonial.quote}&rdquo;
-              </blockquote>
-              <figcaption className="mt-8 flex items-center gap-3 border-t border-slate-100 pt-5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-sm font-medium text-white">
-                  {testimonial.name.split(" ").slice(-1)[0].charAt(0)}
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-slate-900">{testimonial.name}</div>
-                  <div className="text-xs text-slate-500">{testimonial.role} · {testimonial.location}</div>
-                </div>
-              </figcaption>
-            </figure>
-          ))}
         </div>
       </div>
     </section>
