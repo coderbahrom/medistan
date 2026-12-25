@@ -82,6 +82,15 @@ const orgJsonLd = {
   },
 };
 
+/**
+ * The year for the copyright line, as it is in Seoul. With the shop on the
+ * page is rendered per request, so the line turns over on its own; a
+ * prerendered build carries the year it was built in.
+ */
+function currentYear(): string {
+  return new Intl.DateTimeFormat("en", { timeZone: "Asia/Seoul", year: "numeric" }).format(new Date());
+}
+
 export default async function HomePage({
   params,
 }: {
@@ -623,7 +632,7 @@ function Footer({ lang, t, products }: { lang: string; t: Dictionary; products: 
         {/* The items stay at the start of the row: its far end sits under the
             floating WhatsApp button. */}
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-100 pt-6">
-          <p className="text-xs text-slate-500">{t.home.copyright}</p>
+          <p className="text-xs text-slate-500">{fill(t.home.copyright, { year: currentYear() })}</p>
           <Link href={`/${lang}/privacy`} className="text-xs text-slate-500 underline-offset-4 hover:text-slate-900 hover:underline">
             {t.privacy.linkLabel}
           </Link>
